@@ -21,6 +21,7 @@ npm run dev            # http://localhost:3000
 | `npm run build` / `start` | Produkční build                                                                                                                 |
 | `npm test`                | Vitest unit testy                                                                                                               |
 | `npm run test:e2e`        | Playwright: smoke testy + screenshoty 320/390/768/1440 (build do `.next-test`)                                                  |
+| `npm run review:labs`     | Podklad pro lékaře: všechny laboratorní hodnoty s rozmezím a kritickými mezemi (CI hlídá, že je aktuální)                       |
 | `npm run check:unused`    | Selže, když nějaký soubor v `src/` nepoužívá žádná stránka ani skript (testy se nepočítají)                                     |
 | `npm run sync:data`       | Převezme sdílená data (potraviny, doplňky, cviky, orgány) z checkoutu webu                                                      |
 | `npm run check:data-sync` | Ověří, že sdílená data i sdílené knihovny (ceník, výživa, hledání) odpovídají webu na GitHubu (i každé pondělí v CI)            |

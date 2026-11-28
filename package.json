@@ -21,7 +21,8 @@
     "sync:data": "tsx --tsconfig scripts/tsconfig.json scripts/sync-data.ts",
     "test:migrations": "node scripts/test-migrations.mjs",
     "check:data-sync": "tsx --tsconfig scripts/tsconfig.json scripts/check-data-sync.ts",
-    "check:unused": "tsx --tsconfig scripts/tsconfig.json scripts/check-unused.ts"
+    "check:unused": "tsx --tsconfig scripts/tsconfig.json scripts/check-unused.ts",
+    "review:labs": "tsx --tsconfig scripts/tsconfig.json scripts/review-labs.ts && prettier --log-level warn --write docs/lekarska-kontrola-laborator.md"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",
