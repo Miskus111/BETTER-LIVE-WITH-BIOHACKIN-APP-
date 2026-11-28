@@ -17,6 +17,8 @@
 - **Ikona na ploše iPhonu:** aplikace má vlastní ikonu pro „Přidat na plochu“ (dřív zmenšený snímek stránky).
 - **Jídelníček: „Jako včera“** — prázdné jídlo jde jedním klepnutím vyplnit včerejšími potravinami ve stejném
   množství.
+- **Laboratoř (vložený text):** hodnota s mezerou v tisících („1 250“) se už nečte jako 1; u jednotek „10^9/l“
+  (leukocyty, trombocyty) zůstane referenční rozmezí laboratoře.
 - **Databáze:** zrychlení (32 indexů) a zabezpečení podle Supabase Advisors nasazené do produkce.
 - **Angličtina:** obchod (nadpisy, štítky, upozornění na partnerské odkazy) i všechny vlastní obrazovky aplikace; test
   hlídá, že každý použitý klíč překladu existuje.

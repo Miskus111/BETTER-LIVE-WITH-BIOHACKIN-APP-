@@ -76,3 +76,27 @@ describe('review fixes', () => {
     expect(flagFor(matchMarker('HDL cholesterol'), 3.5, 1.0, null)).toBe('normal')
   })
 })
+
+describe('pasted lab text: real-world number and unit formats', () => {
+  const one = (line: string) => parseLabText(line)[0]
+  it('reads thousands split by a space ("1 250"), never as 1', () => {
+    expect(one('Ferritin 1 250 ug/l 30 - 400')).toMatchObject({ value: 1250, ref_high: 400, flag: 'high' })
+  })
+  it('does not glue a value to the start of its range ("250 150 - 400")', () => {
+    expect(one('Trombocyty 250 150 - 400')).toMatchObject({ value: 250, ref_low: 150, ref_high: 400 })
+  })
+  it('understands 10^9/l units and keeps the lab range after them', () => {
+    expect(one('Leukocyty 11,8 10^9/l 4,0 - 10,0')).toMatchObject({
+      value: 11.8,
+      unit: '10⁹/L',
+      ref_low: 4,
+      ref_high: 10,
+      flag: 'high',
+    })
+    expect(one('Trombocyty 250 10*9/l (150 - 400)')).toMatchObject({ unit: '10⁹/L', flag: 'normal' })
+  })
+  it('handles a colon after the name, tabs and an en dash in the range', () => {
+    expect(one('Glukóza: 5,2 mmol/l (3,9–5,6)')).toMatchObject({ value: 5.2, ref_low: 3.9, ref_high: 5.6 })
+    expect(one('TSH\t2,35\tmIU/l\t0,27 - 4,20')).toMatchObject({ value: 2.35, ref_high: 4.2, flag: 'normal' })
+  })
+})
