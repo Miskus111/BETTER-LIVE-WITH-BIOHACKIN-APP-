@@ -49,6 +49,16 @@ Authentication → Settings zapnout ochranu proti uniklým heslům.
 
 ## 5. Kontrola
 
+Nejdřív automaticky (jen čte, nic nemění):
+
+```bash
+npm run check:deploy -- https://<adresa aplikace> https://<adresa webu>
+```
+
+Ověří přihlašovací stránku, připojení Supabase, bezpečnostní hlavičky, přesměrování na přihlášení, zákaz indexace,
+ikony, vypnuté testovací obrazovky (`ENABLE_PREVIEW`) a že veřejné stránky vedou na web (`NEXT_PUBLIC_WEB_URL`).
+Pak ručně:
+
 - `https://<aplikace>/login` se otevře, registrace pošle e-mail, odkaz z e-mailu vás přihlásí.
 - Na webu u potraviny „Zapsat do jídelníčku“ → přihlášení → jídelníček s potravinou.
 - `https://<aplikace>/robots.txt` zakazuje indexaci (aplikace je soukromá).
