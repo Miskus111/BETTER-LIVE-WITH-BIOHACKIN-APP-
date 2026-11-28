@@ -6,11 +6,13 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 import { Calculator, Check, CloudOff, Link2, Plus, Trash2, WifiOff } from 'lucide-react'
 import { useSession, type SessionExercise, type SessionSet } from '@/lib/train/session-store'
-import { estimate1RM, toKg, toLb, volume, type SetType } from '@/lib/train/strength'
+import { estimate1RM, toLb, volume, type SetType } from '@/lib/train/strength'
 import { syncQueue } from '@/lib/train/sync'
 import { useHydrated } from '@/lib/useHydrated'
 import { cx } from '@/lib/format'
 import { ExercisePicker } from './ExercisePicker'
+import { SetNumberInput } from './SetNumberInput'
+import { parseReps, parseRpe, parseWeight } from '@/lib/train/set-input'
 import { PlateCalculator } from './PlateCalculator'
 import { RestTimer } from './RestTimer'
 import { useExerciseName } from './useExerciseName'
@@ -82,8 +84,6 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
   const a = s.active
   const lb = s.units === 'lb'
   const show = (kg: number | null) => (kg === null ? '' : String(lb ? toLb(kg) : kg))
-  const parseW = (v: string) =>
-    v === '' ? null : lb ? toKg(Number(v.replace(',', '.'))) : Number(v.replace(',', '.'))
 
   const complete = (e: SessionExercise, x: SessionSet) => {
     const done = !x.done
@@ -241,38 +241,33 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
                           {p ? `${show(p.weightKg)} × ${p.reps}` : '—'}
                         </td>
                         <td className="py-1">
-                          <input
+                          <SetNumberInput
                             aria-label={s.units}
                             inputMode="decimal"
                             className="field !px-2 !py-1.5 text-center"
                             value={show(x.weightKg)}
-                            onChange={(ev) => s.updateSet(e.id, x.id, { weightKg: parseW(ev.target.value) })}
+                            parse={(v) => parseWeight(v, lb)}
+                            onValue={(weightKg) => s.updateSet(e.id, x.id, { weightKg })}
                           />
                         </td>
                         <td className="py-1 pl-1">
-                          <input
+                          <SetNumberInput
                             aria-label={t('reps')}
                             inputMode="numeric"
                             className="field !px-2 !py-1.5 text-center"
-                            value={x.reps ?? ''}
-                            onChange={(ev) =>
-                              s.updateSet(e.id, x.id, {
-                                reps: ev.target.value === '' ? null : Number(ev.target.value),
-                              })
-                            }
+                            value={x.reps === null ? '' : String(x.reps)}
+                            parse={parseReps}
+                            onValue={(reps) => s.updateSet(e.id, x.id, { reps })}
                           />
                         </td>
                         <td className="py-1 pl-1">
-                          <input
+                          <SetNumberInput
                             aria-label={t('rpe')}
                             inputMode="decimal"
                             className="field !px-1 !py-1.5 text-center"
-                            value={x.rpe ?? ''}
-                            onChange={(ev) =>
-                              s.updateSet(e.id, x.id, {
-                                rpe: ev.target.value === '' ? null : Math.min(10, Number(ev.target.value)),
-                              })
-                            }
+                            value={x.rpe === null ? '' : String(x.rpe)}
+                            parse={parseRpe}
+                            onValue={(rpe) => s.updateSet(e.id, x.id, { rpe })}
                           />
                         </td>
                         <td className="py-1 pl-1">

@@ -19,6 +19,8 @@
   množství.
 - **Laboratoř (vložený text):** hodnota s mezerou v tisících („1 250“) se už nečte jako 1; u jednotek „10^9/l“
   (leukocyty, trombocyty) zůstane referenční rozmezí laboratoře.
+- **Trénink:** váha napsaná po znacích „22,5“ se už neuloží jako 225 kg (desetinná čárka mizela); záporná váha,
+  necelá opakování nebo RPE mimo 1–10 se neuloží — dřív kvůli nim selhávala synchronizace celého tréninku.
 - **Laboratoř:** nové hodnoty krevního obrazu — erytrocyty, MCV, MCH a MCHC; jednotky „x10^9/l“, „10*9/l“ a hematokrit
   v „l/l“ se rozpoznají bez ruční kontroly; řádek „5,9 H 3,9 - 5,6 mmol/l“ si vezme jednotku za rozmezím.
 - **Databáze:** zrychlení (32 indexů) a zabezpečení podle Supabase Advisors nasazené do produkce.
