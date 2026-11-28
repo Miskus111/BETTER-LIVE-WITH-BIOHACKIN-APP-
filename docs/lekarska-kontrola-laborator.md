@@ -11,7 +11,7 @@ Hodnot: 34.
 ## Metabolismus a cukr
 
 - [ ] **Glukóza** (mmol/L) — obecné rozmezí 3,9 – 5,6; kritické: pod 2,8 / nad 25; převod z mg/dl × 0,0555
-- [ ] **HbA1c (glykovaný hemoglobin)** (mmol/mol) — obecné rozmezí 20 – 42; bez kritické meze
+- [ ] **HbA1c (glykovaný hemoglobin)** (mmol/mol) — obecné rozmezí 20 – 42; bez kritické meze; převod z % podle IFCC: (% − 2,15) × 10,929
 - [ ] **Inzulin** (mU/L) — obecné rozmezí 2 – 25; bez kritické meze; převod z uiu/ml × 1, miu/l × 1, pmol/l × 0,144
 
 Poznámky lékaře:

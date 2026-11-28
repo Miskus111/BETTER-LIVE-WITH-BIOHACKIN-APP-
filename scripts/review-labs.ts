@@ -58,9 +58,12 @@ for (const cat of Object.keys(CATEGORY) as MarkerCategory[]) {
           .map(([u, f]) => `${u} × ${n(f)}`)
           .join(', ')
       : ''
+    // HbA1c from % (NGSP/DCCT) is not a factor but a formula — keep it in sync with toCanonical()
+    const formula = m.key === 'hba1c' ? '; převod z % podle IFCC: (% − 2,15) × 10,929' : ''
     lines.push(
       `- [ ] **${m.cs}** (${m.unit}) — obecné rozmezí ${range(m.low, m.high)}; ${critical(m.criticalLow, m.criticalHigh)}` +
-        (conv ? `; převod z ${conv}` : ''),
+        (conv ? `; převod z ${conv}` : '') +
+        formula,
     )
   }
   lines.push('', 'Poznámky lékaře:', '', '')
