@@ -386,8 +386,25 @@ export const normName = (s: string) =>
     .replace(/^s[-_ ]/, 's')
     .replace(/[^a-z0-9]/g, '')
 
-export const normUnit = (u: string) =>
-  u.trim().toLowerCase().replace(/μ|µ/g, 'u').replace(/\s+/g, '').replace(/²/g, '2')
+const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹'
+/**
+ * Unit as a comparison key. Labs write counts as "10^9/l", "10*9/l", "x10^9/l" or "10⁹/L" — all one unit;
+ * "l/l" (haematocrit in Czech labs) is a plain ratio.
+ */
+export const normUnit = (u: string) => {
+  const k = u
+    .trim()
+    .toLowerCase()
+    .replace(/μ|µ/g, 'u')
+    .replace(/\s+/g, '')
+    .replace(
+      /^[x×]?10(?:[\^*]?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+|\d+)\//,
+      (_, p: string) =>
+        `10^${[...p].map((c) => (SUPERSCRIPT.includes(c) ? SUPERSCRIPT.indexOf(c) : c)).join('')}/`,
+    )
+    .replace(/²/g, '2')
+  return k === 'l/l' ? 'ratio' : k
+}
 
 export function matchMarker(name: string): Marker | null {
   const n = normName(name)

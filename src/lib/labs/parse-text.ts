@@ -11,14 +11,6 @@ const LINE = new RegExp(
   'u',
 )
 
-const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹'
-/** "10^9/l" or "10*9/l" as labs type it → "10⁹/L", the form the markers use. */
-const powerUnit = (u: string) =>
-  u.replace(
-    /^10\s*[\^*]\s*(\d+)\s*\/\s*[lL]$/,
-    (_, p: string) => `10${[...p].map((d) => SUPERSCRIPT[+d]).join('')}/L`,
-  )
-
 /**
  * Deterministic parser for lab results pasted as text (one result per line).
  * Used when no AI key is configured and as a cross-check for AI extraction.
@@ -40,7 +32,7 @@ export function parseLabText(text: string): LabCandidate[] {
       else refLow = num(bound)
     }
     // a unit that is really a flag ("H", "L", "*") is not a unit
-    const u = unit && /^[HL*↑↓!]+$/.test(unit) ? '' : powerUnit(unit ?? '')
+    const u = unit && /^[HL*↑↓!]+$/.test(unit) ? '' : (unit ?? '')
     const row = normalizeRow({ name, value: num(value), unit: u, ref_low: refLow, ref_high: refHigh })
     if (!row.marker || seen.has(row.marker)) continue
     seen.add(row.marker)

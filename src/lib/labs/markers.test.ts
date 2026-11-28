@@ -100,3 +100,21 @@ describe('pasted lab text: real-world number and unit formats', () => {
     expect(one('TSH\t2,35\tmIU/l\t0,27 - 4,20')).toMatchObject({ value: 2.35, ref_high: 4.2, flag: 'normal' })
   })
 })
+
+describe('unit spellings Czech labs use (results read by AI or pasted)', () => {
+  it('counts: x10^9/l, 10*9/l, 10^9/l and 10⁹/L are one unit', () => {
+    for (const unit of ['x10^9/l', '10*9/l', '10^9/l', '10⁹/L', '×10^9/L'])
+      expect(normalizeRow({ name: 'Leukocyty', value: 6.5, unit }), unit).toMatchObject({
+        unit: '10⁹/L',
+        needsReview: false,
+        flag: 'normal',
+      })
+  })
+  it('haematocrit in l/l (the usual Czech unit) is the same ratio as in %', () => {
+    expect(normalizeRow({ name: 'Hematokrit', value: 0.42, unit: 'l/l' })).toMatchObject({
+      value: 0.42,
+      needsReview: false,
+    })
+    expect(normalizeRow({ name: 'Hematokrit', value: 42, unit: '%' }).value).toBeCloseTo(0.42)
+  })
+})
