@@ -3,10 +3,11 @@
 import { useRouter } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Plus, Trash2 } from 'lucide-react'
+import { Plus, Repeat, Trash2 } from 'lucide-react'
 import type { Food } from '@/data/types'
 import { foodTypoFix, matchesText } from '@/lib/foods/query'
 import { recentFoods } from '@/lib/eat/recent'
+import { yesterdaysMeal } from '@/lib/eat/yesterday'
 import { NUTRIENTS } from '@/data/nutrients'
 import { PANEL_BY_KEY } from '@/lib/foods/panel'
 import type { NutrientId } from '@/data/types'
@@ -146,26 +147,31 @@ export function FoodDiary({
         ? t('conflictDiet', { what: opt(`diet.${c.diet}` as 'diet.vegan').toLowerCase() })
         : t('conflictDislike', { what: c.word })
 
+  /** A diary row for `g` grams of a food, values scaled from its per-100 g data. */
+  const entry = (meal: Meal, f: Food, g: number) => {
+    const k = g / 100
+    return {
+      client_id: crypto.randomUUID(),
+      logged_on: day,
+      meal,
+      title: `${f.name}|${f.id}`,
+      grams: g,
+      kcal: Math.round(f.kcal * k),
+      protein_g: +(f.macros.protein * k).toFixed(1),
+      fat_g: +(f.macros.fat * k).toFixed(1),
+      carbs_g: +(f.macros.carbs * k).toFixed(1),
+      fiber_g: +(f.macros.fiber * k).toFixed(1),
+    }
+  }
+
   const add = (meal: Meal, slug: string, usual?: number) =>
     start(async () => {
       const f = FOODS.find((x) => x.id === slug)!
       // typed grams win; then the amount used last time (recent foods); then the food's household portion
       const g = grams.trim() ? Number(grams.replace(',', '.')) : (usual ?? f.portion.grams)
       if (!(g > 0)) return
-      const k = g / 100
       const db = createClient() as unknown as Db
-      const { error: err } = await db.from('food_logs').insert({
-        client_id: crypto.randomUUID(),
-        logged_on: day,
-        meal,
-        title: `${f.name}|${slug}`,
-        grams: g,
-        kcal: Math.round(f.kcal * k),
-        protein_g: +(f.macros.protein * k).toFixed(1),
-        fat_g: +(f.macros.fat * k).toFixed(1),
-        carbs_g: +(f.macros.carbs * k).toFixed(1),
-        fiber_g: +(f.macros.fiber * k).toFixed(1),
-      })
+      const { error: err } = await db.from('food_logs').insert(entry(meal, f, g))
       if (err) {
         console.error('[eat] insert failed', err.message)
         setError(t('saveError'))
@@ -174,6 +180,24 @@ export function FoodDiary({
         setQ('')
         router.refresh()
       }
+    })
+
+  // the same as yesterday for a meal still empty today: one tap logs yesterday's foods in the same amounts
+  const sameAsYesterday = (meal: Meal) =>
+    yesterdaysMeal(history, meal, day, (id) => !!foodById(id)).map((x) => ({
+      food: foodById(x.id)!,
+      grams: x.grams,
+    }))
+  const copyYesterday = (meal: Meal) =>
+    start(async () => {
+      const list = sameAsYesterday(meal)
+      if (!list.length) return
+      const db = createClient() as unknown as Db
+      const { error: err } = await db.from('food_logs').insert(list.map((x) => entry(meal, x.food, x.grams)))
+      if (err) {
+        console.error('[eat] copy failed', err.message)
+        setError(t('saveError'))
+      } else router.refresh()
     })
 
   const remove = (r: LogRow) =>
@@ -397,6 +421,23 @@ export function FoodDiary({
                 <Plus size={14} aria-hidden /> {t('addFood')}
               </button>
             )}
+            {open !== meal &&
+              items.length === 0 &&
+              (() => {
+                const same = sameAsYesterday(meal)
+                return same.length > 0 ? (
+                  <button
+                    type="button"
+                    disabled={pending}
+                    onClick={() => copyYesterday(meal)}
+                    className="link mt-2 ml-4 inline-flex items-center gap-1 text-[14px]"
+                    title={same.map((x) => foodName(x.food)).join(', ')}
+                    data-testid={`same-as-yesterday-${meal}`}
+                  >
+                    <Repeat size={14} aria-hidden /> {t('sameAsYesterday', { n: same.length })}
+                  </button>
+                ) : null
+              })()}
           </section>
         )
       })}

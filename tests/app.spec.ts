@@ -194,6 +194,27 @@ test.describe('abroad (browser in New York time)', () => {
   })
 })
 
+test('food diary: "same as yesterday" logs yesterday\'s foods of an empty meal in the same amounts', async ({
+  page,
+}) => {
+  // the database is answered here (never the real project)
+  const inserts: unknown[] = []
+  await page.route('**/rest/v1/food_logs**', (route) => {
+    if (route.request().method() === 'POST') inserts.push(route.request().postDataJSON())
+    return route.fulfill({ status: 201, body: '' })
+  })
+  await page.goto('/preview/eat')
+  // today's snack is empty; yesterday (15 Nov) an apple of 180 g was a snack
+  const button = page.getByTestId('same-as-yesterday-snack')
+  await expect(button).toHaveText(/Jako včera \(1\)/)
+  await expect(page.getByTestId('same-as-yesterday-breakfast')).toHaveCount(0) // breakfast already has entries
+  await button.click()
+  await expect.poll(() => inserts.length).toBe(1)
+  expect(inserts[0]).toEqual([
+    expect.objectContaining({ meal: 'snack', title: 'Jablko|apple', grams: 180, logged_on: '2026-11-16' }),
+  ])
+})
+
 test('mobility routine player steps through exercises', async ({ page }) => {
   await page.goto('/preview/routine')
   await page.getByTestId('routine-next').click()

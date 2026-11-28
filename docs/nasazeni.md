@@ -53,8 +53,8 @@ Authentication → Settings zapnout ochranu proti uniklým heslům.
 - Na webu u potraviny „Zapsat do jídelníčku“ → přihlášení → jídelníček s potravinou.
 - `https://<aplikace>/robots.txt` zakazuje indexaci (aplikace je soukromá).
 
-## Databáze (jednou, ručně)
+## Databáze
 
-Migrace `20261119000000_ai_usage_atomic.sql` a `20261121000000_advisor_hardening.sql` zatím nejsou v produkční
-databázi. Spusťte je v Supabase → SQL Editor (v tomto pořadí), nebo `supabase db push`. Po změně schématu se
-podívejte do Supabase → Advisors.
+Migrace `20261119000000_ai_usage_atomic.sql` a `20261121000000_advisor_hardening.sql` jsou v produkční databázi
+(28. 11. 2026). `npm run check:db` ověří, že databáze má, co aplikace čeká. Nové migrace spusťte v Supabase → SQL
+Editor (v pořadí podle názvu souboru), nebo `supabase db push`, a pak se podívejte do Supabase → Advisors.
