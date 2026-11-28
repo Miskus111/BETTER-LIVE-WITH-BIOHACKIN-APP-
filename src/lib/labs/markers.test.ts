@@ -131,3 +131,26 @@ describe('unit spellings Czech labs use (results read by AI or pasted)', () => {
     expect(normalizeRow({ name: 'Hematokrit', value: 42, unit: '%' }).value).toBeCloseTo(0.42)
   })
 })
+
+describe('red cell indices', () => {
+  it('are recognised with their usual Czech units and the lab range on the report', () => {
+    const rows = parseLabText(`
+Erytrocyty 4,52 10^12/l 4,00 - 5,80
+MCV 92,1 fl 82,0 - 98,0
+MCH 30,4 pg 28,0 - 34,0
+MCHC 330 g/l 320 - 360
+`)
+    const by = Object.fromEntries(rows.map((r) => [r.marker, r]))
+    expect(by.rbc).toMatchObject({ value: 4.52, unit: '10¹²/L', flag: 'normal', needsReview: false })
+    expect(by.mcv).toMatchObject({ value: 92.1, unit: 'fL', ref_low: 82, flag: 'normal' })
+    expect(by.mch).toMatchObject({ value: 30.4, unit: 'pg', flag: 'normal' })
+    expect(by.mchc).toMatchObject({ value: 330, unit: 'g/L', flag: 'normal' })
+  })
+  it('MCHC is never taken for MCH, and g/dl converts to g/L', () => {
+    expect(matchMarker('MCHC')?.key).toBe('mchc')
+    expect(normalizeRow({ name: 'MCHC', value: 33, unit: 'g/dl' })).toMatchObject({ value: 330, unit: 'g/L' })
+  })
+  it('a low MCV is flagged (generic range when the report has none)', () => {
+    expect(normalizeRow({ name: 'MCV', value: 72, unit: 'fL' }).flag).toBe('low')
+  })
+})

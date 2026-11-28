@@ -19,6 +19,8 @@
   množství.
 - **Laboratoř (vložený text):** hodnota s mezerou v tisících („1 250“) se už nečte jako 1; u jednotek „10^9/l“
   (leukocyty, trombocyty) zůstane referenční rozmezí laboratoře.
+- **Laboratoř:** nové hodnoty krevního obrazu — erytrocyty, MCV, MCH a MCHC; jednotky „x10^9/l“, „10*9/l“ a hematokrit
+  v „l/l“ se rozpoznají bez ruční kontroly; řádek „5,9 H 3,9 - 5,6 mmol/l“ si vezme jednotku za rozmezím.
 - **Databáze:** zrychlení (32 indexů) a zabezpečení podle Supabase Advisors nasazené do produkce.
 - **Angličtina:** obchod (nadpisy, štítky, upozornění na partnerské odkazy) i všechny vlastní obrazovky aplikace; test
   hlídá, že každý použitý klíč překladu existuje.
