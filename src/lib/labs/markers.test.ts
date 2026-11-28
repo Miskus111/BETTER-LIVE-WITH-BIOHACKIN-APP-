@@ -95,6 +95,19 @@ describe('pasted lab text: real-world number and unit formats', () => {
     })
     expect(one('Trombocyty 250 10*9/l (150 - 400)')).toMatchObject({ unit: '10⁹/L', flag: 'normal' })
   })
+  it('takes the unit from after the range when a flag stands where the unit goes', () => {
+    expect(one('S-Glukóza 5,9 H 3,9 - 5,6 mmol/l')).toMatchObject({
+      value: 5.9,
+      unit: 'mmol/L',
+      ref_low: 3.9,
+      ref_high: 5.6,
+      flag: 'high',
+      needsReview: false,
+    })
+    expect(one('Glukóza 5,2 3,9 - 5,6 mmol/l')).toMatchObject({ unit: 'mmol/L', flag: 'normal' })
+    // a flag after the range never replaces a real unit
+    expect(one('S-Glukóza 5,9 mmol/l 3,9 - 5,6 H')).toMatchObject({ unit: 'mmol/L', flag: 'high' })
+  })
   it('handles a colon after the name, tabs and an en dash in the range', () => {
     expect(one('Glukóza: 5,2 mmol/l (3,9–5,6)')).toMatchObject({ value: 5.2, ref_low: 3.9, ref_high: 5.6 })
     expect(one('TSH\t2,35\tmIU/l\t0,27 - 4,20')).toMatchObject({ value: 2.35, ref_high: 4.2, flag: 'normal' })
