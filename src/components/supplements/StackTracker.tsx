@@ -11,6 +11,7 @@ import { createClient } from '@/lib/supabase/client'
 import { useSafeTransition } from '@/lib/useSafeTransition'
 import { EVIDENCE } from '@/data/sources'
 import { cx } from '@/lib/format'
+import { validDose } from '@/lib/supplements/dose'
 import { pragueDay, pragueMidnight } from '@/lib/dates'
 
 export interface StackRow {
@@ -95,7 +96,8 @@ export function StackTracker({ rows, medications }: { rows: StackRow[]; medicati
       const s = SUPPLEMENT_BY_ID[adding]
       const { error: err } = await db.from('user_supplements').insert({
         supplement_id: sup.id,
-        dose_amount: Number(dose.replace(',', '.')) || s.dose.min,
+        // empty, negative, text or absurd (the column holds < 1 000 000) → the supplement's usual dose
+        dose_amount: validDose(dose) ?? s.dose.min,
         dose_unit: s.dose.unit,
         // empty = use the library's default timing, shown in the reader's language
         timing: timing.trim() || null,
