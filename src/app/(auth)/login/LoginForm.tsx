@@ -68,8 +68,14 @@ export function LoginForm({
     if (mode === 'signin') {
       const { error } = await supabase.auth.signInWithPassword({ email, password })
       if (error) {
+        const key = authErrorKey(error)
+        // right password, address not confirmed yet: not "wrong e-mail or password", but a way to get the e-mail again
+        if (key === 'errNotConfirmed') {
+          setStatus('sent')
+          return
+        }
         setStatus('error')
-        setMessage(authErrorKey(error) === 'errRateLimit' ? t('errRateLimit') : t('error'))
+        setMessage(key === 'errRateLimit' ? t('errRateLimit') : t('error'))
         return
       }
       router.replace(next)
@@ -120,7 +126,7 @@ export function LoginForm({
       <div className="mx-auto max-w-md px-5 pt-16 text-center">
         <MailCheck size={36} className="text-cyan mx-auto" aria-hidden />
         <p className="mt-4 text-[17px]" role="status">
-          {mode === 'reset' ? t('resetSent') : t('checkEmail')}
+          {mode === 'reset' ? t('resetSent') : mode === 'signin' ? t('errNotConfirmed') : t('checkEmail')}
         </p>
         <p className="text-muted mt-6 text-[14px]">{t('noEmail')}</p>
         <button

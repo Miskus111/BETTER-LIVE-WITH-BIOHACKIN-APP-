@@ -81,6 +81,7 @@
     "errEmailInvalid": "Tahle e-mailová adresa nevypadá platně.",
     "errRateLimit": "Příliš mnoho pokusů za krátkou dobu. Zkuste to prosím za pár minut.",
     "errSignupDisabled": "Registrace je momentálně vypnutá.",
+    "errNotConfirmed": "E-mail ještě není potvrzený. Klikněte na odkaz v e-mailu, nebo si ho pošlete znovu.",
     "errGeneric": "Něco se nepovedlo. Zkuste to prosím znovu.",
     "requestNewLink": "Poslat nový odkaz",
     "showPassword": "Zobrazit heslo",

@@ -8,6 +8,7 @@ const KNOWN = {
   over_email_send_rate_limit: 'errRateLimit',
   over_request_rate_limit: 'errRateLimit',
   signup_disabled: 'errSignupDisabled',
+  email_not_confirmed: 'errNotConfirmed',
 } as const
 
 export type AuthErrorKey = (typeof KNOWN)[keyof typeof KNOWN]

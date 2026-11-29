@@ -7,6 +7,7 @@ describe('authErrorKey', () => {
     expect(authErrorKey({ code: 'user_already_exists' })).toBe('errUserExists')
     expect(authErrorKey({ code: 'weak_password' })).toBe('errWeakPassword')
     expect(authErrorKey({ code: 'over_email_send_rate_limit' })).toBe('errRateLimit')
+    expect(authErrorKey({ code: 'email_not_confirmed' })).toBe('errNotConfirmed')
   })
   it('returns null for unknown or missing codes', () => {
     expect(authErrorKey({ code: 'something_new' })).toBeNull()
@@ -21,6 +22,7 @@ describe('authErrorKey', () => {
       'email_address_invalid',
       'over_request_rate_limit',
       'signup_disabled',
+      'email_not_confirmed',
     ])
       expect((cs.auth as Record<string, string>)[authErrorKey({ code })!]).toBeTruthy()
   })
