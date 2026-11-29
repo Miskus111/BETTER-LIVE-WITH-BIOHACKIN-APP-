@@ -75,18 +75,23 @@ export async function syncWorkout(w: QueuedWorkout, db: Db): Promise<void> {
       max_reps: best.maxReps,
       max_volume: best.maxVolume,
     }
-    const { data: existing } = await db
+    const { data: existing, error: readError } = await db
       .from('personal_records')
       .select('kind, value')
       .eq('exercise_id', ids[e.slug])
+    // unknown old records must not be read as "none": a lower value would overwrite a real record
+    if (readError) throw readError
     const prev = Object.fromEntries(
       ((existing ?? []) as { kind: string; value: number }[]).map((r) => [r.kind, Number(r.value)]),
     )
     const better = Object.entries(kinds)
       .filter(([k, v]) => v > 0 && v > (prev[k] ?? 0))
       .map(([kind, value]) => ({ exercise_id: ids[e.slug], kind, value, achieved_at: w.finishedAt }))
-    if (better.length)
-      await db.from('personal_records').upsert(better, { onConflict: 'user_id,exercise_id,kind' })
+    if (better.length) {
+      const pr = await db.from('personal_records').upsert(better, { onConflict: 'user_id,exercise_id,kind' })
+      // fail the sync so it is retried (everything above is idempotent by client_id)
+      if (pr.error) throw pr.error
+    }
   }
 }
 
