@@ -44,6 +44,19 @@ describe('coach tools', () => {
     )
   })
 
+  it('body: gives the waist-to-height ratio from the newest waist and the profile height', async () => {
+    const db = fakeDb({
+      body_composition: [],
+      body_measurements: [
+        { measured_at: '2026-11-20', weight_kg: 80, waist_cm: 92 },
+        { measured_at: '2026-11-01', weight_kg: 81, waist_cm: 95 },
+      ],
+      profiles: [{ height_cm: 175 }],
+    })
+    const out = JSON.parse(await runCoachTool(db, 'u1', 'get_body', {}))
+    expect(out.waist_to_height).toEqual({ ratio: 0.53, nice_band: 'increased', measured_at: '2026-11-20' })
+  })
+
   it('adds up the food diary per day', async () => {
     const db = fakeDb({
       food_logs: [

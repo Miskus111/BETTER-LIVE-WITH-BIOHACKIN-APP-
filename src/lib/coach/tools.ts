@@ -1,4 +1,5 @@
 import 'server-only'
+import { waistCategory, waistToHeight } from '@/lib/tools/waist-height'
 import { trendChange, weeklyRate, withTrend } from '@/lib/body/weight'
 import type Anthropic from '@anthropic-ai/sdk'
 import { z } from 'zod'
@@ -73,7 +74,7 @@ export const COACH_TOOLS: Anthropic.Beta.BetaTool[] = [
   {
     name: 'get_body',
     description:
-      'Body weight trend (7-day average, 30-day change, weekly rate), tape measurements (waist, hips, chest, arm, thigh) and InBody-style body-composition scans, newest first.',
+      'Body weight trend (7-day average, 30-day change, weekly rate), tape measurements (waist, hips, chest, arm, thigh), the waist-to-height ratio with its NICE band (healthy < 0.5) and InBody-style body-composition scans, newest first.',
     input_schema: { type: 'object', properties: {}, additionalProperties: false },
   },
   {
@@ -258,7 +259,7 @@ export async function runCoachTool(
       return JSON.stringify({ latest: [...latest.values()] })
     }
     case 'get_body': {
-      const [{ data }, { data: tape }] = await reads([
+      const [{ data }, { data: tape }, { data: prof }] = await reads([
         db
           .from('body_composition')
           .select('measured_on, weight_kg, skeletal_muscle_kg, body_fat_pct, visceral_fat_level')
@@ -270,7 +271,14 @@ export async function runCoachTool(
           .select('measured_at, weight_kg, waist_cm, hips_cm, chest_cm, arm_cm, thigh_cm')
           .order('measured_at', { ascending: false })
           .limit(60),
+        db.from('profiles').select('height_cm').eq('id', userId).maybeSingle(),
       ])
+      // the same measure the app shows: newest waist / profile height, NICE bands (adults with BMI under 35)
+      const lastWaist = (tape ?? []).find((r: { waist_cm: number | null }) => r.waist_cm !== null)
+      const whtr =
+        lastWaist && prof?.height_cm
+          ? waistToHeight(Number(lastWaist.waist_cm), Number(prof.height_cm))
+          : null
       const weights = withTrend(
         (tape ?? [])
           .filter((r: { weight_kg: number | null }) => r.weight_kg !== null)
@@ -285,6 +293,10 @@ export async function runCoachTool(
         weight_change_30d_kg: trendChange(weights, 30),
         weight_rate_kg_per_week: weeklyRate(weights, 28),
         recent_measurements: (tape ?? []).slice(0, 20),
+        waist_to_height:
+          whtr === null
+            ? null
+            : { ratio: whtr, nice_band: waistCategory(whtr), measured_at: lastWaist.measured_at },
       })
     }
     case 'get_pain_and_recovery': {
