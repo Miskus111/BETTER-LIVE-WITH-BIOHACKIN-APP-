@@ -472,6 +472,15 @@ test('food diary in English shows English food and nutrient names', async ({ pag
   await expect(page.getByTestId('eat-week')).toContainText('2,310')
 })
 
+test('supplements: when the data could not be loaded, it says the warnings may be incomplete', async ({
+  page,
+}) => {
+  await page.goto('/preview/stack-load-error')
+  await expect(page.getByTestId('stack-load-error')).toContainText('upozornění na interakce')
+  await page.goto('/preview/stack')
+  await expect(page.getByTestId('stack-load-error')).toHaveCount(0)
+})
+
 test('supplements: each item shows the last 7 days as dots', async ({ page }) => {
   await page.goto('/preview/stack')
   const weeks = page.getByTestId('supp-week')

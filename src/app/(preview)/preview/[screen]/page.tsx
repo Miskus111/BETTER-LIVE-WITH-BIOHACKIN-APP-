@@ -73,6 +73,8 @@ export default async function Preview({
       return <PainFlow region="lower_back" />
     case 'routine':
       return <RoutinePlayer routine={ROUTINES[0]} />
+    case 'stack-load-error':
+      return <StackTracker medications={null} rows={[]} loadFailed />
     case 'stack':
       return (
         <StackTracker

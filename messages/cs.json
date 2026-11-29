@@ -529,6 +529,7 @@
     "cond_liver": "Onemocnění jater",
     "conditionsNote": "Upozorníme na doplňky, které v té situaci patří k lékaři. Zůstává jen v tomto zařízení.",
     "saveError": "Doplněk se nepodařilo uložit. Zkontrolujte připojení a zkuste to znovu.",
+    "loadError": "Nepodařilo se načíst všechna data. Seznam ani upozornění na interakce s léky nemusí být úplné — obnovte prosím stránku.",
     "libraryMissing": "Knihovna doplňků ještě není nahraná. Zkuste to prosím později.",
     "forProfile": "Podle vašeho profilu",
     "forProfileNote": "Obecná doporučení podle stravy a ročního období, ne lékařská rada. Při nemoci nebo lécích se poraďte s lékařem.",

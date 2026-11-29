@@ -37,7 +37,16 @@ const ICON: Record<SafetyIssue['level'], typeof AlertTriangle> = {
   timing: Clock,
 }
 
-export function StackTracker({ rows, medications }: { rows: StackRow[]; medications: string | null }) {
+export function StackTracker({
+  rows,
+  medications,
+  loadFailed = false,
+}: {
+  rows: StackRow[]
+  medications: string | null
+  /** the stack or the medication list could not be loaded: the warnings below may be incomplete */
+  loadFailed?: boolean
+}) {
   const t = useTranslations('supp')
   const ev = useTranslations('evidence')
   const locale = useLocale() as 'cs' | 'en'
@@ -150,6 +159,11 @@ export function StackTracker({ rows, medications }: { rows: StackRow[]; medicati
     <div className="space-y-10">
       <section>
         <h2 className="eyebrow mb-3">{t('stack')}</h2>
+        {loadFailed && (
+          <p role="alert" className="mb-3 text-[13px] text-[#ff9b9b]" data-testid="stack-load-error">
+            {t('loadError')}
+          </p>
+        )}
         {listError && (
           <p role="alert" className="mb-3 text-[13px] text-[#ff9b9b]" data-testid="stack-error">
             {listError}
