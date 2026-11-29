@@ -7,6 +7,12 @@
   překlep se tiše nezahodí. Aplikace řekne, u kterého ukazatele je chyba.
 - **Váha a obvody:** míry zapsané pod „Další obvody“ se po sbalení sekce už neztratí. Nesmyslná hodnota ukáže
   pole a povolený rozsah.
+- **Export dat** je úplný (i objednávky a vlastní cviky, potraviny a recepty) a při chybě to řekne, místo aby
+  stáhl neúplný soubor.
+- **Nastavení:** odvolání souhlasu se zdravotními daty i smazání účtu při chybě nic netvrdí; smazání účtu se
+  zastaví dřív, než by po účtu zůstaly fotky a laboratorní zprávy.
+- **AI kouč a čtení laboratorních zpráv:** když AI služba selže, denní zpráva se vrátí; odmítnutý dotaz už v
+  seznamu nenechá prázdnou konverzaci.
 - **Denní check-in a jídelníček:** místo obecné chyby řeknou, které číslo je špatně a jaký je rozsah; překlep
   v gramech už „nedělá nic“, ale ohlásí se.
 
