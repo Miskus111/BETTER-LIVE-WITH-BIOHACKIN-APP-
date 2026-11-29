@@ -8,7 +8,11 @@ import { CONSENT_VERSION } from '@/lib/onboarding/options'
 export async function withdrawHealthConsent() {
   const s = await getSession()
   if (!s) redirect('/login')
-  await s.supabase.from('consents').insert({ kind: 'health_data', granted: false, version: CONSENT_VERSION })
+  const { error } = await s.supabase
+    .from('consents')
+    .insert({ kind: 'health_data', granted: false, version: CONSENT_VERSION })
+  // never tell someone their consent is withdrawn when nothing was recorded
+  if (error) redirect('/settings?consent=error')
   redirect('/onboarding?step=consent')
 }
 
@@ -25,7 +29,9 @@ export async function deleteAccount(formData: FormData) {
     // list() returns at most `limit` files: keep removing pages until the folder is empty
     for (let round = 0; round < 100; round++) {
       const { data, error } = await admin.storage.from(bucket).list(s.user.id, { limit: 1000 })
-      if (error || !data?.length) break
+      // a failed listing must stop the deletion: otherwise the account goes and the health files stay
+      if (error) redirect('/settings?delete=error')
+      if (!data?.length) break
       const { error: rm } = await admin.storage.from(bucket).remove(data.map((f) => `${s.user.id}/${f.name}`))
       if (rm) redirect('/settings?delete=error')
       if (data.length < 1000) break

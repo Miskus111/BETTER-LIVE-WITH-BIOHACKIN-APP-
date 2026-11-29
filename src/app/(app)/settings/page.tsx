@@ -14,7 +14,11 @@ export async function generateMetadata() {
   return { title: t('settings') }
 }
 
-export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ delete?: string }> }) {
+export default async function SettingsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ delete?: string; consent?: string }>
+}) {
   const { user, profile, supabase } = await requireAppUser()
   const plan = await getPlan(supabase, user.id)
   const free = isFreeMode()
@@ -22,7 +26,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   const c = await getTranslations('common')
   // numbers in the app's language ("72.4" in English, "72,4" in Czech)
   const nl = (await getLocale()) === 'en' ? 'en' : 'cs-CZ'
-  const { delete: del } = await searchParams
+  const { delete: del, consent } = await searchParams
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="display text-[44px]">{t('title')}</h1>
@@ -81,6 +85,11 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             <button className="btn btn-ghost w-full justify-start !py-2 text-left !whitespace-normal">
               <ShieldOff size={15} className="shrink-0" aria-hidden /> {t('withdrawConsent')}
             </button>
+            {consent === 'error' && (
+              <p className="mt-2 text-[13px] text-[#ff9b9b]" role="alert">
+                {t('withdrawError')}
+              </p>
+            )}
           </form>
           <form action={deleteAccount} className="border-warn/25 rounded-xl border p-4">
             <p className="text-[14px]">{t('deleteConfirm')}</p>
@@ -90,8 +99,16 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
               })}
               <input name="confirm" className="field mt-1.5" autoComplete="off" />
             </label>
-            {del === 'confirm' && <p className="mt-2 text-[13px] text-[#ff9b9b]">{t('confirmMismatch')}</p>}
-            {del === 'error' && <p className="mt-2 text-[13px] text-[#ff9b9b]">{t('deleteError')}</p>}
+            {del === 'confirm' && (
+              <p className="mt-2 text-[13px] text-[#ff9b9b]" role="alert">
+                {t('confirmMismatch')}
+              </p>
+            )}
+            {del === 'error' && (
+              <p className="mt-2 text-[13px] text-[#ff9b9b]" role="alert">
+                {t('deleteError')}
+              </p>
+            )}
             <button className="btn mt-3 border border-[#ff8b8b]/50 !py-2 text-[#ff9b9b] hover:bg-[#ff8b8b]/10">
               <Trash2 size={15} aria-hidden /> {t('delete')}
             </button>

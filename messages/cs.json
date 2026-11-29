@@ -308,6 +308,7 @@
     "confirmWord": "SMAZAT",
     "confirmMismatch": "Potvrzovací slovo nesouhlasí.",
     "deleteError": "Účet se nepodařilo smazat. Zkuste to prosím znovu.",
+    "withdrawError": "Souhlas se nepodařilo odvolat — nic se nezměnilo. Zkuste to prosím znovu.",
     "withdrawConsent": "Odvolat souhlas se zpracováním údajů o zdraví",
     "seePricing": "Porovnat tarify Zdarma a Pro",
     "changePassword": "Změnit heslo"
