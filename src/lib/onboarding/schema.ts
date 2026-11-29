@@ -8,6 +8,13 @@ export const ageOn = ageFrom
 
 export const isAdult = (birthDate: string, today = new Date()) => ageOn(birthDate, today) >= 18
 
+/** A typed decimal: Czech users write "72,5" (and sometimes "1 250"); plain coercion turned that into NaN. */
+const decimal = (min: number, max: number) =>
+  z.preprocess(
+    (v) => (typeof v === 'string' ? v.trim().replace(/\s+/g, '').replace(',', '.') : v),
+    z.coerce.number().min(min).max(max),
+  )
+
 /** Splits "a, b ,c" into trimmed, de-duplicated, non-empty items (max 30, 40 chars each). */
 export const csvList = z
   .string()
@@ -33,8 +40,8 @@ export const aboutSchema = z.object({
     .refine((v) => ageOn(v) <= 110, 'invalid')
     .refine((v) => isAdult(v), 'underage'),
   sex: z.enum(['female', 'male']),
-  heightCm: z.coerce.number().min(120).max(250),
-  weightKg: z.coerce.number().min(30).max(300),
+  heightCm: decimal(120, 250),
+  weightKg: decimal(30, 300),
   adultConfirmed: z.literal(true),
 })
 

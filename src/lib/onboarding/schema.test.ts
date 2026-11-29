@@ -60,6 +60,13 @@ describe('onboardingSchema', () => {
     expect(r.heightCm).toBe(168)
     expect(r.allergiesOther).toEqual(['kiwi'])
   })
+  it('accepts a decimal comma in height and weight (as Czech users type them)', () => {
+    const r = onboardingSchema.parse({ ...valid, heightCm: ' 168,5 ', weightKg: '72,5' })
+    expect(r.heightCm).toBe(168.5)
+    expect(r.weightKg).toBe(72.5)
+    expect(onboardingSchema.safeParse({ ...valid, weightKg: '' }).success).toBe(false)
+    expect(onboardingSchema.safeParse({ ...valid, weightKg: '72kg' }).success).toBe(false)
+  })
   it('rejects a minor even if the checkbox is ticked', () => {
     const r = onboardingSchema.safeParse({ ...valid, birthDate: `${new Date().getFullYear() - 17}-01-01` })
     expect(r.success).toBe(false)
