@@ -782,6 +782,13 @@
     "toRecords": "Osobní rekordy u všech cviků"
   },
   "weight": {
+    "whtrTitle": "Pas k výšce (podle posledního měření pasu)",
+    "whtr_low": "pod 0,4 — velmi štíhlý pas",
+    "whtr_healthy": "bez zvýšeného rizika",
+    "whtr_increased": "zvýšené riziko",
+    "whtr_high": "vysoké riziko",
+    "whtrLimit": "Pro výšku {height} cm je hranice pas do {limit} cm (NICE).",
+    "whtrMore": "Co to znamená →",
     "deleteError": "Záznam se nepodařilo smazat. Zkuste to prosím znovu.",
     "confirmDelete": "Smazat tento záznam?",
     "title": "Váha a míry",

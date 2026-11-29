@@ -55,7 +55,13 @@ export default async function WeightPage() {
         <LoadWarning failed={loadFailed} />
         <p className="text-muted mt-2 max-w-2xl text-[15px]">{t('intro')}</p>
       </div>
-      <WeightTracker rows={(rows ?? []) as MeasurementRow[]} today={today} goal={goal} />
+      <WeightTracker
+        rows={(rows ?? []) as MeasurementRow[]}
+        today={today}
+        goal={goal}
+        // no risk rating of the body when eating-disorder signals are present
+        heightCm={!risk && p?.height_cm ? Number(p.height_cm) : null}
+      />
       <p className="text-subtle max-w-2xl text-[13px]">{t('note')}</p>
     </div>
   )

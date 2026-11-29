@@ -433,6 +433,21 @@ test('weight: trend chart, stats and entries render from weigh-ins', async ({ pa
   await expect(page.locator('tbody tr').first()).toContainText('kg')
 })
 
+test('weight: waist-to-height from the latest waist measurement and the height, with the NICE limit', async ({
+  page,
+}) => {
+  await page.goto('/preview/weight')
+  const w = page.getByTestId('whtr')
+  // newest waist 87.25 cm, height 175 cm → 0.4986, shown and rated as 0.50
+  await expect(w).toContainText('0,50')
+  await expect(w).toContainText('zvýšené riziko')
+  await expect(w).toContainText('do 87 cm')
+  await expect(w.getByRole('link', { name: 'Co to znamená →' })).toHaveAttribute(
+    'href',
+    /\/jak-funguje-telo\/bmi-a-pas$/,
+  )
+})
+
 test('weight: an implausible value names its field, also one hidden under more measures', async ({
   page,
 }) => {

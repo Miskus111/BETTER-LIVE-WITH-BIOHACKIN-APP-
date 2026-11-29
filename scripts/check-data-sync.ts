@@ -28,6 +28,7 @@ const SHARED_LIB = [
   'motion.ts',
   'nutrition.ts',
   'site.ts',
+  'tools/waist-height.ts',
 ]
 
 const walk = (dir: string): string[] =>

@@ -1,4 +1,6 @@
 'use client'
+import { waistCategory, waistLimit, waistToHeight, type WaistCategory } from '@/lib/tools/waist-height'
+import { webUrl } from '@/lib/web'
 import { MEASUREMENT_LIMITS, type MeasurementField } from '@/lib/body/measurement'
 import { parseNumberField } from '@/lib/number-field'
 
@@ -43,15 +45,24 @@ export interface MeasurementRow {
 
 const EXTRA = ['hips_cm', 'chest_cm', 'arm_cm', 'thigh_cm'] as const
 const RANGES = [30, 90, 365] as const
+const WHTR_TONE: Record<WaistCategory, string> = {
+  low: 'text-muted',
+  healthy: 'text-bio',
+  increased: 'text-warn',
+  high: 'text-[#ff9b9b]',
+}
 
 export function WeightTracker({
   rows,
   today,
   goal,
+  heightCm = null,
 }: {
   rows: MeasurementRow[]
   today: string
   goal: 'lose' | 'gain' | 'keep'
+  /** from the profile; null hides the waist-to-height ratio (also when weight is shown neutrally) */
+  heightCm?: number | null
 }) {
   const t = useTranslations('weight')
   const locale = useLocale()
@@ -63,6 +74,14 @@ export function WeightTracker({
   const [delError, setDelError] = useState<string | null>(null)
   const [range, setRange] = useState<(typeof RANGES)[number]>(90)
 
+  const nf2 = useMemo(
+    () =>
+      new Intl.NumberFormat(locale === 'en' ? 'en' : 'cs-CZ', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }),
+    [locale],
+  )
   const nf = useMemo(
     () => new Intl.NumberFormat(locale === 'en' ? 'en' : 'cs-CZ', { maximumFractionDigits: 1 }),
     [locale],
@@ -90,6 +109,9 @@ export function WeightTracker({
     .sort((a, b) => a.date.localeCompare(b.date))
 
   const last = all[all.length - 1]
+  // waist-to-height from the newest waist measurement, whatever the chart range (NICE: keep it under 0.5)
+  const lastWaist = [...rows].reverse().find((r) => r.waist_cm !== null)
+  const whtr = lastWaist && heightCm ? waistToHeight(Number(lastWaist.waist_cm), heightCm) : null
   const ch30 = trendChange(all, 30)
   const rate = weeklyRate(all, 28)
   const total = all.length > 1 ? Math.round((last.trend - all[0].trend) * 10) / 10 : null
@@ -326,6 +348,24 @@ export function WeightTracker({
           </p>
         )}
       </section>
+
+      {whtr !== null && heightCm && (
+        <section className="card p-4" data-testid="whtr">
+          <p className="text-subtle text-[13px]">{t('whtrTitle')}</p>
+          <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="font-mono text-[22px]">{nf2.format(whtr)}</span>
+            <span className={cx('text-[14.5px]', WHTR_TONE[waistCategory(whtr)])}>
+              {t(`whtr_${waistCategory(whtr)}`)}
+            </span>
+          </p>
+          <p className="text-muted mt-1 text-[13.5px]">
+            {t('whtrLimit', { height: heightCm, limit: waistLimit(heightCm) })}{' '}
+            <a href={webUrl('/jak-funguje-telo/bmi-a-pas')} className="link">
+              {t('whtrMore')}
+            </a>
+          </p>
+        </section>
+      )}
 
       {waist.length > 1 && (
         <section aria-labelledby="waist-chart">

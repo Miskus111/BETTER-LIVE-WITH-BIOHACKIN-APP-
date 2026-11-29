@@ -2,6 +2,8 @@
 
 ## Nevydáno
 
+- **Váha:** poměr pasu k výšce z posledního měření pasu a výšky v profilu, s hranicí podle NICE a odkazem na
+  vysvětlení na webu (při signálech poruchy příjmu potravy se nezobrazuje).
 - **Historie sportu:** název sportu česky (dřív „running“), vzdálenost s desetinnou čárkou, průměrný tep a
   tepová zóna 1–5 podle věku.
 - **Mapa bolesti:** u každého místa šipka, jestli se bolest zlepšuje (↓) nebo zhoršuje (↑) — z posledních

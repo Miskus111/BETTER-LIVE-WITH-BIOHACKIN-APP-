@@ -143,7 +143,7 @@ export default async function Preview({
         arm_cm: null,
         thigh_cm: null,
       }))
-      return <WeightTracker rows={rows} today={today} goal="lose" />
+      return <WeightTracker rows={rows} today={today} goal="lose" heightCm={175} />
     }
     case 'photos': {
       const today = new Date().toISOString().slice(0, 10)
