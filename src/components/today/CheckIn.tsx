@@ -6,18 +6,13 @@ import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { saveCheckIn, type CheckInInput } from '@/app/(app)/today/actions'
-
-const n = (v: FormDataEntryValue | null) => {
-  const s = String(v ?? '')
-    .trim()
-    .replace(',', '.')
-  return s === '' ? null : Number(s)
-}
+import { CHECKIN_LIMITS, parseCheckInField } from '@/lib/today/checkin'
 
 export function CheckIn({ date, initial }: { date: string; initial: Partial<CheckInInput> }) {
   const t = useTranslations('today')
   const router = useRouter()
   const [msg, setMsg] = useState<string | null>(null)
+  const [bad, setBad] = useState<string[]>([])
   const [pending, start] = useSafeTransition(() => setMsg(t('checkinError')))
   const fields = [
     ['sleep_hours', 'h', 'decimal'],
@@ -36,7 +31,16 @@ export function CheckIn({ date, initial }: { date: string; initial: Partial<Chec
       onSubmit={(e) => {
         e.preventDefault()
         const f = new FormData(e.currentTarget)
-        const input = { date, ...Object.fromEntries(fields.map(([k]) => [k, n(f.get(k))])) } as CheckInInput
+        const values = fields.map(([k]) => [k, parseCheckInField(k, String(f.get(k) ?? ''))] as const)
+        const invalid = values.filter(([, v]) => v === undefined).map(([k]) => k)
+        setBad(invalid)
+        if (invalid.length) {
+          const l = CHECKIN_LIMITS[invalid[0]]
+          setMsg(t('checkinInvalid', { field: t(`f_${invalid[0]}`), min: l.min, max: l.max }))
+          e.currentTarget.querySelector<HTMLInputElement>(`[name="${invalid[0]}"]`)?.focus()
+          return
+        }
+        const input = { date, ...Object.fromEntries(values) } as CheckInInput
         start(async () => {
           const r = await saveCheckIn(input)
           setMsg(r.ok ? t('checkinSaved') : t('checkinError'))
@@ -52,7 +56,13 @@ export function CheckIn({ date, initial }: { date: string; initial: Partial<Chec
         {fields.map(([k, unit, mode]) => (
           <label key={k} className="text-[13.5px]">
             {t(`f_${k}`)} {unit && <span className="text-subtle">({unit})</span>}
-            <input name={k} inputMode={mode} defaultValue={initial[k] ?? ''} className="field mt-1 !py-1.5" />
+            <input
+              name={k}
+              inputMode={mode}
+              defaultValue={initial[k] ?? ''}
+              aria-invalid={bad.includes(k) || undefined}
+              className="field mt-1 !py-1.5"
+            />
           </label>
         ))}
       </div>

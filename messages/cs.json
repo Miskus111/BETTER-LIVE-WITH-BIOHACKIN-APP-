@@ -260,6 +260,7 @@
     "checkinSave": "Uložit",
     "checkinSaved": "Uloženo.",
     "checkinError": "Uložení se nepovedlo.",
+    "checkinInvalid": "Zkontrolujte: {field} (rozsah {min}–{max}).",
     "f_sleep_hours": "Spánek",
     "f_sleep_quality": "Kvalita spánku",
     "f_steps": "Kroky",

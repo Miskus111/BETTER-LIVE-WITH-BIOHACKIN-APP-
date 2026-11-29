@@ -359,6 +359,18 @@ test('today: strong recent pain gets its own tip; reading follows pain, goals an
   await expect(week.getByTestId('week-steps')).toContainText('+')
 })
 
+test('today check-in names the field that is out of range instead of a generic save error', async ({
+  page,
+}) => {
+  await page.goto('/preview/today')
+  const form = page.getByTestId('checkin')
+  await form.getByLabel('Stres').fill('7')
+  await form.getByRole('button', { name: 'Uložit' }).click()
+  await expect(form.getByRole('status')).toHaveText('Zkontrolujte: Stres (rozsah 1–5).')
+  await expect(form.getByLabel('Stres')).toHaveAttribute('aria-invalid', 'true')
+  await expect(form.getByLabel('Stres')).toBeFocused()
+})
+
 test('mobility: routines that suit the profile come first and are marked', async ({ page }) => {
   // preview person: desk job, lower back pain, runs
   await page.goto('/preview/mobility')

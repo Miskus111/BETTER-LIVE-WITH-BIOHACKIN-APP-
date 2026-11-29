@@ -2,16 +2,21 @@
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { getSession } from '@/lib/auth'
+import { CHECKIN_LIMITS } from '@/lib/today/checkin'
 
+const lim = (k: keyof typeof CHECKIN_LIMITS) => {
+  const l = CHECKIN_LIMITS[k]
+  return (l.int ? z.number().int() : z.number()).min(l.min).max(l.max).nullable()
+}
 const CheckIn = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  sleep_hours: z.number().min(0).max(16).nullable(),
-  sleep_quality: z.number().int().min(1).max(5).nullable(),
-  steps: z.number().int().min(0).max(150000).nullable(),
-  water_ml: z.number().int().min(0).max(15000).nullable(),
-  hrv_ms: z.number().int().min(5).max(300).nullable(),
-  resting_hr: z.number().int().min(25).max(150).nullable(),
-  stress: z.number().int().min(1).max(5).nullable(),
+  sleep_hours: lim('sleep_hours'),
+  sleep_quality: lim('sleep_quality'),
+  steps: lim('steps'),
+  water_ml: lim('water_ml'),
+  hrv_ms: lim('hrv_ms'),
+  resting_hr: lim('resting_hr'),
+  stress: lim('stress'),
 })
 export type CheckInInput = z.infer<typeof CheckIn>
 

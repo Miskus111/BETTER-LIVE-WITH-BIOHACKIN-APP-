@@ -260,6 +260,7 @@
     "checkinSave": "Save",
     "checkinSaved": "Saved.",
     "checkinError": "Could not save.",
+    "checkinInvalid": "Check: {field} (range {min}–{max}).",
     "f_sleep_hours": "Sleep",
     "f_sleep_quality": "Sleep quality",
     "f_steps": "Steps",
