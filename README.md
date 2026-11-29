@@ -118,5 +118,6 @@ Podrobný postup krok za krokem: [docs/nasazeni.md](docs/nasazeni.md).
 - Vercel: nový projekt z tohoto repozitáře, region se nastaví z `vercel.json` (Stockholm). Proměnné prostředí z
   `.env.example`, hlavně Supabase, `NEXT_PUBLIC_WEB_URL` (adresa webu) a `NEXT_PUBLIC_SITE_URL` (adresa aplikace).
 - Supabase → Auth → URL Configuration: Site URL = adresa aplikace, Redirect URLs `https://<aplikace>/auth/callback`.
-- Spustit migrace `20261119000000_ai_usage_atomic.sql` a `20261121000000_advisor_hardening.sql`; zapnout ochranu
+- Spustit migrace `20261119000000_ai_usage_atomic.sql`, `20261121000000_advisor_hardening.sql` a
+  `20261129000000_ai_release_call.sql`; zapnout ochranu
   proti uniklým heslům.

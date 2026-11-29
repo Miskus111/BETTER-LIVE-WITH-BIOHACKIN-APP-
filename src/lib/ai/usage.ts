@@ -33,10 +33,13 @@ function admin(): Db | null {
  * read but never write (RLS), so the allowance can't be reset by deleting chat history.
  * Returns `null` when the service key is missing, `false` when the limit is used up.
  */
-export async function reserveAiCall(userId: string, limit: number): Promise<boolean | null> {
+export async function reserveAiCall(
+  userId: string,
+  limit: number,
+  day = usageDay(),
+): Promise<boolean | null> {
   const db = admin()
   if (!db) return null
-  const day = usageDay()
   // atomic path (migration 20261119000000): one UPDATE … WHERE messages < limit, race-free
   const rpc = await db.rpc('reserve_ai_call', { p_user: userId, p_day: day, p_limit: limit })
   if (!rpc.error) return rpc.data === true
@@ -53,6 +56,35 @@ export async function reserveAiCall(userId: string, limit: number): Promise<bool
     .from('ai_usage')
     .upsert({ user_id: userId, day, messages: used + 1 }, { onConflict: 'user_id,day' })
   return error ? null : true
+}
+
+/**
+ * Give back a reserved call the model never answered (API error, overload). Pass the `day` the slot was reserved
+ * on, so a call failing just after midnight doesn't refund tomorrow's allowance. Never throws.
+ */
+export async function releaseAiCall(userId: string, day: string) {
+  const db = admin()
+  if (!db) return
+  try {
+    const rpc = await db.rpc('release_ai_call', { p_user: userId, p_day: day })
+    if (!rpc.error) return
+    // fallback until the migration is applied
+    const { data } = await db
+      .from('ai_usage')
+      .select('messages')
+      .eq('user_id', userId)
+      .eq('day', day)
+      .maybeSingle()
+    const used = (data?.messages as number | undefined) ?? 0
+    if (used > 0)
+      await db
+        .from('ai_usage')
+        .update({ messages: used - 1 })
+        .eq('user_id', userId)
+        .eq('day', day)
+  } catch {
+    // accounting must never break the feature
+  }
 }
 
 /** Add the tokens a call actually used (also for refusals and aborted tool loops). */

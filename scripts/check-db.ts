@@ -24,6 +24,7 @@ if (!url || !key) {
 const EXPECTED: { fn: string; migration: string }[] = [
   { fn: 'reserve_ai_call', migration: 'supabase/migrations/20261119000000_ai_usage_atomic.sql' },
   { fn: 'add_ai_tokens', migration: 'supabase/migrations/20261119000000_ai_usage_atomic.sql' },
+  { fn: 'release_ai_call', migration: 'supabase/migrations/20261129000000_ai_release_call.sql' },
 ]
 
 async function main() {

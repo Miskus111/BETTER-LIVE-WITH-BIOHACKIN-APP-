@@ -73,6 +73,20 @@ await db.query(`select public.add_ai_tokens($1, '2026-11-22', 10, 5)`, [u])
 const row = (await db.query(`select * from public.ai_usage where user_id = $1`, [u])).rows[0]
 ok(JSON.stringify(res) === '[true,true,true,false]', 'AI calls stop at the daily limit')
 ok(row.messages === 3 && row.input_tokens === 110 && row.output_tokens === 55, 'AI token usage adds up')
+// a call the model never answered is given back, never below zero, and frees a slot for the next request
+await db.query(`select public.release_ai_call($1, '2026-11-22')`, [u])
+const afterRelease = (await db.query(`select messages from public.ai_usage where user_id = $1`, [u])).rows[0]
+const again = (await db.query(`select public.reserve_ai_call($1, '2026-11-22', 3) ok`, [u])).rows[0].ok
+for (let i = 0; i < 5; i++) await db.query(`select public.release_ai_call($1, '2026-11-22')`, [u])
+const floor = (await db.query(`select messages from public.ai_usage where user_id = $1`, [u])).rows[0]
+const exr = await db.query(
+  `select has_function_privilege('authenticated','public.release_ai_call(uuid, date)','execute') auth`,
+)
+ok(
+  afterRelease.messages === 2 && again && floor.messages === 0,
+  'a released AI call frees its slot, never below 0',
+)
+ok(!exr.rows[0].auth, 'release_ai_call is not callable by users')
 
 // --- isolation between users (RLS): user A must not see, change or write user B's rows in any user table
 // generic row builder: satisfies NOT NULL, IN-list checks and foreign keys using existing rows

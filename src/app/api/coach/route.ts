@@ -10,7 +10,7 @@ import { AI_MODEL, fallbackParams, getAnthropic } from '@/lib/ai/client'
 import { coachDailyLimit, hasAccess } from '@/lib/billing'
 import { EATING_INSTRUCTION, FIXED_REPLY, screenMessage } from '@/lib/coach/safety'
 import { COACH_TOOLS, runCoachTool } from '@/lib/coach/tools'
-import { addTokens, reserveAiCall, usageDayStart } from '@/lib/ai/usage'
+import { addTokens, releaseAiCall, reserveAiCall, usageDay, usageDayStart } from '@/lib/ai/usage'
 
 export const runtime = 'nodejs'
 export const maxDuration = 120
@@ -105,7 +105,8 @@ export async function POST(req: Request) {
   const ai = getAnthropic()
   if (!ai) return NextResponse.json({ error: 'ai_not_configured' }, { status: 503 })
 
-  const reserved = await reserveAiCall(s.user.id, limit)
+  const day = usageDay()
+  const reserved = await reserveAiCall(s.user.id, limit, day)
   if (reserved === false) return NextResponse.json({ error: 'limit', limit }, { status: 429 })
   if (reserved === null) {
     // no service key (local development): fall back to counting today's own messages
@@ -201,6 +202,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'too_many_steps' }, { status: 500 })
   } catch (e) {
     if (e instanceof Anthropic.APIError) console.error('[coach] Anthropic API error', e.status, e.message)
+    // the model never answered at all: don't charge the user's daily allowance for the provider's failure
+    if (reserved && !inputTokens && !outputTokens) await releaseAiCall(s.user.id, day)
     if (e instanceof Anthropic.RateLimitError)
       return NextResponse.json({ error: 'rate_limited' }, { status: 429 })
     if (e instanceof Anthropic.APIError) return NextResponse.json({ error: 'ai_error' }, { status: 502 })
