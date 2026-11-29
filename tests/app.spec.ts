@@ -184,6 +184,21 @@ test('supplement stack tells you when ticking a dose or removing fails', async (
   await expect(page.getByTestId('stack-error')).toContainText('Doplněk se nepodařilo uložit')
 })
 
+test('supplement stack: removing asks first, and cancelling changes nothing', async ({ page }) => {
+  let writes = 0
+  await page.route('**/rest/v1/user_supplements**', (route) => {
+    writes++
+    return route.fulfill({ status: 204, body: '' })
+  })
+  await page.goto('/preview/stack')
+  page.once('dialog', (d) => d.dismiss())
+  await page.getByRole('button', { name: 'Odebrat', exact: true }).first().click()
+  expect(writes).toBe(0)
+  page.once('dialog', (d) => d.accept())
+  await page.getByRole('button', { name: 'Odebrat', exact: true }).first().click()
+  await expect.poll(() => writes).toBe(1)
+})
+
 test('body tab: own data stays in the app, the body map opens on the website', async ({ page }) => {
   await page.goto('/preview/body')
   await expect(page.getByTestId('weight-link')).toHaveAttribute('href', '/body/weight')

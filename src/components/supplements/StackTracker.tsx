@@ -208,7 +208,10 @@ export function StackTracker({
                   <button
                     type="button"
                     aria-label={t('remove')}
-                    onClick={() => remove(r.id)}
+                    onClick={() => {
+                      // dose, timing and reminder would be gone with one tap
+                      if (window.confirm(t('removeConfirm'))) remove(r.id)
+                    }}
                     className="text-subtle p-2 hover:text-[#ff9b9b]"
                   >
                     <Trash2 size={16} />

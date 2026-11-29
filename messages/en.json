@@ -533,6 +533,7 @@
     "conditionsNote": "We flag supplements that need a doctor in that situation. Stored only on this device.",
     "saveError": "The supplement couldn't be saved. Check your connection and try again.",
     "loadError": "Not all of your data could be loaded. The list and the medication interaction warnings may be incomplete — please reload the page.",
+    "removeConfirm": "Remove this supplement from your list? Its dose, timing and reminder will be deleted.",
     "libraryMissing": "The supplement library isn't loaded yet. Please try again later.",
     "forProfile": "Based on your profile",
     "forProfileNote": "General suggestions from your diet and the season, not medical advice. If you are ill or on medication, ask your doctor.",
