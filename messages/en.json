@@ -308,6 +308,7 @@
     "confirmWord": "DELETE",
     "confirmMismatch": "The confirmation word does not match.",
     "deleteError": "The account could not be deleted. Please try again.",
+    "exportError": "The export could not be completed. Please try again in a moment.",
     "withdrawError": "Consent could not be withdrawn — nothing changed. Please try again.",
     "withdrawConsent": "Withdraw consent to processing health data",
     "seePricing": "Compare Free and Pro plans",
