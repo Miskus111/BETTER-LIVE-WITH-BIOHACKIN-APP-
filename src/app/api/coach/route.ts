@@ -53,25 +53,32 @@ export async function POST(req: Request) {
     const { data } = await db.from('coach_conversations').select('id').eq('id', conversationId).maybeSingle()
     if (!data) conversationId = null
   }
-  if (!conversationId) {
-    const { data, error } = await db
-      .from('coach_conversations')
-      .insert({ title: message.slice(0, 60) })
-      .select('id')
-      .single()
-    if (error || !data) return NextResponse.json({ error: 'db' }, { status: 500 })
-    conversationId = data.id as string
-  }
-  const { data: history } = await db
-    .from('coach_messages')
-    .select('role, content')
-    .eq('conversation_id', conversationId)
-    .in('role', ['user', 'assistant'])
-    .order('created_at', { ascending: false })
-    .limit(20)
+  const { data: history } = conversationId
+    ? await db
+        .from('coach_messages')
+        .select('role, content')
+        .eq('conversation_id', conversationId)
+        .in('role', ['user', 'assistant'])
+        .order('created_at', { ascending: false })
+        .limit(20)
+    : { data: [] }
 
+  // a new conversation is created only once there is a reply to keep: a refused request (daily limit, AI
+  // unavailable, API error) used to leave an empty conversation in the history list
   const save = async (reply: string, tools: string[] = []) => {
-    await db.from('coach_messages').insert([
+    if (!conversationId) {
+      const { data, error } = await db
+        .from('coach_conversations')
+        .insert({ title: message.slice(0, 60) })
+        .select('id')
+        .single()
+      if (error || !data) {
+        console.error('[coach] conversation insert failed', error?.message)
+        return
+      }
+      conversationId = data.id as string
+    }
+    const { error } = await db.from('coach_messages').insert([
       { conversation_id: conversationId, role: 'user', content: message },
       {
         conversation_id: conversationId,
@@ -80,6 +87,7 @@ export async function POST(req: Request) {
         tool_calls: tools.length ? tools : null,
       },
     ])
+    if (error) console.error('[coach] message insert failed', error.message)
     await db
       .from('coach_conversations')
       .update({ updated_at: new Date().toISOString() })
