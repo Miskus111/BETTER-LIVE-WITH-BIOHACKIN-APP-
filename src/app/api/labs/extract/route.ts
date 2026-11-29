@@ -6,7 +6,7 @@ import { getSession } from '@/lib/auth'
 import { sniffLabFile } from '@/lib/labs/file-type'
 import { gate, getPlan } from '@/lib/plan'
 import { coachDailyLimit } from '@/lib/billing'
-import { addTokens, reserveAiCall } from '@/lib/ai/usage'
+import { addTokens, releaseAiCall, reserveAiCall, usageDay } from '@/lib/ai/usage'
 import { AI_MODEL, fallbackParams, getAnthropic } from '@/lib/ai/client'
 import { normalizeRow, type LabCandidate } from '@/lib/labs/markers'
 import { parseLabText } from '@/lib/labs/parse-text'
@@ -97,7 +97,8 @@ export async function POST(req: Request) {
   if (!ai) return NextResponse.json({ error: 'ai_not_configured', storage_path: null }, { status: 503 })
 
   // shares the daily AI allowance with the coach (counted server-side in ai_usage)
-  const reserved = await reserveAiCall(s.user.id, coachDailyLimit(await getPlan(s.supabase, s.user.id)))
+  const day = usageDay()
+  const reserved = await reserveAiCall(s.user.id, coachDailyLimit(await getPlan(s.supabase, s.user.id)), day)
   if (reserved === false) return NextResponse.json({ error: 'rate_limited' }, { status: 429 })
   // the allowance can't be counted without the service key; in production don't run unmetered calls
   if (reserved === null && process.env.VERCEL)
@@ -149,6 +150,8 @@ export async function POST(req: Request) {
     }
     return NextResponse.json(body)
   } catch (e) {
+    // the model never answered: the provider's failure doesn't cost the user a daily AI call
+    if (reserved && e instanceof Anthropic.APIError) await releaseAiCall(s.user.id, day)
     if (e instanceof Anthropic.RateLimitError)
       return NextResponse.json({ error: 'rate_limited' }, { status: 429 })
     if (e instanceof Anthropic.APIError) console.error('[labs] Anthropic API error', e.status, e.message)
