@@ -84,6 +84,8 @@ test('sign-in with an unconfirmed e-mail explains it and offers to send the e-ma
     resends++
     return route.fulfill({ status: 200, contentType: 'application/json', body: '{}' })
   })
+  // before hydration the button submits the plain HTML form and reloads the page
+  await page.waitForLoadState('networkidle')
   await page.locator('input[type="email"]').fill('unconfirmed@example.test')
   await page.locator('input[type="password"]').fill('correct-horse-battery')
   await page.getByRole('button', { name: /^(Přihlásit se|Sign in)$/ }).click()
