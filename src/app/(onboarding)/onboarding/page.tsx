@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server'
 import { isSupabaseConfigured } from '@/lib/supabase/env'
 import { getSession } from '@/lib/auth'
 import { SetupNotice } from '@/components/app/SetupNotice'
+import { splitAllergies } from '@/lib/onboarding/allergies'
 import { OnboardingWizard, type WizardInitial } from './OnboardingWizard'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,10 +17,13 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
   const s = await getSession()
   if (!s) redirect('/login?next=/onboarding')
   const { step } = await searchParams
-  const [{ data: prefs }, { data: goals }] = await Promise.all([
+  const [{ data: prefs, error: prefsError }, { data: goals, error: goalsError }] = await Promise.all([
     s.supabase.from('preferences').select('*').eq('user_id', s.user.id).maybeSingle(),
     s.supabase.from('goals').select('goal').order('priority'),
   ])
+  // a form filled with defaults instead of the saved answers would overwrite allergies and medications on save
+  if (prefsError || goalsError) throw new Error('onboarding: saved answers could not be loaded')
+  const allergies = splitAllergies(prefs?.allergies)
   const p = s.profile
   const initial: WizardInitial = {
     displayName: p?.display_name ?? '',
@@ -35,8 +39,8 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
     sessionMinutes: prefs?.session_minutes?.toString() ?? '60',
     equipment: (prefs?.equipment ?? []) as WizardInitial['equipment'],
     dietType: prefs?.diet_type ?? undefined,
-    allergies: (prefs?.allergies ?? []).filter((a) => !a.includes(' ')) as WizardInitial['allergies'],
-    allergiesOther: '',
+    allergies: allergies.known,
+    allergiesOther: allergies.other,
     dislikes: (prefs?.dislikes ?? []).join(', '),
     budget: prefs?.budget ?? undefined,
     painAreas: (prefs?.pain_areas ?? []) as WizardInitial['painAreas'],
