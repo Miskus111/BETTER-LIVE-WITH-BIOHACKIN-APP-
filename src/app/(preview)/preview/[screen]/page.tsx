@@ -68,7 +68,7 @@ export default async function Preview({
     case 'sport':
       return <SportForm />
     case 'pain-map':
-      return <PainMap latest={{ lower_back: 6, knee: 3 }} />
+      return <PainMap latest={{ lower_back: 6, knee: 3 }} trend={{ lower_back: 2, knee: -2.7, neck: 0.3 }} />
     case 'pain-lower-back':
       return <PainFlow region="lower_back" />
     case 'routine':

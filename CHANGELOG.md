@@ -2,6 +2,8 @@
 
 ## Nevydáno
 
+- **Mapa bolesti:** u každého místa šipka, jestli se bolest zlepšuje (↓) nebo zhoršuje (↑) — z posledních
+  hlášení, od změny o 1 bod.
 - **Trénink:** série, která překoná váš dosavadní osobní rekord (váha nebo odhad 1RM), dostane hned po
   odškrtnutí pohár „Nový osobní rekord“.
 - **Úvodní dotazník:** výška a váha s desetinnou čárkou („72,5“) projdou. Dřív první krok nešel dokončit.

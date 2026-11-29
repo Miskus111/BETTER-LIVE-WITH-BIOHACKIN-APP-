@@ -1,7 +1,8 @@
 'use client'
 
 import Link from '@/components/ui/Link'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
+import { cx } from '@/lib/format'
 import { BODY_PATH } from './body-outline'
 import type { Region } from '@/lib/pain/red-flags'
 
@@ -17,8 +18,17 @@ const POINTS: { region: Region; x: number; y: number }[] = [
   { region: 'wrist_elbow', x: 96, y: 366 },
 ]
 
-export function PainMap({ latest }: { latest: Partial<Record<Region, number>> }) {
+export function PainMap({
+  latest,
+  trend = {},
+}: {
+  latest: Partial<Record<Region, number>>
+  /** change of the 0–10 score over the reports (negative = better); shown from a 1-point change */
+  trend?: Partial<Record<Region, number | null>>
+}) {
   const t = useTranslations('mob')
+  const locale = useLocale()
+  const n1 = (n: number) => Math.abs(n).toLocaleString(locale === 'en' ? 'en' : 'cs-CZ')
   return (
     <div className="grid items-center gap-6 md:grid-cols-[280px_1fr]">
       <svg viewBox="0 0 400 920" className="mx-auto h-[460px] w-auto" role="group" aria-label={t('pain')}>
@@ -70,9 +80,28 @@ export function PainMap({ latest }: { latest: Partial<Record<Region, number>> })
                 className="card hover:border-cyan/40 flex items-center justify-between p-3 text-[14.5px]"
               >
                 {t(`regions.${p.region}`)}
-                {latest[p.region] !== undefined && (
-                  <span className="text-subtle font-mono text-[13px]">{latest[p.region]}/10</span>
-                )}
+                <span className="flex items-center gap-2">
+                  {(() => {
+                    const d = trend[p.region]
+                    if (d == null || Math.abs(d) < 1) return null
+                    return (
+                      <span
+                        className={cx('font-mono text-[12.5px]', d < 0 ? 'text-bio' : 'text-warn')}
+                        data-testid={`trend-${p.region}`}
+                      >
+                        <span aria-hidden>
+                          {d < 0 ? '↓' : '↑'} {n1(d)}
+                        </span>
+                        <span className="sr-only">
+                          {t(d < 0 ? 'trendBetter' : 'trendWorse', { n: n1(d) })}
+                        </span>
+                      </span>
+                    )
+                  })()}
+                  {latest[p.region] !== undefined && (
+                    <span className="text-subtle font-mono text-[13px]">{latest[p.region]}/10</span>
+                  )}
+                </span>
               </Link>
             </li>
           ))}

@@ -606,6 +606,8 @@
     "save": "Save report",
     "saved": "Report saved",
     "regionScore": "{region}, pain {score}/10",
+    "trendBetter": "{n} points better",
+    "trendWorse": "{n} points worse",
     "regions": {
       "neck": "Neck",
       "shoulder": "Shoulder",

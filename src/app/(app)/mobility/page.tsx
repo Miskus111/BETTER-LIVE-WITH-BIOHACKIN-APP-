@@ -3,7 +3,7 @@ import { HeartPulse } from 'lucide-react'
 import { LoadWarning } from '@/components/app/LoadWarning'
 import { requireAppUser } from '@/lib/auth'
 import { ROUTINES } from '@/data/mobility'
-import type { Region } from '@/lib/pain/red-flags'
+import { painTrend, type Region } from '@/lib/pain/red-flags'
 import { PainMap } from '@/components/mobility/PainMap'
 import { PainChart } from '@/components/mobility/PainChart'
 import { RoutineList } from '@/components/mobility/RoutineList'
@@ -34,7 +34,14 @@ export default async function MobilityPage() {
   })
   const reports = (data ?? []) as { region: Region; score: number; reported_at: string }[]
   const latest: Partial<Record<Region, number>> = {}
-  for (const r of reports) latest[r.region] = r.score
+  const byRegion: Partial<Record<Region, number[]>> = {}
+  for (const r of reports) {
+    latest[r.region] = r.score
+    ;(byRegion[r.region] ??= []).push(r.score) // reports come oldest first
+  }
+  const trend = Object.fromEntries(
+    Object.entries(byRegion).map(([region, scores]) => [region, painTrend(scores)]),
+  ) as Partial<Record<Region, number | null>>
 
   return (
     <div className="space-y-12">
@@ -57,7 +64,7 @@ export default async function MobilityPage() {
 
       <section id="pain">
         <h2 className="eyebrow mb-4">{t('pain')}</h2>
-        <PainMap latest={latest} />
+        <PainMap latest={latest} trend={trend} />
       </section>
 
       <section>

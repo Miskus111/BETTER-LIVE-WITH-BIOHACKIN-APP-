@@ -36,6 +36,15 @@ test('workout can be logged offline and is queued for sync', async ({ page, cont
   await expect(page).toHaveURL(/\/preview\/train$/)
 })
 
+test('pain map shows whether pain in an area is getting better or worse', async ({ page }) => {
+  await page.goto('/preview/pain-map')
+  await expect(page.getByTestId('trend-knee')).toContainText('↓ 2,7')
+  await expect(page.getByTestId('trend-knee')).toContainText('zlepšení o 2,7 bodu')
+  await expect(page.getByTestId('trend-lower_back')).toContainText('↑ 2')
+  // a change under 1 point is noise, not a trend
+  await expect(page.getByTestId('trend-neck')).toHaveCount(0)
+})
+
 test('pain map red flags block the exercise plan', async ({ page }) => {
   await page.goto('/preview/pain-lower-back')
   await page.getByTestId('pain-next').click()

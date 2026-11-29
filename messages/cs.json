@@ -606,6 +606,8 @@
     "save": "Uložit záznam",
     "saved": "Záznam uložen",
     "regionScore": "{region}, bolest {score}/10",
+    "trendBetter": "zlepšení o {n} bodu",
+    "trendWorse": "zhoršení o {n} bodu",
     "regions": {
       "neck": "Krk",
       "shoulder": "Rameno",
