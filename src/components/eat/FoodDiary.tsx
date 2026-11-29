@@ -12,7 +12,7 @@ import { yesterdaysMeal } from '@/lib/eat/yesterday'
 import { NUTRIENTS } from '@/data/nutrients'
 import { PANEL_BY_KEY } from '@/lib/foods/panel'
 import type { NutrientId } from '@/data/types'
-import { createClient } from '@/lib/supabase/client'
+import { supabaseClient } from '@/lib/supabase/lazy'
 import { useSafeTransition } from '@/lib/useSafeTransition'
 import { cx } from '@/lib/format'
 import { conflictsFor, type Conflict, type DietProfile } from '@/lib/eat/conflicts'
@@ -175,7 +175,7 @@ export function FoodDiary({
         return
       }
       const g = typed ?? usual ?? f.portion.grams
-      const db = createClient() as unknown as Db
+      const db = (await supabaseClient()) as unknown as Db
       const { error: err } = await db.from('food_logs').insert(entry(meal, f, g))
       if (err) {
         console.error('[eat] insert failed', err.message)
@@ -198,7 +198,7 @@ export function FoodDiary({
     start(async () => {
       const list = sameAsYesterday(meal)
       if (!list.length) return
-      const db = createClient() as unknown as Db
+      const db = (await supabaseClient()) as unknown as Db
       const { error: err } = await db.from('food_logs').insert(list.map((x) => entry(meal, x.food, x.grams)))
       if (err) {
         console.error('[eat] copy failed', err.message)
@@ -208,7 +208,7 @@ export function FoodDiary({
 
   const remove = (r: LogRow) =>
     start(async () => {
-      const db = createClient() as unknown as Db
+      const db = (await supabaseClient()) as unknown as Db
       const { error: err } = await db.from('food_logs').delete().eq('id', r.id)
       if (err) {
         console.error('[eat] delete failed', err.message)
@@ -228,7 +228,7 @@ export function FoodDiary({
   }, [deleted])
   const undo = (r: LogRow) =>
     start(async () => {
-      const db = createClient() as unknown as Db
+      const db = (await supabaseClient()) as unknown as Db
       const { error: err } = await db.from('food_logs').insert({
         client_id: crypto.randomUUID(),
         logged_on: day,

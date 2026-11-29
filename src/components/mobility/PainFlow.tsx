@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { AlertOctagon, CheckCircle2, Phone, Stethoscope } from 'lucide-react'
 import { EDUCATION, MOBILITY_BY_SLUG, REGION_PLAN } from '@/data/mobility'
 import { FLAGS_BY_REGION, triage, type RedFlag, type Region } from '@/lib/pain/red-flags'
-import { createClient } from '@/lib/supabase/client'
+import { supabaseClient } from '@/lib/supabase/lazy'
 import { useSafeTransition } from '@/lib/useSafeTransition'
 import { cx } from '@/lib/format'
 
@@ -47,7 +47,7 @@ export function PainFlow({ region }: { region: Region }) {
 
   const save = (redFlags: RedFlag[]) =>
     start(async () => {
-      const db = createClient() as unknown as Db
+      const db = (await supabaseClient()) as unknown as Db
       const { error } = await db
         .from('pain_reports')
         .insert({ region, score, answers: a, red_flags: redFlags })

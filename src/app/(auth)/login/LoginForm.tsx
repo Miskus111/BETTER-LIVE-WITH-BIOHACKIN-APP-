@@ -7,9 +7,7 @@ import { useEffect, useState } from 'react'
 import { Loader2, MailCheck } from 'lucide-react'
 import { PasswordInput } from '@/components/ui/PasswordInput'
 import { authErrorKey } from '@/lib/supabase/auth-errors'
-
-/** The Supabase client (~66 KB) loads on the first submit, not with the page — the form appears faster on phones. */
-const supabaseClient = () => import('@/lib/supabase/client').then((m) => m.createClient())
+import { supabaseClient } from '@/lib/supabase/lazy'
 
 export function LoginForm({
   next,

@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react'
 import { AlertTriangle, Check, Clock, Plus, ShieldAlert, Stethoscope, Trash2 } from 'lucide-react'
 import { SUPPLEMENTS, SUPPLEMENT_BY_ID, type SupplementId } from '@/data/supplement-library'
 import { checkStack, type Condition, type SafetyIssue } from '@/lib/supplements/safety'
-import { createClient } from '@/lib/supabase/client'
+import { supabaseClient } from '@/lib/supabase/lazy'
 import { useSafeTransition } from '@/lib/useSafeTransition'
 import { EVIDENCE } from '@/data/sources'
 import { cx } from '@/lib/format'
@@ -96,7 +96,7 @@ export function StackTracker({
   const add = () =>
     start(async () => {
       if (!adding || blocked) return
-      const db = createClient() as unknown as Db
+      const db = (await supabaseClient()) as unknown as Db
       const { data: sup, error: readError } = await db
         .from('supplements')
         .select('id')
@@ -128,7 +128,7 @@ export function StackTracker({
 
   const toggleTaken = (r: StackRow) =>
     start(async () => {
-      const db = createClient() as unknown as Db
+      const db = (await supabaseClient()) as unknown as Db
       setListError(null)
       // "today" starts at midnight Prague time, the same boundary the page uses to mark a dose as taken
       const { error: err } = r.takenToday
@@ -146,7 +146,7 @@ export function StackTracker({
 
   const remove = (id: string) =>
     start(async () => {
-      const db = createClient() as unknown as Db
+      const db = (await supabaseClient()) as unknown as Db
       setListError(null)
       const { error: err } = await db.from('user_supplements').update({ active: false }).eq('id', id)
       if (err) {

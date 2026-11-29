@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react'
 import { Camera, Columns2, Lock, SplitSquareHorizontal, Trash2, X } from 'lucide-react'
-import { createClient } from '@/lib/supabase/client'
+import { supabaseClient } from '@/lib/supabase/lazy'
 import { photoPath, preparePhoto } from '@/lib/body/photo'
 import { deletePhoto, savePhoto } from '@/app/(app)/body/photos/actions'
 import { cx } from '@/lib/format'
@@ -99,7 +99,7 @@ export function PhotoJournal({
             try {
               const blob = await preparePhoto(file)
               const path = photoPath(userId, crypto.randomUUID())
-              const supabase = createClient()
+              const supabase = await supabaseClient()
               const up = await supabase.storage
                 .from('progress-photos')
                 .upload(path, blob, { contentType: 'image/jpeg', upsert: false })

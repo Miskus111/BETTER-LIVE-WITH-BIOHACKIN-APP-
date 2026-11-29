@@ -1,5 +1,5 @@
 'use client'
-import { createClient } from '@/lib/supabase/client'
+import { supabaseClient } from '@/lib/supabase/lazy'
 import { isSupabaseConfigured } from '@/lib/supabase/env'
 import { personalRecords, type LoggedSet } from './strength'
 import { useSession, type QueuedWorkout } from './session-store'
@@ -99,7 +99,7 @@ export async function syncWorkout(w: QueuedWorkout, db: Db): Promise<void> {
 export async function syncQueue(): Promise<{ synced: number; failed: number }> {
   if (!isSupabaseConfigured() || typeof navigator === 'undefined' || !navigator.onLine)
     return { synced: 0, failed: 0 }
-  const db = createClient() as unknown as Db
+  const db = (await supabaseClient()) as unknown as Db
   const pending = useSession.getState().queue.filter((w) => !w.synced)
   let synced = 0
   let failed = 0

@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
-import { createClient } from '@/lib/supabase/client'
+import { supabaseClient } from '@/lib/supabase/lazy'
 import { pace, SPORT_TYPES, sportSessionSchema } from '@/lib/train/sport'
 
 export function SportForm() {
@@ -32,7 +32,7 @@ export function SportForm() {
       return
     }
     setBusy(true)
-    const db = createClient() as unknown as {
+    const db = (await supabaseClient()) as unknown as {
       from: (t: string) => { insert: (r: object) => PromiseLike<{ error: unknown }> }
     }
     const { error: err } = await db.from('sport_sessions').insert({

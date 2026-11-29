@@ -10,7 +10,7 @@ import { estimate1RM, toLb, volume, type SetType } from '@/lib/train/strength'
 import { syncQueue } from '@/lib/train/sync'
 import { recordSetIds, recordsBySlug } from '@/lib/train/live-records'
 import type { PRs } from '@/lib/train/strength'
-import { createClient } from '@/lib/supabase/client'
+import { supabaseClient } from '@/lib/supabase/lazy'
 import { isSupabaseConfigured } from '@/lib/supabase/env'
 import { useHydrated } from '@/lib/useHydrated'
 import { cx } from '@/lib/format'
@@ -56,15 +56,14 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
   useEffect(() => {
     if (!isSupabaseConfigured() || !navigator.onLine) return
     let live = true
-    const db = createClient() as unknown as {
+    type Db = {
       from: (t: string) => { select: (c: string) => PromiseLike<{ data: unknown; error: unknown }> }
     }
-    void db
-      .from('personal_records')
-      .select('kind, value, exercises(slug)')
-      .then(({ data, error }) => {
-        if (live && !error && Array.isArray(data)) setRecords(recordsBySlug(data))
-      })
+    void (async () => {
+      const db = (await supabaseClient()) as unknown as Db
+      const { data, error } = await db.from('personal_records').select('kind, value, exercises(slug)')
+      if (live && !error && Array.isArray(data)) setRecords(recordsBySlug(data))
+    })()
     return () => {
       live = false
     }
