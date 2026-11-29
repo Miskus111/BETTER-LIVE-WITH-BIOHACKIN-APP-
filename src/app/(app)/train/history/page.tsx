@@ -4,7 +4,7 @@ import { LoadWarning } from '@/components/app/LoadWarning'
 import { requireAppUser } from '@/lib/auth'
 import { EXERCISE_BY_SLUG } from '@/data/exercises'
 import { setsPerMuscle, volume, type LoggedSet } from '@/lib/train/strength'
-import { MuscleSetsChart } from '@/components/train/MuscleSetsChart'
+import { MuscleSetsChartLazy } from '@/components/train/MuscleSetsChartLazy'
 import { isoDaysAgo } from '@/lib/dates'
 import { ageFrom } from '@/lib/eat/targets'
 import { zoneOf } from '@/lib/train/sport'
@@ -84,7 +84,7 @@ export default async function HistoryPage() {
           {t('thisWeek')} · {t('setsPerMuscle')} · {t('volume')} {volume(logged)} kg
         </h2>
         {Object.keys(perMuscle).length ? (
-          <MuscleSetsChart data={perMuscle} />
+          <MuscleSetsChartLazy data={perMuscle} />
         ) : (
           <p className="text-muted">{t('noHistory')}</p>
         )}

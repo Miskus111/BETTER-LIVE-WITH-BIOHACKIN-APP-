@@ -36,6 +36,11 @@ test('workout can be logged offline and is queued for sync', async ({ page, cont
   await expect(page).toHaveURL(/\/preview\/train$/)
 })
 
+test('pain history chart loads after the page (lazy) and draws the reports', async ({ page }) => {
+  await page.goto('/preview/pain-chart')
+  await expect(page.locator('.recharts-line-curve')).toBeVisible()
+})
+
 test('pain map shows whether pain in an area is getting better or worse', async ({ page }) => {
   await page.goto('/preview/pain-map')
   await expect(page.getByTestId('trend-knee')).toContainText('↓ 2,7')

@@ -5,7 +5,7 @@ import { requireAppUser } from '@/lib/auth'
 import { ROUTINES } from '@/data/mobility'
 import { painTrend, type Region } from '@/lib/pain/red-flags'
 import { PainMap } from '@/components/mobility/PainMap'
-import { PainChart } from '@/components/mobility/PainChart'
+import { PainChartLazy } from '@/components/mobility/PainChartLazy'
 import { RoutineList } from '@/components/mobility/RoutineList'
 import { rankRoutines } from '@/lib/pain/routine-fit'
 
@@ -69,7 +69,7 @@ export default async function MobilityPage() {
 
       <section>
         <h2 className="eyebrow mb-4">{t('history')}</h2>
-        <PainChart reports={reports} />
+        <PainChartLazy reports={reports} />
       </section>
     </div>
   )

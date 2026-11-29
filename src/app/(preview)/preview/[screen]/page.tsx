@@ -1,4 +1,5 @@
 import { weekOverview } from '@/lib/today/week'
+import { PainChartLazy } from '@/components/mobility/PainChartLazy'
 import { EXERCISE_BY_SLUG } from '@/data/exercises'
 import { RoutineList } from '@/components/mobility/RoutineList'
 import { rankRoutines } from '@/lib/pain/routine-fit'
@@ -264,6 +265,16 @@ export default async function Preview({
               ref_high: 3.0,
             },
           ]}
+        />
+      )
+    case 'pain-chart':
+      return (
+        <PainChartLazy
+          reports={[6, 5, 5, 4, 3].map((score, i) => ({
+            region: 'lower_back',
+            score,
+            reported_at: `${dayDaysAgo(20 - i * 5)}T08:00:00Z`,
+          }))}
         />
       )
     case 'mobility': {
