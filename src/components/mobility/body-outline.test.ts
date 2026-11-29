@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { HALF_OUTLINE_POINTS, LANDMARKS, STATURE } from './geometry'
+import { HALF_OUTLINE_POINTS, LANDMARKS, STATURE } from './body-outline'
 
 /**
  * Segment heights as a share of stature (Drillis & Contini 1966; tabulated in Winter,

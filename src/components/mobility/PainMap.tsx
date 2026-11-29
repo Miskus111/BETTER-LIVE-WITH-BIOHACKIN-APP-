@@ -2,7 +2,7 @@
 
 import Link from '@/components/ui/Link'
 import { useTranslations } from 'next-intl'
-import { BODY_PATH } from '@/components/anatomy/geometry'
+import { BODY_PATH } from './body-outline'
 import type { Region } from '@/lib/pain/red-flags'
 
 /** Tap points on the front silhouette (body coordinates 400 × 920). */
