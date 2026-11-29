@@ -648,6 +648,8 @@
     "labName": "Laboratory",
     "marker": "Marker",
     "value": "Value",
+    "valueInvalid": "Check the value: {marker}. Fix it or untick the row.",
+    "inbodyInvalid": "Check: {field} (range {min}–{max}).",
     "unit": "Unit",
     "ref": "Reference range",
     "include": "Save this row",

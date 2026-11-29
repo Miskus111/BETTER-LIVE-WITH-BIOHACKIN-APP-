@@ -284,6 +284,20 @@ test('labs: pasted results are parsed on-device and must be reviewed before savi
   await expect(review).toContainText(/nízké|low/)
 })
 
+test('labs: an emptied value is not saved as 0 and not dropped silently', async ({ page }) => {
+  await page.goto('/preview/labs')
+  await page.getByRole('tab', { name: /Vložit text|Paste text/ }).click()
+  await page.getByTestId('labs-text').fill('S-Glukóza 6,1 mmol/l 3,9 - 5,6\nFeritin 12 ug/l 30 - 300')
+  await page.getByTestId('labs-parse').click()
+  const review = page.getByTestId('labs-review')
+  const value = review.getByRole('textbox', { name: 'Hodnota' }).first()
+  await value.fill('')
+  await expect(value).toHaveAttribute('aria-invalid', 'true')
+  await page.getByTestId('labs-confirm').click()
+  await expect(page.getByRole('alert').filter({ hasText: 'Zkontrolujte hodnotu' })).toContainText('Glukóza')
+  await expect(review).toBeVisible()
+})
+
 test('coach: emergency messages get a fixed safety reply', async ({ page }) => {
   await page.goto('/preview/coach')
   await page.getByTestId('coach-input').fill('Mám silnou bolest na hrudi při běhu')

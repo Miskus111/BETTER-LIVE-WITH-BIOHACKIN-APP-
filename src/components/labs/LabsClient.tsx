@@ -1,4 +1,6 @@
 'use client'
+import { INBODY_LIMITS, parseLabValue } from '@/lib/labs/value'
+import { parseNumberField } from '@/lib/number-field'
 
 import { localDay } from '@/lib/dates'
 
@@ -75,7 +77,6 @@ type Draft = {
 }
 
 const today = () => localDay(new Date())
-const n = (v: string) => (v.trim() === '' ? null : Number(v.replace(',', '.')))
 
 function Spark({ points }: { points: number[] }) {
   if (points.length < 2) return null
@@ -155,7 +156,10 @@ export function LabsClient({
       if (!d) return d
       const rows = d.rows.slice()
       const r = { ...rows[i], ...patch }
-      r.flag = r.marker ? flagFor(MARKER_BY_KEY[r.marker] ?? null, r.value, r.ref_low, r.ref_high) : null
+      r.flag =
+        r.marker && Number.isFinite(r.value)
+          ? flagFor(MARKER_BY_KEY[r.marker] ?? null, r.value, r.ref_low, r.ref_high)
+          : null
       rows[i] = r
       return { ...d, rows }
     })
@@ -163,7 +167,13 @@ export function LabsClient({
   const confirm = () =>
     start(async () => {
       if (!draft) return
-      const rows = draft.rows.filter((r) => r.include && r.marker && Number.isFinite(r.value))
+      // an included row with an emptied or mistyped value is never dropped silently (or saved as 0)
+      const broken = draft.rows.find((r) => r.include && r.marker && !Number.isFinite(r.value))
+      if (broken) {
+        setError(t('valueInvalid', { marker: label(broken.marker!) }))
+        return
+      }
+      const rows = draft.rows.filter((r) => r.include && r.marker)
       const res = await saveLabReport({
         kind: draft.kind,
         taken_on: draft.taken_on,
@@ -317,6 +327,17 @@ export function LabsClient({
             onSubmit={(e) => {
               e.preventDefault()
               const f = new FormData(e.currentTarget)
+              const ib = (k: keyof typeof INBODY_LIMITS) =>
+                parseNumberField(String(f.get(k) ?? ''), INBODY_LIMITS[k])
+              const bad = (Object.keys(INBODY_LIMITS) as (keyof typeof INBODY_LIMITS)[]).find(
+                (k) => ib(k) === undefined,
+              )
+              if (bad) {
+                const l = INBODY_LIMITS[bad]
+                setError(t('inbodyInvalid', { field: t(`ib_${bad}`), min: l.min, max: l.max }))
+                return
+              }
+              setError(null)
               setDraft({
                 kind: 'inbody',
                 taken_on: String(f.get('date') || today()),
@@ -324,10 +345,10 @@ export function LabsClient({
                 storage_path: null,
                 rows: [],
                 inbody: {
-                  weight_kg: n(String(f.get('weight'))),
-                  skeletal_muscle_kg: n(String(f.get('smm'))),
-                  body_fat_pct: n(String(f.get('pbf'))),
-                  visceral_fat_level: n(String(f.get('vfl'))),
+                  weight_kg: ib('weight') ?? null,
+                  skeletal_muscle_kg: ib('smm') ?? null,
+                  body_fat_pct: ib('pbf') ?? null,
+                  visceral_fat_level: ib('vfl') ?? null,
                 },
               })
             }}
@@ -449,7 +470,8 @@ export function LabsClient({
                           aria-label={t('value')}
                           inputMode="decimal"
                           defaultValue={String(r.value)}
-                          onChange={(e) => updateRow(i, { value: Number(e.target.value.replace(',', '.')) })}
+                          aria-invalid={(r.include && !Number.isFinite(r.value)) || undefined}
+                          onChange={(e) => updateRow(i, { value: parseLabValue(e.target.value) })}
                           className="field !px-2 !py-1 text-center"
                         />
                       </td>

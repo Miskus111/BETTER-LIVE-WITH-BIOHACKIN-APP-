@@ -648,6 +648,8 @@
     "labName": "Laboratoř",
     "marker": "Ukazatel",
     "value": "Hodnota",
+    "valueInvalid": "Zkontrolujte hodnotu: {marker}. Opravte ji, nebo řádek odškrtněte.",
+    "inbodyInvalid": "Zkontrolujte: {field} (rozsah {min}–{max}).",
     "unit": "Jednotka",
     "ref": "Referenční rozmezí",
     "include": "Uložit tento řádek",
