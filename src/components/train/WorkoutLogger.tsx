@@ -2,7 +2,7 @@
 
 import Link from '@/components/ui/Link'
 import { useRouter } from 'next/navigation'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 import { Calculator, Check, CloudOff, Link2, Plus, Trash2, Trophy, WifiOff } from 'lucide-react'
 import { useSession, type SessionExercise, type SessionSet } from '@/lib/train/session-store'
@@ -112,7 +112,10 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
   if (!hydrated || !s.active) return <div className="h-64" aria-busy="true" />
   const a = s.active
   const lb = s.units === 'lb'
-  const show = (kg: number | null) => (kg === null ? '' : String(lb ? toLb(kg) : kg))
+  // decimals the way the user types them: "102,5" in Czech, "102.5" in English (the parsers accept both)
+  const locale = useLocale()
+  const dec = (n: number) => (locale === 'en' ? String(n) : String(n).replace('.', ','))
+  const show = (kg: number | null) => (kg === null ? '' : dec(lb ? toLb(kg) : kg))
 
   const complete = (e: SessionExercise, x: SessionSet) => {
     const done = !x.done
@@ -156,7 +159,7 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
           {t('elapsed')} {elapsed}
         </span>
         <span>
-          {t('volume')} {lb ? toLb(stats.volume) : stats.volume} {s.units}
+          {t('volume')} {dec(lb ? toLb(stats.volume) : stats.volume)} {s.units}
         </span>
         <span>
           {t('setsDone')} {stats.done}
@@ -299,7 +302,7 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
                             aria-label={t('rpe')}
                             inputMode="decimal"
                             className="field !px-1 !py-1.5 text-center"
-                            value={x.rpe === null ? '' : String(x.rpe)}
+                            value={x.rpe === null ? '' : dec(x.rpe)}
                             parse={parseRpe}
                             onValue={(rpe) => s.updateSet(e.id, x.id, { rpe })}
                           />
@@ -336,7 +339,7 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
                   .map((x) => estimate1RM(x.weightKg!, x.reps!).value)
                 return best.length ? (
                   <p className="text-subtle mt-2 font-mono text-[12px]">
-                    {t('e1rm')}: {lb ? toLb(Math.max(...best)) : Math.max(...best)} {s.units}
+                    {t('e1rm')}: {dec(lb ? toLb(Math.max(...best)) : Math.max(...best))} {s.units}
                   </p>
                 ) : null
               })()}

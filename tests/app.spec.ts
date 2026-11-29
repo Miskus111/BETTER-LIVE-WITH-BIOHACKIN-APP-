@@ -269,7 +269,8 @@ test('workout logger: typing key by key keeps decimals and refuses values the da
   await expect(weight).toHaveValue('22,5')
   await reps.pressSequentially('-5') // not a valid count: nothing is stored
   await reps.blur()
-  await expect(weight).toHaveValue('22.5')
+  // shown back the Czech way, as typed
+  await expect(weight).toHaveValue('22,5')
   await expect(reps).toHaveValue('')
   const sets = await page.evaluate(
     () => JSON.parse(localStorage.getItem('blwb-session-v1') ?? '{}').state.active.exercises[0].sets[0],
