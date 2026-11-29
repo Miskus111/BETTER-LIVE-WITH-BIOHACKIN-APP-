@@ -2,6 +2,9 @@
 
 ## Nevydáno
 
+- **Rychlejší aplikace:** obrazovky, které něco ukládají, načítají asi o polovinu méně JavaScriptu (spojení s
+  databází se načte až při prvním uložení); grafy na stránkách Váha, Mobilita a Historie se načtou až po zbytku
+  stránky (Váha 183 → ~50 KB).
 - **Váha:** poměr pasu k výšce z posledního měření pasu a výšky v profilu, s hranicí podle NICE a odkazem na
   vysvětlení na webu (při signálech poruchy příjmu potravy se nezobrazuje).
 - **Historie sportu:** název sportu česky (dřív „running“), vzdálenost s desetinnou čárkou, průměrný tep a
