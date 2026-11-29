@@ -2,6 +2,8 @@
 
 ## Nevydáno
 
+- **Historie sportu:** název sportu česky (dřív „running“), vzdálenost s desetinnou čárkou, průměrný tep a
+  tepová zóna 1–5 podle věku.
 - **Mapa bolesti:** u každého místa šipka, jestli se bolest zlepšuje (↓) nebo zhoršuje (↑) — z posledních
   hlášení, od změny o 1 bod.
 - **Trénink:** série, která překoná váš dosavadní osobní rekord (váha nebo odhad 1RM), dostane hned po

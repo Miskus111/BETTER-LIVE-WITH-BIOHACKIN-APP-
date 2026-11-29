@@ -383,6 +383,8 @@
     "duration": "Délka (min)",
     "distance": "Vzdálenost (km)",
     "avgHr": "Průměrný tep",
+    "avgHrShort": "Ø {hr} tep/min",
+    "hrZone": "zóna {zone}",
     "save": "Uložit",
     "pace": "Tempo",
     "thisWeek": "Tento týden",

@@ -6,6 +6,8 @@ import { EXERCISE_BY_SLUG } from '@/data/exercises'
 import { setsPerMuscle, volume, type LoggedSet } from '@/lib/train/strength'
 import { MuscleSetsChart } from '@/components/train/MuscleSetsChart'
 import { isoDaysAgo } from '@/lib/dates'
+import { ageFrom } from '@/lib/eat/targets'
+import { zoneOf } from '@/lib/train/sport'
 
 export async function generateMetadata() {
   const t = await getTranslations('train')
@@ -15,11 +17,14 @@ export async function generateMetadata() {
 type Db = { from: (t: string) => any } // eslint-disable-line @typescript-eslint/no-explicit-any
 
 export default async function HistoryPage() {
-  const { supabase } = await requireAppUser()
+  const { supabase, profile } = await requireAppUser()
   const db = supabase as unknown as Db
   const t = await getTranslations('train')
+  const sp = await getTranslations('sports')
   const locale = (await getLocale()) as 'cs' | 'en'
   const weekAgo = isoDaysAgo(7)
+  const nl = locale === 'en' ? 'en' : 'cs-CZ'
+  const age = profile?.birth_date ? ageFrom(profile.birth_date) : null
 
   const loaded = await Promise.all([
     db
@@ -34,7 +39,7 @@ export default async function HistoryPage() {
     db.from('personal_records').select('exercise_id, kind, value, achieved_at'),
     db
       .from('sport_sessions')
-      .select('id, sport, started_at, duration_min, distance_km, rpe')
+      .select('id, sport, started_at, duration_min, distance_km, avg_hr, rpe')
       .order('started_at', { ascending: false })
       .limit(20),
     db.from('exercises').select('id, slug').is('owner_id', null),
@@ -148,14 +153,22 @@ export default async function HistoryPage() {
                 started_at: string
                 duration_min: number
                 distance_km: number | null
-              }) => (
-                <li key={s.id} className="flex justify-between gap-3 p-4">
-                  <span>{s.sport}</span>
-                  <span className="text-subtle font-mono text-[13px]">
-                    {fmt(s.started_at)} · {s.duration_min} min{s.distance_km ? ` · ${s.distance_km} km` : ''}
-                  </span>
-                </li>
-              ),
+                avg_hr: number | null
+              }) => {
+                const zone = zoneOf(s.avg_hr, age)
+                return (
+                  <li key={s.id} className="flex flex-wrap justify-between gap-x-3 gap-y-1 p-4">
+                    {/* the stored key ("running") in the reader's language */}
+                    <span>{sp.has(s.sport) ? sp(s.sport) : s.sport}</span>
+                    <span className="text-subtle font-mono text-[13px]">
+                      {fmt(s.started_at)} · {s.duration_min} min
+                      {s.distance_km ? ` · ${Number(s.distance_km).toLocaleString(nl)} km` : ''}
+                      {s.avg_hr ? ` · ${t('avgHrShort', { hr: s.avg_hr })}` : ''}
+                      {zone ? ` · ${t('hrZone', { zone })}` : ''}
+                    </span>
+                  </li>
+                )
+              },
             )}
           </ul>
         </section>

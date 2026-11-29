@@ -46,3 +46,12 @@ export function hrZones(age: number, maxHr?: number) {
   const z = (lo: number, hi: number) => [Math.round(max * lo), Math.round(max * hi)] as const
   return { max, zones: [z(0.5, 0.6), z(0.6, 0.7), z(0.7, 0.8), z(0.8, 0.9), z(0.9, 1)] }
 }
+
+/** Zone 1–5 of an average heart rate for someone of this age; null below zone 1 or when unknown. */
+export function zoneOf(avgHr: number | null, age: number | null): number | null {
+  if (!avgHr || !age) return null
+  const { zones } = hrZones(age)
+  if (avgHr < zones[0][0]) return null
+  const i = zones.findIndex(([, hi]) => avgHr <= hi)
+  return i === -1 ? 5 : i + 1
+}

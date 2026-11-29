@@ -383,6 +383,8 @@
     "duration": "Duration (min)",
     "distance": "Distance (km)",
     "avgHr": "Average heart rate",
+    "avgHrShort": "avg {hr} bpm",
+    "hrZone": "zone {zone}",
     "save": "Save",
     "pace": "Pace",
     "thisWeek": "This week",
