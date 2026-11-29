@@ -54,12 +54,14 @@ export async function saveMeasurement(input: MeasurementInput): Promise<{ ok: bo
   if (date > new Date(Date.now() + 864e5).toISOString().slice(0, 10)) return { ok: false, error: 'future' }
   const db = s.supabase as unknown as Db
 
-  const { data: existing } = await db
+  const { data: existing, error: readError } = await db
     .from('body_measurements')
     .select('id')
     .eq('measured_at', date)
     .limit(1)
     .maybeSingle()
+  // not knowing whether the day has an entry must not create a second one for the same date
+  if (readError) return { ok: false, error: readError.message }
   const { error } = existing
     ? await db.from('body_measurements').update(defined(values)).eq('id', existing.id)
     : await db.from('body_measurements').insert({ user_id: s.user.id, measured_at: date, ...values })

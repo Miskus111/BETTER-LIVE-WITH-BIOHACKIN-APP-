@@ -88,9 +88,14 @@ export function StackTracker({ rows, medications }: { rows: StackRow[]; medicati
     start(async () => {
       if (!adding || blocked) return
       const db = createClient() as unknown as Db
-      const { data: sup } = await db.from('supplements').select('id').eq('slug', adding).maybeSingle()
-      if (!sup) {
-        setError(t('libraryMissing'))
+      const { data: sup, error: readError } = await db
+        .from('supplements')
+        .select('id')
+        .eq('slug', adding)
+        .maybeSingle()
+      // a connection problem is not "the library is missing"
+      if (readError || !sup) {
+        setError(t(readError ? 'saveError' : 'libraryMissing'))
         return
       }
       const s = SUPPLEMENT_BY_ID[adding]
