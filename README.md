@@ -22,6 +22,7 @@ npm run dev            # http://localhost:3000
 | `npm test`                | Vitest unit testy                                                                                                               |
 | `npm run test:e2e`        | Playwright: smoke testy + screenshoty 320/390/768/1440 (build do `.next-test`)                                                  |
 | `npm run review:labs`     | Podklad pro lékaře: všechny laboratorní hodnoty s rozmezím a kritickými mezemi (CI hlídá, že je aktuální)                       |
+| `npm run review:safety`   | Podklad pro lékaře: varovné příznaky u bolesti, interakce doplňků, rozpoznávané léky a nouzové odpovědi kouče (CI hlídá)        |
 | `npm run check:deploy`    | Po nasazení: ověří živou aplikaci zvenku (přihlášení, Supabase, hlavičky, ikony, přesměrování na web)                           |
 | `npm run check:unused`    | Selže, když nějaký soubor v `src/` nepoužívá žádná stránka ani skript (testy se nepočítají)                                     |
 | `npm run sync:data`       | Převezme sdílená data (potraviny, doplňky, cviky, orgány) z checkoutu webu                                                      |

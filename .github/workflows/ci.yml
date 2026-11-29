@@ -26,10 +26,12 @@ jobs:
         run: npm run typecheck
       - name: No unused modules
         run: npm run check:unused
-      - name: Physician review sheet for lab values matches the markers
+      - name: Physician review sheets (lab values, safety rules) match the code
         run: |
           npm run review:labs
           git diff --exit-code -I 'Vygenerováno' docs/lekarska-kontrola-laborator.md || (echo "::error::docs/lekarska-kontrola-laborator.md is out of date — run npm run review:labs and commit it" && exit 1)
+          npm run review:safety
+          git diff --exit-code docs/lekarska-kontrola-bezpecnost.md || (echo "::error::docs/lekarska-kontrola-bezpecnost.md is out of date — run npm run review:safety and commit it" && exit 1)
       - name: Unit tests
         run: npm test
       # dates are Prague days: the same tests on the other side of the world (UTC+14) catch device-time-zone bugs

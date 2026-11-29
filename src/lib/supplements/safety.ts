@@ -12,7 +12,7 @@ import {
  */
 
 /** Medication text (free, cs/en) → interaction categories. Matching is deliberately broad. */
-const MED_PATTERNS: [InteractionKey, RegExp][] = [
+export const MED_PATTERNS: [InteractionKey, RegExp][] = [
   [
     'anticoagulants',
     /warfarin|lawarin|apixaban|eliquis|rivaroxaban|xarelto|dabigatran|pradaxa|edoxaban|clopidogrel|antikoagul|anticoagul|ředění krve|blood thinner/i,

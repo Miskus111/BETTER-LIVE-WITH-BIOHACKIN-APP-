@@ -23,6 +23,7 @@
     "check:data-sync": "tsx --tsconfig scripts/tsconfig.json scripts/check-data-sync.ts",
     "check:unused": "tsx --tsconfig scripts/tsconfig.json scripts/check-unused.ts",
     "check:deploy": "tsx --tsconfig scripts/tsconfig.json scripts/check-deploy.ts",
+    "review:safety": "tsx --tsconfig scripts/tsconfig.json scripts/review-safety.ts && prettier --log-level warn --write docs/lekarska-kontrola-bezpecnost.md",
     "review:labs": "tsx --tsconfig scripts/tsconfig.json scripts/review-labs.ts && prettier --log-level warn --write docs/lekarska-kontrola-laborator.md"
   },
   "dependencies": {

@@ -36,7 +36,7 @@ export const FLAGS_BY_REGION: Record<Region, RedFlag[]> = {
 }
 
 /** Flags that need emergency services now rather than a doctor's appointment. */
-const EMERGENCY: RedFlag[] = ['saddle_numbness', 'bladder_bowel', 'chest_pain', 'sudden_severe_headache']
+export const EMERGENCY: RedFlag[] = ['saddle_numbness', 'bladder_bowel', 'chest_pain', 'sudden_severe_headache']
 
 export type Triage =
   | { action: 'emergency'; flags: RedFlag[] }
