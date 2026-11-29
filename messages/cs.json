@@ -670,6 +670,7 @@
     "blood": "Krevní testy",
     "deleteReport": "Smazat zprávu",
     "deleteConfirm": "Smazat zprávu i všechny její hodnoty?",
+    "deleteError": "Zprávu se nepodařilo smazat. Zkuste to prosím znovu.",
     "flag_low": "nízké",
     "flag_normal": "v normě",
     "flag_high": "vysoké",

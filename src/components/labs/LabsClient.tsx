@@ -111,6 +111,7 @@ export function LabsClient({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [pending, start] = useSafeTransition(() => setError(t('err_generic')))
+  const [reportsError, setReportsError] = useState<string | null>(null)
   const [draft, setDraft] = useState<Draft | null>(null)
   const [text, setText] = useState('')
   const [saved, setSaved] = useState(false)
@@ -191,7 +192,7 @@ export function LabsClient({
       })
       if (!res.ok) {
         console.error('[labs] save failed', res.error)
-        setError(t('err_generic'))
+        setError(res.error === 'empty' ? t('err_nothing') : t('err_generic'))
       } else {
         setDraft(null)
         setText('')
@@ -634,6 +635,11 @@ export function LabsClient({
           <h2 id="labs-reports" className="text-[17px] font-medium">
             {t('reports')}
           </h2>
+          {reportsError && (
+            <p role="alert" className="mt-2 text-[13.5px] text-[#ff9b9b]" data-testid="reports-error">
+              {reportsError}
+            </p>
+          )}
           <ul className="mt-2 space-y-1.5">
             {reports.map((r) => (
               <li
@@ -651,8 +657,9 @@ export function LabsClient({
                   onClick={() => {
                     if (window.confirm(t('deleteConfirm')))
                       start(async () => {
-                        await deleteLabReport(r.id)
-                        router.refresh()
+                        const res = await deleteLabReport(r.id)
+                        setReportsError(res.ok ? null : t('deleteError'))
+                        if (res.ok) router.refresh()
                       })
                   }}
                 >

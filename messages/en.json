@@ -670,6 +670,7 @@
     "blood": "Blood tests",
     "deleteReport": "Delete report",
     "deleteConfirm": "Delete the report and all its values?",
+    "deleteError": "The report could not be deleted. Please try again.",
     "flag_low": "low",
     "flag_normal": "in range",
     "flag_high": "high",

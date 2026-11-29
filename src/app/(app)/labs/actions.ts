@@ -42,6 +42,9 @@ export async function saveLabReport(
   const r = parsed.data
   if (r.storage_path && !r.storage_path.startsWith(`${s.user.id}/`)) return { ok: false, error: 'invalid' }
   const db = s.supabase as unknown as Db
+  // nothing confirmed (every row unticked): don't store an empty report
+  const hasInbody = !!r.inbody && Object.values(r.inbody).some((v) => v !== null)
+  if (!r.rows.length && !hasInbody) return { ok: false, error: 'empty' }
 
   const { data: report, error } = await db
     .from('lab_reports')
@@ -76,7 +79,7 @@ export async function saveLabReport(
       return { ok: false, error: e2.message }
     }
   }
-  if (r.inbody && Object.values(r.inbody).some((v) => v !== null)) {
+  if (r.inbody && hasInbody) {
     const { error: e3 } = await db
       .from('body_composition')
       .insert({ report_id: report.id, measured_on: r.taken_on, ...r.inbody, confirmed: true })
@@ -89,15 +92,20 @@ export async function saveLabReport(
   return { ok: true }
 }
 
-export async function deleteLabReport(id: string) {
+export async function deleteLabReport(id: string): Promise<{ ok: boolean }> {
   const s = await getSession()
-  if (!s?.healthConsent || !z.string().uuid().safeParse(id).success) return
+  if (!s?.healthConsent || !z.string().uuid().safeParse(id).success) return { ok: false }
   const db = s.supabase as unknown as Db
-  const { data } = await db.from('lab_reports').select('storage_path').eq('id', id).maybeSingle()
-  if (!data) return
+  const { data, error: readError } = await db
+    .from('lab_reports')
+    .select('storage_path')
+    .eq('id', id)
+    .maybeSingle()
+  if (readError || !data) return { ok: false }
   // row first: if it fails, the report stays whole instead of pointing to a deleted file
   const { error } = await db.from('lab_reports').delete().eq('id', id)
-  if (error) return
+  if (error) return { ok: false }
   if (data.storage_path) await s.supabase.storage.from('lab-reports').remove([data.storage_path])
   revalidatePath('/labs')
+  return { ok: true }
 }
