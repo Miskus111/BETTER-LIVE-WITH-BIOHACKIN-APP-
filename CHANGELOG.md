@@ -1,5 +1,15 @@
 # Changelog
 
+## Nevydáno
+
+- **Úvodní dotazník:** výška a váha s desetinnou čárkou („72,5“) projdou. Dřív první krok nešel dokončit.
+- **Laboratorní výsledky:** smazaná hodnota se už neuloží jako 0 (dřív mohla vyjít jako „kriticky nízká“) a
+  překlep se tiše nezahodí. Aplikace řekne, u kterého ukazatele je chyba.
+- **Váha a obvody:** míry zapsané pod „Další obvody“ se po sbalení sekce už neztratí. Nesmyslná hodnota ukáže
+  pole a povolený rozsah.
+- **Denní check-in a jídelníček:** místo obecné chyby řeknou, které číslo je špatně a jaký je rozsah; překlep
+  v gramech už „nedělá nic“, ale ohlásí se.
+
 ## 0.6.2 — Rychlejší zapisování jídla (25. 11. 2026)
 
 - **Jídelníček:** „Často jíte“ — potraviny z posledního týdne, které k danému jídlu zapisujete nejčastěji, jedním
