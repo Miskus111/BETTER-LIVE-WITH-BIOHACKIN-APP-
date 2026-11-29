@@ -10,27 +10,19 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
 import { ChevronDown, Trash2 } from 'lucide-react'
-import {
-  CartesianGrid,
-  ComposedChart,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Scatter,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
 import { deleteMeasurement, saveMeasurement, type MeasurementInput } from '@/app/(app)/body/weight/actions'
-import { trendChange, weeklyRate, withTrend, type TrendPoint } from '@/lib/body/weight'
+import { trendChange, weeklyRate, withTrend } from '@/lib/body/weight'
 import { niceAxis } from '@/lib/train/progress'
-import { Stat } from '@/components/train/ProgressCharts'
+import { Stat } from '@/components/train/Stat'
+import dynamic from 'next/dynamic'
+
+// the chart library (~110 KB gz) loads after the form and the numbers; recharts draws only in the browser anyway
+const TrendChart = dynamic(() => import('./WeightCharts').then((m) => m.TrendChart), { ssr: false })
+const WaistChart = dynamic(() => import('./WeightCharts').then((m) => m.WaistChart), { ssr: false })
 import { cx } from '@/lib/format'
 
 const TREND = '#5ee7ff'
 const DAILY = '#7f8e9c'
-const AXIS = '#7f8e9c'
-const GRID = 'rgba(255,255,255,0.06)'
 
 export interface MeasurementRow {
   id: string
@@ -289,57 +281,13 @@ export function WeightTracker({
               </li>
             </ul>
             <div className="mt-2 h-60 md:h-72" data-testid="weight-chart">
-              <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={shown} margin={{ left: -6, right: 10, top: 8 }}>
-                  <CartesianGrid stroke={GRID} vertical={false} />
-                  <XAxis
-                    dataKey="date"
-                    tickFormatter={(d) => df(d)}
-                    stroke={AXIS}
-                    fontSize={11.5}
-                    tickLine={false}
-                    interval="preserveStartEnd"
-                    minTickGap={22}
-                  />
-                  <YAxis
-                    stroke={AXIS}
-                    fontSize={11.5}
-                    tickLine={false}
-                    axisLine={false}
-                    width={44}
-                    domain={[yW.lo, yW.hi]}
-                    ticks={yW.ticks}
-                  />
-                  <Tooltip
-                    cursor={{ stroke: 'rgba(255,255,255,0.18)', strokeWidth: 1 }}
-                    content={({ active, payload }) => {
-                      const p = active && (payload?.[0]?.payload as TrendPoint | undefined)
-                      if (!p) return null
-                      return (
-                        <div className="border-line-strong bg-ink-3 rounded-xl border px-3 py-2 text-[12.5px] shadow-lg">
-                          <p className="text-subtle">{df(p.date, true)}</p>
-                          <p className="mt-0.5 font-mono text-[14px]">
-                            {t('trend')} {nf.format(p.trend)} kg
-                          </p>
-                          <p className="text-muted">
-                            {t('daily')}: {nf.format(p.weightKg)} kg
-                          </p>
-                        </div>
-                      )
-                    }}
-                  />
-                  <Scatter dataKey="weightKg" fill={DAILY} shape={<Dot />} isAnimationActive={false} />
-                  <Line
-                    type="monotone"
-                    dataKey="trend"
-                    stroke={TREND}
-                    strokeWidth={2.5}
-                    dot={false}
-                    activeDot={{ r: 5, strokeWidth: 2, stroke: '#0b0f14', fill: TREND }}
-                    isAnimationActive={false}
-                  />
-                </ComposedChart>
-              </ResponsiveContainer>
+              <TrendChart
+                data={shown}
+                domain={yW}
+                formatDate={df}
+                format={(n) => nf.format(n)}
+                labels={{ trend: t('trend'), daily: t('daily') }}
+              />
             </div>
           </>
         ) : (
@@ -374,50 +322,7 @@ export function WeightTracker({
           </h2>
           <p className="text-subtle mt-1 text-[13.5px]">{t('waistHint')}</p>
           <div className="mt-3 h-48 md:h-56" data-testid="waist-chart">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={waist} margin={{ left: -6, right: 10, top: 8 }}>
-                <CartesianGrid stroke={GRID} vertical={false} />
-                <XAxis
-                  dataKey="date"
-                  tickFormatter={(d) => df(d)}
-                  stroke={AXIS}
-                  fontSize={11.5}
-                  tickLine={false}
-                  interval="preserveStartEnd"
-                  minTickGap={22}
-                />
-                <YAxis
-                  stroke={AXIS}
-                  fontSize={11.5}
-                  tickLine={false}
-                  axisLine={false}
-                  width={44}
-                  domain={[yWaist.lo, yWaist.hi]}
-                  ticks={yWaist.ticks}
-                />
-                <Tooltip
-                  cursor={{ stroke: 'rgba(255,255,255,0.18)', strokeWidth: 1 }}
-                  content={({ active, payload }) => {
-                    const p = active && (payload?.[0]?.payload as { date: string; waist: number } | undefined)
-                    if (!p) return null
-                    return (
-                      <div className="border-line-strong bg-ink-3 rounded-xl border px-3 py-2 text-[12.5px] shadow-lg">
-                        <p className="text-subtle">{df(p.date, true)}</p>
-                        <p className="mt-0.5 font-mono text-[14px]">{nf.format(p.waist)} cm</p>
-                      </div>
-                    )
-                  }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="waist"
-                  stroke={TREND}
-                  strokeWidth={2}
-                  dot={{ r: 4, strokeWidth: 2, stroke: '#0b0f14', fill: TREND }}
-                  isAnimationActive={false}
-                />
-              </LineChart>
-            </ResponsiveContainer>
+            <WaistChart data={waist} domain={yWaist} formatDate={df} format={(n) => nf.format(n)} />
           </div>
         </section>
       )}
@@ -484,10 +389,4 @@ export function WeightTracker({
       )}
     </div>
   )
-}
-
-/** Daily weigh-in marker: small, muted, with a surface ring so the trend line reads on top. */
-function Dot(props: { cx?: number; cy?: number }) {
-  if (props.cx === undefined || props.cy === undefined) return null
-  return <circle cx={props.cx} cy={props.cy} r={3} fill={DAILY} stroke="#0b0f14" strokeWidth={1.5} />
 }

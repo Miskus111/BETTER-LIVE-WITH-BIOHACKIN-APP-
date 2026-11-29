@@ -7,7 +7,8 @@ import { gate } from '@/lib/plan'
 import { Paywall } from '@/components/app/Paywall'
 import { EXERCISE_BY_SLUG } from '@/data/exercises'
 import { exerciseProgress, weeklyVolume, type ProgressSet } from '@/lib/train/progress'
-import { ProgressCharts, Stat, type ExerciseSeries } from '@/components/train/ProgressCharts'
+import { ProgressCharts, type ExerciseSeries } from '@/components/train/ProgressCharts'
+import { Stat } from '@/components/train/Stat'
 import { isoDaysAgo } from '@/lib/dates'
 
 type Db = { from: (t: string) => any } // eslint-disable-line @typescript-eslint/no-explicit-any
