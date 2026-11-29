@@ -332,6 +332,7 @@
     "finish": "Dokončit",
     "discard": "Zahodit trénink",
     "discardConfirm": "Opravdu zahodit rozpracovaný trénink?",
+    "removeExerciseConfirm": "Odebrat cvik i se zapsanými sériemi?",
     "set": "Série",
     "previous": "Minule",
     "kg": "kg",

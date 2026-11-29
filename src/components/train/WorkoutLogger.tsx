@@ -190,7 +190,11 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
                   <button
                     type="button"
                     aria-label={t('remove')}
-                    onClick={() => s.removeExercise(e.id)}
+                    onClick={() => {
+                      // logged sets would be gone with one tap: ask only when there is something to lose
+                      if (e.sets.some((x) => x.done) && !confirm(t('removeExerciseConfirm'))) return
+                      s.removeExercise(e.id)
+                    }}
                     className="text-subtle rounded-lg p-2 hover:text-[#ff9b9b]"
                   >
                     <Trash2 size={16} />

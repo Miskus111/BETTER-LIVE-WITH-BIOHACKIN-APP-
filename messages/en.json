@@ -332,6 +332,7 @@
     "finish": "Finish",
     "discard": "Discard workout",
     "discardConfirm": "Discard the workout in progress?",
+    "removeExerciseConfirm": "Remove the exercise together with its logged sets?",
     "set": "Set",
     "previous": "Previous",
     "kg": "kg",

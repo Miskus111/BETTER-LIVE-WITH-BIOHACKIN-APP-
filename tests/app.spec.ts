@@ -262,6 +262,29 @@ test('workout logger: typing key by key keeps decimals and refuses values the da
   expect(sets).toMatchObject({ weightKg: 22.5, reps: null })
 })
 
+test('workout logger: removing an exercise with finished sets asks first', async ({ page }) => {
+  await page.goto('/preview/train')
+  await page.evaluate(() => localStorage.clear())
+  await page.reload()
+  await page.getByTestId('start-workout').click()
+  await page.getByTestId('add-exercise').click()
+  await page.getByTestId('exercise-search').fill('bench press')
+  await page.getByTestId('pick-barbell-bench-press').click()
+  const ex = page.getByTestId('exercise-barbell-bench-press')
+  await ex.getByLabel('kg').first().fill('60')
+  await ex
+    .getByLabel(/Opak|Reps/)
+    .first()
+    .fill('5')
+  await ex.getByRole('button', { name: 'Hotovo' }).first().click()
+  page.once('dialog', (d) => d.dismiss())
+  await ex.getByRole('button', { name: 'Odebrat', exact: true }).click()
+  await expect(ex).toBeVisible()
+  page.once('dialog', (d) => d.accept())
+  await ex.getByRole('button', { name: 'Odebrat', exact: true }).click()
+  await expect(ex).toHaveCount(0)
+})
+
 test('mobility routine player steps through exercises', async ({ page }) => {
   await page.goto('/preview/routine')
   await page.getByTestId('routine-next').click()
