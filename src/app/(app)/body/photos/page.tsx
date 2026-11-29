@@ -1,6 +1,7 @@
 import Link from '@/components/ui/Link'
 import { getTranslations } from 'next-intl/server'
 import { ArrowLeft } from 'lucide-react'
+import { LoadWarning } from '@/components/app/LoadWarning'
 import { requireAppUser } from '@/lib/auth'
 import { gate } from '@/lib/plan'
 import { Paywall } from '@/components/app/Paywall'
@@ -38,7 +39,7 @@ export default async function PhotosPage() {
     )
   const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' })
 
-  const [{ data: rows }, { data: weights }] = await Promise.all([
+  const loaded = await Promise.all([
     db
       .from('progress_photos')
       .select('id, taken_at, storage_path, pose, notes')
@@ -46,6 +47,9 @@ export default async function PhotosPage() {
       .limit(300),
     db.from('body_measurements').select('measured_at, weight_kg').not('weight_kg', 'is', null),
   ])
+  const [{ data: rows }, { data: weights }] = loaded
+  // a failed read must not look like "no data"
+  const loadFailed = loaded.some((r: { error: unknown }) => r.error)
   const list = (rows ?? []) as {
     id: string
     taken_at: string
@@ -81,6 +85,7 @@ export default async function PhotosPage() {
           <ArrowLeft size={15} aria-hidden /> {t('back')}
         </Link>
         <h1 className="display mt-2 text-[44px] md:text-[56px]">{t('title')}</h1>
+        <LoadWarning failed={loadFailed} />
         <p className="text-muted mt-2 max-w-2xl text-[15px]">{t('intro')}</p>
       </div>
       <PhotoJournal photos={photos} userId={s.user.id} today={today} />

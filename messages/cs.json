@@ -18,7 +18,8 @@
     "retry": "Zkusit znovu",
     "backToToday": "Zpět na Dnes",
     "skipToContent": "Přeskočit na obsah",
-    "close": "Zavřít"
+    "close": "Zavřít",
+    "loadError": "Nepodařilo se načíst všechna data — co tu vidíte, nemusí být úplné. Obnovte prosím stránku."
   },
   "nav": {
     "bodyMap": "Mapa těla",
@@ -261,6 +262,7 @@
     "checkinSave": "Uložit",
     "checkinSaved": "Uloženo.",
     "checkinError": "Uložení se nepovedlo.",
+    "checkinLocked": "Uložené hodnoty se nenačetly. Ukládání je vypnuté, aby nepřepsalo dnešní záznam — obnovte stránku.",
     "checkinInvalid": "Zkontrolujte: {field} (rozsah {min}–{max}).",
     "f_sleep_hours": "Spánek",
     "f_sleep_quality": "Kvalita spánku",

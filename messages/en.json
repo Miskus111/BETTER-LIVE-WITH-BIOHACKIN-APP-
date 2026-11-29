@@ -18,7 +18,8 @@
     "retry": "Try again",
     "backToToday": "Back to Today",
     "skipToContent": "Skip to content",
-    "close": "Close"
+    "close": "Close",
+    "loadError": "Not all of your data could be loaded — what you see may be incomplete. Please reload the page."
   },
   "nav": {
     "bodyMap": "Body map",
@@ -261,6 +262,7 @@
     "checkinSave": "Save",
     "checkinSaved": "Saved.",
     "checkinError": "Could not save.",
+    "checkinLocked": "The saved values didn't load. Saving is off so it can't overwrite today's entry — reload the page.",
     "checkinInvalid": "Check: {field} (range {min}–{max}).",
     "f_sleep_hours": "Sleep",
     "f_sleep_quality": "Sleep quality",

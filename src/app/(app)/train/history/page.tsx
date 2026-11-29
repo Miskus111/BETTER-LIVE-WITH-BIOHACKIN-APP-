@@ -1,5 +1,6 @@
 import Link from '@/components/ui/Link'
 import { getLocale, getTranslations } from 'next-intl/server'
+import { LoadWarning } from '@/components/app/LoadWarning'
 import { requireAppUser } from '@/lib/auth'
 import { EXERCISE_BY_SLUG } from '@/data/exercises'
 import { setsPerMuscle, volume, type LoggedSet } from '@/lib/train/strength'
@@ -20,25 +21,27 @@ export default async function HistoryPage() {
   const locale = (await getLocale()) as 'cs' | 'en'
   const weekAgo = isoDaysAgo(7)
 
-  const [{ data: workouts }, { data: sets }, { data: prs }, { data: sports }, { data: ex }] =
-    await Promise.all([
-      db
-        .from('workouts')
-        .select('id, name, started_at, finished_at')
-        .order('started_at', { ascending: false })
-        .limit(30),
-      db
-        .from('workout_sets')
-        .select('workout_id, exercise_id, reps, weight_kg, set_type, created_at')
-        .gte('created_at', weekAgo),
-      db.from('personal_records').select('exercise_id, kind, value, achieved_at'),
-      db
-        .from('sport_sessions')
-        .select('id, sport, started_at, duration_min, distance_km, rpe')
-        .order('started_at', { ascending: false })
-        .limit(20),
-      db.from('exercises').select('id, slug').is('owner_id', null),
-    ])
+  const loaded = await Promise.all([
+    db
+      .from('workouts')
+      .select('id, name, started_at, finished_at')
+      .order('started_at', { ascending: false })
+      .limit(30),
+    db
+      .from('workout_sets')
+      .select('workout_id, exercise_id, reps, weight_kg, set_type, created_at')
+      .gte('created_at', weekAgo),
+    db.from('personal_records').select('exercise_id, kind, value, achieved_at'),
+    db
+      .from('sport_sessions')
+      .select('id, sport, started_at, duration_min, distance_km, rpe')
+      .order('started_at', { ascending: false })
+      .limit(20),
+    db.from('exercises').select('id, slug').is('owner_id', null),
+  ])
+  const [{ data: workouts }, { data: sets }, { data: prs }, { data: sports }, { data: ex }] = loaded
+  // a failed read must not look like "no data"
+  const loadFailed = loaded.some((r: { error: unknown }) => r.error)
   const slugById: Record<string, string> = Object.fromEntries(
     (ex ?? []).map((r: { id: string; slug: string }) => [r.id, r.slug]),
   )
@@ -69,6 +72,7 @@ export default async function HistoryPage() {
   return (
     <div className="space-y-10">
       <h1 className="display text-[44px]">{t('history')}</h1>
+      <LoadWarning failed={loadFailed} />
 
       <section>
         <h2 className="eyebrow mb-3">

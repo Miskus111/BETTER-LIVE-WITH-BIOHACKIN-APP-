@@ -8,7 +8,16 @@ import { useState } from 'react'
 import { saveCheckIn, type CheckInInput } from '@/app/(app)/today/actions'
 import { CHECKIN_LIMITS, parseCheckInField } from '@/lib/today/checkin'
 
-export function CheckIn({ date, initial }: { date: string; initial: Partial<CheckInInput> }) {
+export function CheckIn({
+  date,
+  initial,
+  locked = false,
+}: {
+  date: string
+  initial: Partial<CheckInInput>
+  /** the saved values didn't load: an empty field clears a value, so saving now could wipe the day's data */
+  locked?: boolean
+}) {
   const t = useTranslations('today')
   const router = useRouter()
   const [msg, setMsg] = useState<string | null>(null)
@@ -52,6 +61,11 @@ export function CheckIn({ date, initial }: { date: string; initial: Partial<Chec
         {t('checkin')}
       </h2>
       <p className="text-muted mt-1 text-[14px]">{t('checkinHint')}</p>
+      {locked && (
+        <p className="mt-2 text-[13.5px] text-[#ff9b9b]" data-testid="checkin-locked">
+          {t('checkinLocked')}
+        </p>
+      )}
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {fields.map(([k, unit, mode]) => (
           <label key={k} className="text-[13.5px]">
@@ -67,7 +81,7 @@ export function CheckIn({ date, initial }: { date: string; initial: Partial<Chec
         ))}
       </div>
       <div className="mt-4 flex items-center gap-3">
-        <button className="btn btn-primary !py-2" disabled={pending}>
+        <button className="btn btn-primary !py-2" disabled={pending || locked}>
           {t('checkinSave')}
         </button>
         {msg && (

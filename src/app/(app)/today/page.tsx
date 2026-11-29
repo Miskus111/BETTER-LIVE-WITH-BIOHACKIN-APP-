@@ -32,53 +32,54 @@ export default async function TodayPage() {
   const weekStart = pragueMidnight(pragueMonday(today))
   const dayStart = pragueMidnight(today)
 
-  const [w, food, stack, taken, pain, sleep, rec, labs, goals, prefs, bw, sleep14, rec14] = await Promise.all(
-    [
-      db
-        .from('workouts')
-        .select('name, started_at')
-        .gte('started_at', weekStart.toISOString())
-        .order('started_at', { ascending: false }),
-      db.from('food_logs').select('kcal, protein_g').eq('logged_on', today),
-      db.from('user_supplements').select('id').eq('active', true),
-      db.from('supplement_logs').select('user_supplement_id').gte('taken_at', dayStart.toISOString()),
-      db
-        .from('pain_reports')
-        .select('region, score, reported_at')
-        .order('reported_at', { ascending: false })
-        .limit(1),
-      db.from('sleep_logs').select('duration_min, quality').eq('night_of', yesterday).maybeSingle(),
-      db
-        .from('recovery_logs')
-        .select('steps, water_ml, hrv_ms, resting_hr, stress')
-        .eq('logged_on', today)
-        .maybeSingle(),
-      db
-        .from('lab_values')
-        .select('marker, flag, taken_on')
-        .eq('confirmed', true)
-        .order('taken_on', { ascending: false })
-        .limit(200),
-      db.from('goals').select('goal').order('priority'),
-      db
-        .from('preferences')
-        .select('training_days, work_pattern, sports, pain_areas')
-        .eq('user_id', user.id)
-        .maybeSingle(),
-      db
-        .from('body_measurements')
-        .select('measured_at, weight_kg')
-        .not('weight_kg', 'is', null)
-        .gte('measured_at', iso(new Date(now.getTime() - 60 * 864e5)))
-        .order('measured_at'),
-      // two weeks of check-ins for the weekly overview
-      db.from('sleep_logs').select('night_of, duration_min').gte('night_of', dayBefore(today, 14)),
-      db
-        .from('recovery_logs')
-        .select('logged_on, steps, water_ml, resting_hr')
-        .gte('logged_on', dayBefore(today, 13)),
-    ],
-  )
+  const loaded = await Promise.all([
+    db
+      .from('workouts')
+      .select('name, started_at')
+      .gte('started_at', weekStart.toISOString())
+      .order('started_at', { ascending: false }),
+    db.from('food_logs').select('kcal, protein_g').eq('logged_on', today),
+    db.from('user_supplements').select('id').eq('active', true),
+    db.from('supplement_logs').select('user_supplement_id').gte('taken_at', dayStart.toISOString()),
+    db
+      .from('pain_reports')
+      .select('region, score, reported_at')
+      .order('reported_at', { ascending: false })
+      .limit(1),
+    db.from('sleep_logs').select('duration_min, quality').eq('night_of', yesterday).maybeSingle(),
+    db
+      .from('recovery_logs')
+      .select('steps, water_ml, hrv_ms, resting_hr, stress')
+      .eq('logged_on', today)
+      .maybeSingle(),
+    db
+      .from('lab_values')
+      .select('marker, flag, taken_on')
+      .eq('confirmed', true)
+      .order('taken_on', { ascending: false })
+      .limit(200),
+    db.from('goals').select('goal').order('priority'),
+    db
+      .from('preferences')
+      .select('training_days, work_pattern, sports, pain_areas')
+      .eq('user_id', user.id)
+      .maybeSingle(),
+    db
+      .from('body_measurements')
+      .select('measured_at, weight_kg')
+      .not('weight_kg', 'is', null)
+      .gte('measured_at', iso(new Date(now.getTime() - 60 * 864e5)))
+      .order('measured_at'),
+    // two weeks of check-ins for the weekly overview
+    db.from('sleep_logs').select('night_of, duration_min').gte('night_of', dayBefore(today, 14)),
+    db
+      .from('recovery_logs')
+      .select('logged_on, steps, water_ml, resting_hr')
+      .gte('logged_on', dayBefore(today, 13)),
+  ])
+  const [w, food, stack, taken, pain, sleep, rec, labs, goals, prefs, bw, sleep14, rec14] = loaded
+  // a failed read must not look like "no data"
+  const loadFailed = loaded.some((r: { error: unknown }) => r.error)
 
   const workouts = (w.data ?? []) as { name: string; started_at: string }[]
   const kcal = Math.round((food.data ?? []).reduce((a: number, r: { kcal: number }) => a + Number(r.kcal), 0))
@@ -230,6 +231,7 @@ export default async function TodayPage() {
 
   return (
     <TodayView
+      loadFailed={loadFailed}
       name={profile?.display_name ?? ''}
       tip={tip}
       cards={cards}

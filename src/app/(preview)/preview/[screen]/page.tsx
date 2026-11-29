@@ -283,6 +283,7 @@ export default async function Preview({
         />
       )
     }
+    case 'today-load-error':
     case 'today': {
       // sample person: weight loss first, then muscle; lower back pain 7/10 reported yesterday; runs
       const tt = await getTranslations('today')
@@ -300,6 +301,7 @@ export default async function Preview({
       })
       return (
         <TodayView
+          loadFailed={screen === 'today-load-error'}
           name="Jana"
           tip={
             tip.key === 'tipPain'

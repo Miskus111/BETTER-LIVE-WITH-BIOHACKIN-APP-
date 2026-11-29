@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 import { HeartPulse } from 'lucide-react'
+import { LoadWarning } from '@/components/app/LoadWarning'
 import { requireAppUser } from '@/lib/auth'
 import { ROUTINES } from '@/data/mobility'
 import type { Region } from '@/lib/pain/red-flags'
@@ -19,10 +20,13 @@ export default async function MobilityPage() {
   const { supabase, user } = await requireAppUser()
   const t = await getTranslations('mob')
   const db = supabase as unknown as Db
-  const [{ data }, { data: prefs }] = await Promise.all([
+  const loaded = await Promise.all([
     db.from('pain_reports').select('region, score, reported_at, red_flags').order('reported_at').limit(500),
     db.from('preferences').select('sports, work_pattern, pain_areas').eq('user_id', user.id).maybeSingle(),
   ])
+  const [{ data }, { data: prefs }] = loaded
+  // a failed read must not look like "no data"
+  const loadFailed = loaded.some((r: { error: unknown }) => r.error)
   const { routines, forYou } = rankRoutines(ROUTINES, {
     sports: prefs?.sports ?? [],
     workPattern: prefs?.work_pattern ?? null,
@@ -36,6 +40,7 @@ export default async function MobilityPage() {
     <div className="space-y-12">
       <div>
         <h1 className="display text-[44px] md:text-[56px]">{t('title')}</h1>
+        <LoadWarning failed={loadFailed} />
         <a
           href="#pain"
           className="card hover:border-cyan/40 mt-5 flex items-center gap-3 p-4 text-[15px] transition"

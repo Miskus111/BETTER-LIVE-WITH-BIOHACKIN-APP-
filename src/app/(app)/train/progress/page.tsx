@@ -1,6 +1,7 @@
 import Link from '@/components/ui/Link'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { ArrowLeft, Trophy } from 'lucide-react'
+import { LoadWarning } from '@/components/app/LoadWarning'
 import { requireAppUser } from '@/lib/auth'
 import { gate } from '@/lib/plan'
 import { Paywall } from '@/components/app/Paywall'
@@ -33,7 +34,7 @@ export default async function ProgressPage() {
   const locale = (await getLocale()) as 'cs' | 'en'
   const since = isoDaysAgo(26 * 7)
 
-  const [{ data: rows }, { data: ex }] = await Promise.all([
+  const loaded = await Promise.all([
     db
       .from('workout_sets')
       .select('workout_id, exercise_id, reps, weight_kg, set_type, created_at, workouts(started_at)')
@@ -42,6 +43,9 @@ export default async function ProgressPage() {
       .limit(10000),
     db.from('exercises').select('id, slug'),
   ])
+  const [{ data: rows }, { data: ex }] = loaded
+  // a failed read must not look like "no data"
+  const loadFailed = loaded.some((r: { error: unknown }) => r.error)
   const slugById: Record<string, string> = Object.fromEntries(
     (ex ?? []).map((r: { id: string; slug: string }) => [r.id, r.slug]),
   )
@@ -89,6 +93,7 @@ export default async function ProgressPage() {
           <ArrowLeft size={15} aria-hidden /> {t('back')}
         </Link>
         <h1 className="display mt-2 text-[44px] md:text-[56px]">{t('title')}</h1>
+        <LoadWarning failed={loadFailed} />
         <p className="text-muted mt-2 max-w-2xl text-[15px]">{t('intro')}</p>
       </div>
 

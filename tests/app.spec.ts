@@ -472,6 +472,18 @@ test('food diary in English shows English food and nutrient names', async ({ pag
   await expect(page.getByTestId('eat-week')).toContainText('2,310')
 })
 
+test("today: when data didn't load, it says so and the check-in can't overwrite the day with blanks", async ({
+  page,
+}) => {
+  await page.goto('/preview/today-load-error')
+  await expect(page.getByTestId('load-warning')).toBeVisible()
+  await expect(page.getByTestId('checkin-locked')).toBeVisible()
+  await expect(page.getByTestId('checkin').getByRole('button', { name: 'Uložit' })).toBeDisabled()
+  await page.goto('/preview/today')
+  await expect(page.getByTestId('load-warning')).toHaveCount(0)
+  await expect(page.getByTestId('checkin').getByRole('button', { name: 'Uložit' })).toBeEnabled()
+})
+
 test('supplements: when the data could not be loaded, it says the warnings may be incomplete', async ({
   page,
 }) => {

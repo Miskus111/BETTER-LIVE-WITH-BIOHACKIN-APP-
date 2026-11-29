@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { Bot, type LucideIcon } from 'lucide-react'
 import type { ComponentProps } from 'react'
 import { CheckIn } from '@/components/today/CheckIn'
+import { LoadWarning } from '@/components/app/LoadWarning'
 import type { BodyGuide } from '@/data/body-guides'
 import { cx } from '@/lib/format'
 import { readingMinutes } from '@/lib/today/reading'
@@ -29,6 +30,7 @@ export async function TodayView({
   checkIn,
   week = [],
   locale = 'cs',
+  loadFailed = false,
 }: {
   name: string
   tip: string
@@ -39,12 +41,15 @@ export async function TodayView({
   /** this week's averages from the daily check-in vs the week before */
   week?: WeekMetric[]
   locale?: 'cs' | 'en'
+  /** some of today's data didn't load: warn, and keep the check-in from overwriting values it never saw */
+  loadFailed?: boolean
 }) {
   const t = await getTranslations('today')
   return (
     <div>
       <p className="eyebrow">{t('subtitle')}</p>
       <h1 className="display mt-2 text-[44px] md:text-[56px]">{t('greeting', { name })}</h1>
+      <LoadWarning failed={loadFailed} />
 
       <section className="card mt-6 flex gap-4 p-5" aria-label={t('coach')}>
         <Bot size={22} className="text-cyan shrink-0" aria-hidden />
@@ -144,7 +149,7 @@ export async function TodayView({
       </section>
 
       <div className="mt-6">
-        <CheckIn date={today} initial={checkIn} />
+        <CheckIn date={today} initial={checkIn} locked={loadFailed} />
       </div>
     </div>
   )

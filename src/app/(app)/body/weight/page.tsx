@@ -1,6 +1,7 @@
 import Link from '@/components/ui/Link'
 import { getTranslations } from 'next-intl/server'
 import { ArrowLeft } from 'lucide-react'
+import { LoadWarning } from '@/components/app/LoadWarning'
 import { requireAppUser } from '@/lib/auth'
 import { eatingRiskSignals } from '@/lib/eat/targets'
 import { WeightTracker, type MeasurementRow } from '@/components/body/WeightTracker'
@@ -18,7 +19,7 @@ export default async function WeightPage() {
   const t = await getTranslations('weight')
   const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' })
 
-  const [{ data: rows }, { data: goalRows }] = await Promise.all([
+  const loaded = await Promise.all([
     db
       .from('body_measurements')
       .select('id, measured_at, weight_kg, waist_cm, hips_cm, chest_cm, arm_cm, thigh_cm')
@@ -26,6 +27,9 @@ export default async function WeightPage() {
       .limit(1000),
     db.from('goals').select('goal'),
   ])
+  const [{ data: rows }, { data: goalRows }] = loaded
+  // a failed read must not look like "no data"
+  const loadFailed = loaded.some((r: { error: unknown }) => r.error)
   const goals = (goalRows ?? []).map((g: { goal: string }) => g.goal)
   const p = s.profile as { weight_kg?: number | null; height_cm?: number | null } | null
   // with any eating-disorder risk signal, weight changes are shown neutrally (no "good"/"bad" colour)
@@ -48,6 +52,7 @@ export default async function WeightPage() {
           <ArrowLeft size={15} aria-hidden /> {t('back')}
         </Link>
         <h1 className="display mt-2 text-[44px] md:text-[56px]">{t('title')}</h1>
+        <LoadWarning failed={loadFailed} />
         <p className="text-muted mt-2 max-w-2xl text-[15px]">{t('intro')}</p>
       </div>
       <WeightTracker rows={(rows ?? []) as MeasurementRow[]} today={today} goal={goal} />
