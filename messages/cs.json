@@ -782,6 +782,7 @@
     "save": "Uložit",
     "saved": "Uloženo.",
     "invalid": "Zkontrolujte čísla — vyplňte aspoň jednu hodnotu v rozumném rozsahu.",
+    "fieldInvalid": "Zkontrolujte: {field} (rozsah {min}–{max}).",
     "error": "Uložení se nepovedlo.",
     "current": "Aktuálně (trend)",
     "change30": "Za 30 dní",

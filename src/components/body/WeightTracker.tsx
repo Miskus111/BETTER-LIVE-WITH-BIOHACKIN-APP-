@@ -1,4 +1,6 @@
 'use client'
+import { MEASUREMENT_LIMITS, type MeasurementField } from '@/lib/body/measurement'
+import { parseNumberField } from '@/lib/number-field'
 
 import { useSafeTransition } from '@/lib/useSafeTransition'
 
@@ -42,13 +44,6 @@ export interface MeasurementRow {
 const EXTRA = ['hips_cm', 'chest_cm', 'arm_cm', 'thigh_cm'] as const
 const RANGES = [30, 90, 365] as const
 
-const num = (v: FormDataEntryValue | null) => {
-  const s = String(v ?? '')
-    .trim()
-    .replace(',', '.')
-  return s === '' ? null : Number(s)
-}
-
 export function WeightTracker({
   rows,
   today,
@@ -64,6 +59,7 @@ export function WeightTracker({
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [pending, start] = useSafeTransition(() => setMsg({ ok: false, text: t('error') }))
   const [more, setMore] = useState(false)
+  const [bad, setBad] = useState<string[]>([])
   const [range, setRange] = useState<(typeof RANGES)[number]>(90)
 
   const nf = useMemo(
@@ -121,13 +117,28 @@ export function WeightTracker({
         onSubmit={(e) => {
           e.preventDefault()
           const f = new FormData(e.currentTarget)
+          const form = e.currentTarget
+          const keys = Object.keys(MEASUREMENT_LIMITS) as MeasurementField[]
+          const values = keys.map(
+            (k) => [k, parseNumberField(String(f.get(k) ?? ''), MEASUREMENT_LIMITS[k])] as const,
+          )
+          const invalid = values.filter(([, v]) => v === undefined).map(([k]) => k)
+          setBad(invalid)
+          if (invalid.length) {
+            const k = invalid[0]
+            if (EXTRA.some((x) => x === k)) setMore(true)
+            const l = MEASUREMENT_LIMITS[k]
+            setMsg({
+              ok: false,
+              text: t('fieldInvalid', { field: t(k === 'weight_kg' ? 'weight' : k), min: l.min, max: l.max }),
+            })
+            requestAnimationFrame(() => form.querySelector<HTMLInputElement>(`[name="${k}"]`)?.focus())
+            return
+          }
           const input = {
             date: String(f.get('date') || today),
-            weight_kg: num(f.get('weight_kg')),
-            waist_cm: num(f.get('waist_cm')),
-            ...Object.fromEntries(EXTRA.map((k) => [k, num(f.get(k))])),
+            ...Object.fromEntries(values),
           } as MeasurementInput
-          const form = e.currentTarget
           start(async () => {
             const r = await saveMeasurement(input)
             setMsg({ ok: r.ok, text: r.ok ? t('saved') : r.error === 'invalid' ? t('invalid') : t('error') })
@@ -147,13 +158,19 @@ export function WeightTracker({
               name="weight_kg"
               inputMode="decimal"
               placeholder={latestRow?.weight_kg ? nf.format(Number(latestRow.weight_kg)) : '75,0'}
+              aria-invalid={bad.includes('weight_kg') || undefined}
               className="field mt-1 !py-1.5"
               data-testid="weight-input"
             />
           </label>
           <label className="text-[13.5px]">
             {t('waist_cm')} <span className="text-subtle">(cm)</span>
-            <input name="waist_cm" inputMode="decimal" className="field mt-1 !py-1.5" />
+            <input
+              name="waist_cm"
+              inputMode="decimal"
+              aria-invalid={bad.includes('waist_cm') || undefined}
+              className="field mt-1 !py-1.5"
+            />
           </label>
           <label className="col-span-2 text-[13.5px] sm:col-span-1">
             {t('date')}
@@ -164,21 +181,26 @@ export function WeightTracker({
           type="button"
           onClick={() => setMore((m) => !m)}
           aria-expanded={more}
+          aria-controls="more-measures"
           className="text-subtle hover:text-fg mt-3 inline-flex items-center gap-1 text-[13.5px]"
         >
           <ChevronDown size={15} className={cx('transition', more && 'rotate-180')} aria-hidden />
           {t('moreMeasures')}
         </button>
-        {more && (
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {EXTRA.map((k) => (
-              <label key={k} className="text-[13.5px]">
-                {t(k)} <span className="text-subtle">(cm)</span>
-                <input name={k} inputMode="decimal" className="field mt-1 !py-1.5" />
-              </label>
-            ))}
-          </div>
-        )}
+        {/* hidden, not unmounted: values typed before collapsing are still saved and checked */}
+        <div id="more-measures" hidden={!more} className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {EXTRA.map((k) => (
+            <label key={k} className="text-[13.5px]">
+              {t(k)} <span className="text-subtle">(cm)</span>
+              <input
+                name={k}
+                inputMode="decimal"
+                aria-invalid={bad.includes(k) || undefined}
+                className="field mt-1 !py-1.5"
+              />
+            </label>
+          ))}
+        </div>
         <div className="mt-4 flex items-center gap-3">
           <button className="btn btn-primary !py-2" disabled={pending}>
             {t('save')}

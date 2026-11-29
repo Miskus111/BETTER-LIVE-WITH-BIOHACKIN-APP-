@@ -3,17 +3,19 @@ import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { getSession } from '@/lib/auth'
 import { defined } from '@/lib/defined'
+import { MEASUREMENT_LIMITS, type MeasurementField } from '@/lib/body/measurement'
 
-const cm = z.number().min(20).max(250).nullable()
+const lim = (k: MeasurementField) =>
+  z.number().min(MEASUREMENT_LIMITS[k].min).max(MEASUREMENT_LIMITS[k].max).nullable()
 const Measurement = z
   .object({
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-    weight_kg: z.number().min(25).max(350).nullable(),
-    waist_cm: cm,
-    hips_cm: cm,
-    chest_cm: cm,
-    arm_cm: z.number().min(10).max(80).nullable(),
-    thigh_cm: z.number().min(20).max(120).nullable(),
+    weight_kg: lim('weight_kg'),
+    waist_cm: lim('waist_cm'),
+    hips_cm: lim('hips_cm'),
+    chest_cm: lim('chest_cm'),
+    arm_cm: lim('arm_cm'),
+    thigh_cm: lim('thigh_cm'),
   })
   .refine((m) => Object.entries(m).some(([k, v]) => k !== 'date' && v !== null), 'empty')
 export type MeasurementInput = z.infer<typeof Measurement>

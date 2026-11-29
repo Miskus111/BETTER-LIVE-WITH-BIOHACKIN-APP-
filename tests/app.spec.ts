@@ -331,6 +331,26 @@ test('weight: trend chart, stats and entries render from weigh-ins', async ({ pa
   await expect(page.locator('tbody tr').first()).toContainText('kg')
 })
 
+test('weight: an implausible value names its field, also one hidden under more measures', async ({
+  page,
+}) => {
+  await page.goto('/preview/weight')
+  const form = page.getByTestId('weight-form')
+  await form.getByTestId('weight-input').fill('7O')
+  await form.getByRole('button', { name: 'Uložit' }).click()
+  await expect(form.getByRole('status')).toHaveText('Zkontrolujte: Váha (rozsah 25–350).')
+  await expect(form.getByTestId('weight-input')).toBeFocused()
+  await form.getByTestId('weight-input').fill('70')
+  await page.getByRole('button', { name: 'Další obvody' }).click()
+  await form.getByLabel('Paže').fill('800')
+  // collapsing keeps the typed value (it used to be dropped silently)
+  await page.getByRole('button', { name: 'Další obvody' }).click()
+  await expect(form.getByLabel('Paže')).toBeHidden()
+  await form.getByRole('button', { name: 'Uložit' }).click()
+  await expect(form.getByRole('status')).toHaveText('Zkontrolujte: Paže (rozsah 10–80).')
+  await expect(form.getByLabel('Paže')).toHaveAttribute('aria-invalid', 'true')
+})
+
 test('photos: filter by pose and compare two photos side by side or with a slider', async ({ page }) => {
   await page.goto('/preview/photos')
   await expect(page.getByTestId('gallery').locator('li')).toHaveCount(3)

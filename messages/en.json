@@ -782,6 +782,7 @@
     "save": "Save",
     "saved": "Saved.",
     "invalid": "Check the numbers — fill in at least one value in a sensible range.",
+    "fieldInvalid": "Check: {field} (range {min}–{max}).",
     "error": "Could not save.",
     "current": "Current (trend)",
     "change30": "Last 30 days",
