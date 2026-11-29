@@ -41,6 +41,7 @@ function useElapsed(since: string | undefined) {
 
 export function WorkoutLogger({ home = '/train' }: { home?: string }) {
   const t = useTranslations('train')
+  const locale = useLocale()
   const hydrated = useHydrated()
   const router = useRouter()
   const s = useSession()
@@ -113,7 +114,6 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
   const a = s.active
   const lb = s.units === 'lb'
   // decimals the way the user types them: "102,5" in Czech, "102.5" in English (the parsers accept both)
-  const locale = useLocale()
   const dec = (n: number) => (locale === 'en' ? String(n) : String(n).replace('.', ','))
   const show = (kg: number | null) => (kg === null ? '' : dec(lb ? toLb(kg) : kg))
 
