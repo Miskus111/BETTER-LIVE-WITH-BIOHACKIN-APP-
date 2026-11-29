@@ -12,9 +12,41 @@ const flat = (o: unknown, p = ''): Record<string, unknown> =>
 const placeholders = (s: unknown) =>
   typeof s === 'string' ? [...s.matchAll(/\{(\w+)/g)].map((m) => m[1]).sort() : []
 
+/** Keys that appear twice in the same object; strings are skipped whole, so "{placeholders}" can't confuse it. */
+function duplicateKeys(text: string): string[] {
+  const dups: string[] = []
+  const stack: Set<string>[] = []
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    if (c === '{') stack.push(new Set())
+    else if (c === '}') stack.pop()
+    else if (c === '"') {
+      let j = i + 1
+      while (text[j] !== '"') j += text[j] === '\\' ? 2 : 1
+      const str = text.slice(i + 1, j)
+      const isKey = /^\s*:/.test(text.slice(j + 1, j + 20))
+      if (isKey) {
+        const seen = stack[stack.length - 1]
+        if (seen.has(str)) dups.push(str)
+        seen.add(str)
+      }
+      i = j
+    }
+  }
+  return dups
+}
+
 describe('translations', () => {
   const a = flat(cs)
   const b = flat(en)
+  it('have no key twice in one section (JSON keeps the last one silently)', () => {
+    // the checker itself: nested duplicate and a placeholder brace inside a text
+    expect(duplicateKeys('{"a": 1, "b": {"c": "rozsah {min}", "c": 2}, "a": 3}')).toEqual(['c', 'a'])
+    for (const file of ['cs.json', 'en.json']) {
+      const text = readFileSync(join(__dirname, '../../messages', file), 'utf8')
+      expect(duplicateKeys(text), file).toEqual([])
+    }
+  })
   it('have the same keys in Czech and English', () => {
     expect(Object.keys(a).filter((k) => !(k in b))).toEqual([])
     expect(Object.keys(b).filter((k) => !(k in a))).toEqual([])
