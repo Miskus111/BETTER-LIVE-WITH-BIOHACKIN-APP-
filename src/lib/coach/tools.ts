@@ -87,6 +87,20 @@ export const COACH_TOOLS: Anthropic.Beta.BetaTool[] = [
 const Days = z.object({ days: z.number().int().min(1).max(56).optional() })
 const Labs = z.object({ marker: z.string().max(40).optional() })
 
+type Read = { data: any; error: unknown } // eslint-disable-line @typescript-eslint/no-explicit-any
+
+/**
+ * A failed read must reach the model as a tool error, never as "no data": an unread medication list would
+ * silently skip the interaction checks, and empty labs would read as "you have no results".
+ */
+async function read(p: PromiseLike<Read>): Promise<Read> {
+  const r = await p
+  if (r.error)
+    throw new Error("The user's data could not be read right now. Say so; don't assume there is none.")
+  return r
+}
+const reads = (ps: PromiseLike<Read>[]) => Promise.all(ps.map(read))
+
 export async function runCoachTool(
   db: Db,
   userId: string,
@@ -96,7 +110,7 @@ export async function runCoachTool(
 ): Promise<string> {
   switch (name) {
     case 'get_profile': {
-      const [{ data: p }, { data: goals }, { data: prefs }] = await Promise.all([
+      const [{ data: p }, { data: goals }, { data: prefs }] = await reads([
         db
           .from('profiles')
           .select('birth_date, sex, height_cm, weight_kg, experience')
@@ -130,7 +144,7 @@ export async function runCoachTool(
     case 'get_training': {
       const n = Days.parse(rawInput ?? {}).days ?? 14
       const since = days(n).toISOString()
-      const [{ data: w }, { data: sport }] = await Promise.all([
+      const [{ data: w }, { data: sport }] = await reads([
         db
           .from('workouts')
           .select(
@@ -181,10 +195,12 @@ export async function runCoachTool(
     }
     case 'get_nutrition': {
       const n = Math.min(14, Days.parse(rawInput ?? {}).days ?? 7)
-      const { data } = await db
-        .from('food_logs')
-        .select('logged_on, kcal, protein_g, carbs_g, fat_g, fiber_g')
-        .gte('logged_on', dayAgo(n - 1))
+      const { data } = await read(
+        db
+          .from('food_logs')
+          .select('logged_on, kcal, protein_g, carbs_g, fat_g, fiber_g')
+          .gte('logged_on', dayAgo(n - 1)),
+      )
       const totals = new Map<string, Record<string, number>>()
       for (const r of data ?? []) {
         const t = totals.get(r.logged_on) ?? { kcal: 0, protein_g: 0, carbs_g: 0, fat_g: 0, fiber_g: 0 }
@@ -198,7 +214,7 @@ export async function runCoachTool(
       return JSON.stringify({ days: n, logged_days: daily.length, daily })
     }
     case 'get_supplements': {
-      const [{ data: stack }, { data: prefs }] = await Promise.all([
+      const [{ data: stack }, { data: prefs }] = await reads([
         db.from('user_supplements').select('dose_amount, timing, supplements(slug)').eq('active', true),
         db.from('preferences').select('medications').maybeSingle(),
       ])
@@ -235,14 +251,14 @@ export async function runCoachTool(
         .eq('confirmed', true)
         .order('taken_on', { ascending: false })
       if (marker) q = q.eq('marker', marker)
-      const { data } = await q.limit(marker ? 50 : 300)
+      const { data } = await read(q.limit(marker ? 50 : 300))
       if (marker) return JSON.stringify({ marker, history: data ?? [] })
       const latest = new Map<string, unknown>()
       for (const r of data ?? []) if (!latest.has(r.marker)) latest.set(r.marker, r)
       return JSON.stringify({ latest: [...latest.values()] })
     }
     case 'get_body': {
-      const [{ data }, { data: tape }] = await Promise.all([
+      const [{ data }, { data: tape }] = await reads([
         db
           .from('body_composition')
           .select('measured_on, weight_kg, skeletal_muscle_kg, body_fat_pct, visceral_fat_level')
@@ -272,7 +288,7 @@ export async function runCoachTool(
       })
     }
     case 'get_pain_and_recovery': {
-      const [{ data: pain }, { data: sleep }, { data: rec }] = await Promise.all([
+      const [{ data: pain }, { data: sleep }, { data: rec }] = await reads([
         db
           .from('pain_reports')
           .select('region, score, red_flags, reported_at')

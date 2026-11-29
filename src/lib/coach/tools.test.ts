@@ -4,14 +4,15 @@ vi.mock('server-only', () => ({}))
 const { runCoachTool } = await import('./tools')
 
 /** Minimal Supabase stand-in: any chain of query methods resolves to the table's rows. */
-function fakeDb(tables: Record<string, unknown[]>) {
+function fakeDb(tables: Record<string, unknown[]>, failing?: string) {
   return {
     from(table: string) {
       const rows = tables[table] ?? []
+      const error = table === failing ? { message: 'timeout' } : null
       const builder: Record<string, unknown> = {
-        then: (ok: (v: unknown) => unknown) => Promise.resolve({ data: rows, error: null }).then(ok),
-        maybeSingle: () => Promise.resolve({ data: rows[0] ?? null, error: null }),
-        single: () => Promise.resolve({ data: rows[0] ?? null, error: null }),
+        then: (ok: (v: unknown) => unknown) => Promise.resolve({ data: error ? null : rows, error }).then(ok),
+        maybeSingle: () => Promise.resolve({ data: error ? null : (rows[0] ?? null), error }),
+        single: () => Promise.resolve({ data: error ? null : (rows[0] ?? null), error }),
       }
       for (const m of ['select', 'eq', 'gte', 'lte', 'order', 'limit', 'in', 'is']) builder[m] = () => builder
       return builder
@@ -32,6 +33,17 @@ describe('coach tools', () => {
     expect(out).not.toMatch(/Warfarin|Euthyrox|tajná/)
     expect(JSON.parse(out).medication_interaction_categories.length).toBeGreaterThan(0)
   })
+  it('a failed read is a tool error, never "no data" (an unread medication list would skip interaction checks)', async () => {
+    const db = fakeDb(
+      { user_supplements: [{ dose_amount: 1000, timing: null, supplements: { slug: 'omega-3' } }] },
+      'preferences',
+    )
+    await expect(runCoachTool(db, 'u1', 'get_supplements', {})).rejects.toThrow(/could not be read/)
+    await expect(runCoachTool(fakeDb({}, 'lab_values'), 'u1', 'get_labs', {})).rejects.toThrow(
+      /could not be read/,
+    )
+  })
+
   it('adds up the food diary per day', async () => {
     const db = fakeDb({
       food_logs: [
