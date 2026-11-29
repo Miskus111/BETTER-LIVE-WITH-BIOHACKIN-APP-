@@ -1,4 +1,5 @@
 'use client'
+import { MAX_GRAMS, parseGrams } from '@/lib/eat/grams'
 
 import { useRouter } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
@@ -168,14 +169,19 @@ export function FoodDiary({
     start(async () => {
       const f = FOODS.find((x) => x.id === slug)!
       // typed grams win; then the amount used last time (recent foods); then the food's household portion
-      const g = grams.trim() ? Number(grams.replace(',', '.')) : (usual ?? f.portion.grams)
-      if (!(g > 0)) return
+      const typed = parseGrams(grams)
+      if (typed === undefined) {
+        setError(t('gramsInvalid', { max: MAX_GRAMS }))
+        return
+      }
+      const g = typed ?? usual ?? f.portion.grams
       const db = createClient() as unknown as Db
       const { error: err } = await db.from('food_logs').insert(entry(meal, f, g))
       if (err) {
         console.error('[eat] insert failed', err.message)
         setError(t('saveError'))
       } else {
+        setError(null)
         setOpen(null)
         setQ('')
         router.refresh()
@@ -333,11 +339,15 @@ export function FoodDiary({
                   />
                   <input
                     aria-label={t('grams')}
-                    placeholder="porce g"
+                    placeholder={t('gramsPlaceholder')}
+                    aria-invalid={parseGrams(grams) === undefined || undefined}
                     className="field !w-24 !py-2 text-center"
                     inputMode="decimal"
                     value={grams}
-                    onChange={(e) => setGrams(e.target.value)}
+                    onChange={(e) => {
+                      setGrams(e.target.value)
+                      setError(null)
+                    }}
                   />
                 </div>
                 {!q.trim() && recent.length > 0 && (
@@ -415,7 +425,10 @@ export function FoodDiary({
             ) : (
               <button
                 type="button"
-                onClick={() => setOpen(meal)}
+                onClick={() => {
+                  setOpen(meal)
+                  setError(null)
+                }}
                 className="link mt-2 inline-flex items-center gap-1 text-[14px]"
               >
                 <Plus size={14} aria-hidden /> {t('addFood')}

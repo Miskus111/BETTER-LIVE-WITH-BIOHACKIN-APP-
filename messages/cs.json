@@ -485,6 +485,8 @@
     "deleteEntry": "Smazat",
     "proteinShort": "bílk.",
     "saveError": "Jídlo se nepodařilo uložit. Zkontrolujte připojení a zkuste to znovu.",
+    "gramsInvalid": "Zadejte gramy jako číslo od 0,1 do {max}.",
+    "gramsPlaceholder": "porce g",
     "conflictAllergy": "Alergie: {what}",
     "conflictDiet": "Neodpovídá stravě: {what}",
     "conflictDislike": "Nejíte: {what}",

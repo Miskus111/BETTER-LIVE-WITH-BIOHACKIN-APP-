@@ -117,6 +117,27 @@ test('food diary offers the foods you often eat at that meal', async ({ page }) 
   await expect(recent).toHaveCount(0)
 })
 
+test('food diary: a mistyped portion says what is wrong instead of doing nothing', async ({ page }) => {
+  let inserts = 0
+  await page.route('**/rest/v1/food_logs**', (route) => {
+    if (route.request().method() === 'POST') inserts++
+    return route.fulfill({ status: 201, contentType: 'application/json', body: '[]' })
+  })
+  await page.goto('/preview/eat')
+  const meal = page.getByTestId('meal-snack')
+  await meal.getByRole('button', { name: /Přidat|Add/ }).click()
+  const grams = meal.getByRole('textbox', { name: 'Gramy' })
+  await expect(grams).toHaveAttribute('placeholder', 'porce g')
+  await grams.fill('0')
+  await expect(grams).toHaveAttribute('aria-invalid', 'true')
+  await page.getByTestId('diary-recent').getByRole('button').first().click()
+  await expect(meal.getByText('Zadejte gramy jako číslo od 0,1 do 5000.')).toBeVisible()
+  expect(inserts).toBe(0)
+  // fixing the number clears the message
+  await grams.fill('150')
+  await expect(meal.getByText('Zadejte gramy')).toHaveCount(0)
+})
+
 test('food diary tells you when deleting an entry fails (no silent failure)', async ({ page }) => {
   // the database is answered here (never the real project): the delete fails
   await page.route('**/rest/v1/food_logs**', (route) =>

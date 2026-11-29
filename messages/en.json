@@ -485,6 +485,8 @@
     "deleteEntry": "Delete",
     "proteinShort": "protein",
     "saveError": "The meal couldn't be saved. Check your connection and try again.",
+    "gramsInvalid": "Enter grams as a number from 0.1 to {max}.",
+    "gramsPlaceholder": "portion g",
     "conflictAllergy": "Allergy: {what}",
     "conflictDiet": "Not {what}",
     "conflictDislike": "You don't eat: {what}",
