@@ -775,6 +775,8 @@
     "toRecords": "Osobní rekordy u všech cviků"
   },
   "weight": {
+    "deleteError": "Záznam se nepodařilo smazat. Zkuste to prosím znovu.",
+    "confirmDelete": "Smazat tento záznam?",
     "title": "Váha a míry",
     "back": "Tělo",
     "intro": "Zapisujte váhu, ideálně ráno po probuzení. Den ode dne kolísá o 1–2 kg kvůli vodě a jídlu, proto sledujeme 7denní trend — ten ukazuje skutečný vývoj.",
@@ -819,6 +821,7 @@
     "bodyLinkHint": "Zapsat vážení a sledovat trend"
   },
   "photos": {
+    "deleteError": "Fotku se nepodařilo smazat. Zkuste to prosím znovu.",
     "title": "Fotky pokroku",
     "back": "Tělo",
     "intro": "Fotky ukážou změnu, kterou váha nezachytí. Foťte se ve stejném světle, ze stejné vzdálenosti a ideálně ráno — jednou za 2–4 týdny stačí.",

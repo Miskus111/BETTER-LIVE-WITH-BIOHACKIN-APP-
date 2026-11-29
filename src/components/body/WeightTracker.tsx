@@ -60,6 +60,7 @@ export function WeightTracker({
   const [pending, start] = useSafeTransition(() => setMsg({ ok: false, text: t('error') }))
   const [more, setMore] = useState(false)
   const [bad, setBad] = useState<string[]>([])
+  const [delError, setDelError] = useState<string | null>(null)
   const [range, setRange] = useState<(typeof RANGES)[number]>(90)
 
   const nf = useMemo(
@@ -386,6 +387,11 @@ export function WeightTracker({
           <h2 id="w-entries" className="eyebrow mb-3">
             {t('entries')}
           </h2>
+          {delError && (
+            <p role="alert" className="mb-2 text-[13.5px] text-[#ff9b9b]" data-testid="weight-delete-error">
+              {delError}
+            </p>
+          )}
           <div className="border-line relative overflow-x-auto rounded-2xl border">
             <table className="w-full text-left text-[14px]">
               <thead className="text-subtle bg-white/[0.03] font-mono text-[12px]">
@@ -416,12 +422,15 @@ export function WeightTracker({
                           type="button"
                           aria-label={`${t('delete')} ${df(r.measured_at)}`}
                           className="text-subtle hover:text-fg rounded-lg p-2"
-                          onClick={() =>
+                          onClick={() => {
+                            // one tap used to delete the entry with no way back
+                            if (!window.confirm(t('confirmDelete'))) return
                             start(async () => {
-                              await deleteMeasurement(r.id)
-                              router.refresh()
+                              const res = await deleteMeasurement(r.id)
+                              setDelError(res.ok ? null : t('deleteError'))
+                              if (res.ok) router.refresh()
                             })
-                          }
+                          }}
                         >
                           <Trash2 size={15} />
                         </button>

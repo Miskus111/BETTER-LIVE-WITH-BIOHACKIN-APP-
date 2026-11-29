@@ -42,6 +42,7 @@ export function PhotoJournal({
   const [picking, setPicking] = useState(false)
   const [picked, setPicked] = useState<string[]>([])
   const [open, setOpen] = useState<PhotoItem | null>(null)
+  const [delError, setDelError] = useState<string | null>(null)
   useEscape(() => setOpen(null), open !== null)
   const viewer = useRef<HTMLDivElement>(null)
   useFocusTrap(viewer, open !== null)
@@ -329,6 +330,11 @@ export function PhotoJournal({
                 {open.weightKg !== null && ` · ${nf.format(open.weightKg)} kg`}
                 {open.notes && ` · ${open.notes}`}
               </p>
+              {delError && (
+                <p role="alert" className="mt-1 text-[13px] text-[#ff9b9b]" data-testid="photo-delete-error">
+                  {delError}
+                </p>
+              )}
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -338,7 +344,10 @@ export function PhotoJournal({
                   if (!confirm(t('confirmDelete'))) return
                   const id = open.id
                   start(async () => {
-                    await deletePhoto(id)
+                    const res = await deletePhoto(id)
+                    // on failure the photo stays open with the reason, instead of silently reappearing
+                    setDelError(res.ok ? null : t('deleteError'))
+                    if (!res.ok) return
                     setOpen(null)
                     router.refresh()
                   })

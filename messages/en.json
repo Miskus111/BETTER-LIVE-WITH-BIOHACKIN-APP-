@@ -775,6 +775,8 @@
     "toRecords": "Personal records for every exercise"
   },
   "weight": {
+    "deleteError": "The entry could not be deleted. Please try again.",
+    "confirmDelete": "Delete this entry?",
     "title": "Weight & measurements",
     "back": "Body",
     "intro": "Log your weight, ideally in the morning after waking up. It swings 1–2 kg day to day with water and food, so we track the 7-day trend — that shows the real direction.",
@@ -819,6 +821,7 @@
     "bodyLinkHint": "Log a weigh-in and follow the trend"
   },
   "photos": {
+    "deleteError": "The photo could not be deleted. Please try again.",
     "title": "Progress photos",
     "back": "Body",
     "intro": "Photos show change the scale misses. Use the same light, distance and ideally the morning — every 2–4 weeks is enough.",

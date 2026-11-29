@@ -365,6 +365,21 @@ test('weight: an implausible value names its field, also one hidden under more m
   await expect(form.getByLabel('Paže')).toHaveAttribute('aria-invalid', 'true')
 })
 
+test('weight: deleting an entry asks first and says when it failed', async ({ page }) => {
+  await page.goto('/preview/weight')
+  const del = page.getByRole('button', { name: /^Smazat / }).first()
+  // cancelling the question deletes nothing
+  page.once('dialog', (d) => d.dismiss())
+  await del.click()
+  await expect(page.getByTestId('weight-delete-error')).toHaveCount(0)
+  // the preview has no signed-in user, so the delete fails: it must say so
+  page.once('dialog', (d) => d.accept())
+  await del.click()
+  await expect(page.getByTestId('weight-delete-error')).toHaveText(
+    'Záznam se nepodařilo smazat. Zkuste to prosím znovu.',
+  )
+})
+
 test('photos: filter by pose and compare two photos side by side or with a slider', async ({ page }) => {
   await page.goto('/preview/photos')
   await expect(page.getByTestId('gallery').locator('li')).toHaveCount(3)
