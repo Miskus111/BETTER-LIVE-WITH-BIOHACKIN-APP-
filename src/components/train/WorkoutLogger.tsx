@@ -4,10 +4,14 @@ import Link from '@/components/ui/Link'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
-import { Calculator, Check, CloudOff, Link2, Plus, Trash2, WifiOff } from 'lucide-react'
+import { Calculator, Check, CloudOff, Link2, Plus, Trash2, Trophy, WifiOff } from 'lucide-react'
 import { useSession, type SessionExercise, type SessionSet } from '@/lib/train/session-store'
 import { estimate1RM, toLb, volume, type SetType } from '@/lib/train/strength'
 import { syncQueue } from '@/lib/train/sync'
+import { recordSetIds, recordsBySlug } from '@/lib/train/live-records'
+import type { PRs } from '@/lib/train/strength'
+import { createClient } from '@/lib/supabase/client'
+import { isSupabaseConfigured } from '@/lib/supabase/env'
 import { useHydrated } from '@/lib/useHydrated'
 import { cx } from '@/lib/format'
 import { ExercisePicker } from './ExercisePicker'
@@ -46,7 +50,32 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
   const [savedOffline, setSavedOffline] = useState(false)
   const elapsed = useElapsed(s.active?.startedAt)
   const online = typeof navigator === 'undefined' ? true : navigator.onLine
+  // all-time bests, so a set that beats one can be celebrated right away; offline there are none and nothing shows
+  const [records, setRecords] = useState<Record<string, PRs>>({})
+  useEffect(() => {
+    if (!isSupabaseConfigured() || !navigator.onLine) return
+    let live = true
+    const db = createClient() as unknown as {
+      from: (t: string) => { select: (c: string) => PromiseLike<{ data: unknown; error: unknown }> }
+    }
+    void db
+      .from('personal_records')
+      .select('kind, value, exercises(slug)')
+      .then(({ data, error }) => {
+        if (live && !error && Array.isArray(data)) setRecords(recordsBySlug(data))
+      })
+    return () => {
+      live = false
+    }
+  }, [])
 
+  const recordFlags = useMemo(
+    () =>
+      Object.fromEntries(
+        (s.active?.exercises ?? []).map((e) => [e.id, recordSetIds(records[e.slug], e.slug, e.sets)]),
+      ),
+    [s.active?.exercises, records],
+  )
   const stats = useMemo(() => {
     const all = (s.active?.exercises ?? []).flatMap((e) =>
       e.sets.map((x) => ({
@@ -218,6 +247,7 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
                 <tbody>
                   {e.sets.map((x, i) => {
                     const p = prev[i]
+                    const isRecord = recordFlags[e.id]?.has(x.id)
                     const working = e.sets.slice(0, i + 1).filter((y) => y.type !== 'warmup').length
                     return (
                       <tr key={x.id} className={cx(x.done && 'bg-bio/[0.06]')}>
@@ -288,6 +318,12 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
                           >
                             <Check size={16} />
                           </button>
+                          {isRecord && (
+                            <span className="text-warn mt-0.5 flex justify-center" data-testid="set-record">
+                              <Trophy size={14} aria-hidden />
+                              <span className="sr-only">{t('newRecord')}</span>
+                            </span>
+                          )}
                         </td>
                       </tr>
                     )

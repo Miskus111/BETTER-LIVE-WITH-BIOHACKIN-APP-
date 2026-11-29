@@ -277,6 +277,46 @@ test('workout logger: typing key by key keeps decimals and refuses values the da
   expect(sets).toMatchObject({ weightKg: 22.5, reps: null })
 })
 
+test('workout logger: a set that beats the all-time record gets a trophy, right when it is done', async ({
+  page,
+}) => {
+  // the database is answered here (never the real project): best bench press so far 100 kg
+  await page.route('**/rest/v1/personal_records**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([
+        { kind: 'max_weight', value: 100, exercises: { slug: 'barbell-bench-press' } },
+        { kind: 'e1rm', value: 110, exercises: { slug: 'barbell-bench-press' } },
+      ]),
+    }),
+  )
+  await page.goto('/preview/train')
+  await page.evaluate(() => localStorage.clear())
+  await page.reload()
+  await page.getByTestId('start-workout').click()
+  await page.getByTestId('add-exercise').click()
+  await page.getByTestId('exercise-search').fill('bench press')
+  await page.getByTestId('pick-barbell-bench-press').click()
+  const ex = page.getByTestId('exercise-barbell-bench-press')
+  await ex.getByLabel('kg').first().fill('90')
+  await ex
+    .getByLabel(/Opak|Reps/)
+    .first()
+    .fill('5')
+  await ex.getByTestId('set-done').first().click()
+  await expect(ex.getByTestId('set-record')).toHaveCount(0)
+  await ex.getByRole('button', { name: /Přidat sérii|Add set/ }).click()
+  await ex.getByLabel('kg').nth(1).fill('102,5')
+  await ex
+    .getByLabel(/Opak|Reps/)
+    .nth(1)
+    .fill('1')
+  await ex.getByTestId('set-done').nth(1).click()
+  await expect(ex.getByTestId('set-record')).toHaveCount(1)
+  await expect(ex.getByTestId('set-record')).toHaveText('Nový osobní rekord')
+})
+
 test('workout logger: removing an exercise with finished sets asks first', async ({ page }) => {
   await page.goto('/preview/train')
   await page.evaluate(() => localStorage.clear())

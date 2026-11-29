@@ -2,6 +2,8 @@
 
 ## Nevydáno
 
+- **Trénink:** série, která překoná váš dosavadní osobní rekord (váha nebo odhad 1RM), dostane hned po
+  odškrtnutí pohár „Nový osobní rekord“.
 - **Úvodní dotazník:** výška a váha s desetinnou čárkou („72,5“) projdou. Dřív první krok nešel dokončit.
 - **Laboratorní výsledky:** smazaná hodnota se už neuloží jako 0 (dřív mohla vyjít jako „kriticky nízká“) a
   překlep se tiše nezahodí. Aplikace řekne, u kterého ukazatele je chyba.

@@ -333,6 +333,7 @@
     "discard": "Discard workout",
     "discardConfirm": "Discard the workout in progress?",
     "removeExerciseConfirm": "Remove the exercise together with its logged sets?",
+    "newRecord": "New personal record",
     "set": "Set",
     "previous": "Previous",
     "kg": "kg",
