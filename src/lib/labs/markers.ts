@@ -421,12 +421,16 @@ export const MARKERS: Marker[] = [
 export const MARKER_BY_KEY: Record<string, Marker> = Object.fromEntries(MARKERS.map((m) => [m.key, m]))
 
 /** lower-case, strip diacritics and everything that is not a letter/digit */
+/** Specimen prefix of Czech lab printouts: S_ serum, B_ blood, P_ plasma, U_ urine ("S_Feritin", "B-HbA1c"). */
+const SPECIMEN = /^[sbpu][-_ ]/
+
 export const normName = (s: string) =>
   s
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
-    .replace(/^s[-_ ]/, 's')
+    .trim()
+    .replace(SPECIMEN, '')
     .replace(/[^a-z0-9]/g, '')
 
 const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹'
@@ -452,8 +456,12 @@ export const normUnit = (u: string) => {
 export function matchMarker(name: string): Marker | null {
   const n = normName(name)
   if (!n) return null
+  // exact names: the bare name, and for a prefixed one also the old "s…" spelling some aliases keep ("S-Crea")
+  const exact = SPECIMEN.test(name.trim().toLowerCase()) ? [n, `s${n}`] : [n]
   return (
-    MARKERS.find((m) => m.aliases.includes(n) || normName(m.cs) === n || normName(m.en) === n) ??
+    MARKERS.find((m) =>
+      exact.some((x) => m.aliases.includes(x) || normName(m.cs) === x || normName(m.en) === x),
+    ) ??
     // tolerate trailing qualifiers like "glukozavplazme" / "hdlcholesterolserum" — the LONGEST matching
     // alias wins, so "cholesterolhdl" is HDL, not total cholesterol ("cholesterol…")
     longestPrefixMatch(n)

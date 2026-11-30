@@ -4,11 +4,12 @@ const num = (s: string) => Number(s.replace(/[\s\u00a0]/g, '').replace(',', '.')
 
 // name (must contain a letter) · value (thousands may be split by a space: "1 250", but not "250 150 - 400", where
 // 150 starts the range) · optional unit ("10^9/l" counts too) · optional range "a - b" or "< b" · optional unit after
-// the range (some printouts put a flag where the unit goes: "5,9 H 3,9 - 5,6 mmol/l")
+// the range (some printouts put a flag where the unit goes: "5,9 H 3,9 - 5,6 mmol/l"); the range may start
+// with "ref." ("(ref. 3,9–5,6)")
 const VALUE = String.raw`-?\d{1,3}(?:[ \u00a0]\d{3}(?![\d^*])(?!\s*[-–—]))+(?:[.,]\d+)?|-?\d+(?:[.,]\d+)?`
 const UNIT = String.raw`10\s*[\^*]\s*\d+\s*\/\s*[lL]|[^\s\d<>()[\]][^\s()[\]]*`
 const LINE = new RegExp(
-  String.raw`^\s*(?=[^\n]*?\p{L})(.*?[\p{L})\d])\s*[:\s]\s*([<>]?)\s*(${VALUE})\s*(?:(${UNIT}))?\s*[([]?\s*(?:(\d+(?:[.,]\d+)?)\s*[-–—]\s*(\d+(?:[.,]\d+)?)|([<>≤≥])\s*(\d+(?:[.,]\d+)?))?\s*[)\]]?\s*(?:(${UNIT}))?`,
+  String.raw`^\s*(?=[^\n]*?\p{L})(.*?[\p{L})\d])\s*[:\s]\s*([<>]?)\s*(${VALUE})\s*(?:(${UNIT}))?\s*[([]?\s*(?:ref\.?\s*)?(?:(\d+(?:[.,]\d+)?)\s*[-–—]\s*(\d+(?:[.,]\d+)?)|([<>≤≥])\s*(\d+(?:[.,]\d+)?))?\s*[)\]]?\s*(?:(${UNIT}))?`,
   'u',
 )
 

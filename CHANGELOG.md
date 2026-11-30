@@ -2,6 +2,8 @@
 
 ## Nevydáno
 
+- **Laboratoř — vložený text:** zprávy s předponou vzorku („S_TSH“, „B_Hemoglobin“, „S-Fe“) se už čtou celé
+  (dřív se většina řádků ztratila) a **feritin se už nesplete se železem**; rozmezí „(ref. 3,9–5,6)“ funguje.
 - **Hledání cviků** rozumí českým koncovkám a pořadí slov: „shyby“, „tlaky“, „dřepy“ i „dřep činka“ najdou
   cviky (dřív nic); nejlepší shody v názvu nahoře.
 - **Hledání v jídelníčku** řadí podle názvu: „mléko“ ukáže mléko (dřív vejce ze skupiny „Mléko, sýry a vejce“),

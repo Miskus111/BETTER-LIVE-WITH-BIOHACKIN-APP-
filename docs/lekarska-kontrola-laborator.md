@@ -1,6 +1,6 @@
 # Lékařská kontrola — laboratorní hodnoty v aplikaci
 
-Vygenerováno 2026-11-28 z `src/lib/labs/markers.ts` (`npm run review:labs`).
+Vygenerováno 2026-11-30 z `src/lib/labs/markers.ts` (`npm run review:labs`).
 
 **Jak kontrolovat:** U každé hodnoty zaškrtněte, že obecné rozmezí a kritické meze jsou pro dospělé správné. Obecné
 rozmezí se použije, jen když výsledek z laboratoře žádné rozmezí nemá — rozmezí laboratoře má vždy přednost.
