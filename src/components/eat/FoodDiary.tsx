@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Plus, Repeat, Trash2 } from 'lucide-react'
 import type { Food } from '@/data/types'
 import { foodTypoFix, matchesText } from '@/lib/foods/query'
+import { foodScore } from '@/lib/foods/rank'
 import { recentFoods } from '@/lib/eat/recent'
 import { yesterdaysMeal } from '@/lib/eat/yesterday'
 import { NUTRIENTS } from '@/data/nutrients'
@@ -116,9 +117,12 @@ export function FoodDiary({
       FOODS.filter((f) => matchesText(f, q))
         .map((f) => ({ f, conflicts: conflictsFor(f, profile) }))
         // foods that clash with the profile last; dry rice, pasta and pulses (rarely eaten as such) after ready-to-eat
+        .map((r) => ({ ...r, score: foodScore(r.f, q) }))
         .sort(
           (a, b) =>
             Number(a.conflicts.length > 0) - Number(b.conflicts.length > 0) ||
+            // foods named like the query first ("mléko" → milk, not eggs from the "Mléko, sýry a vejce" group)
+            b.score - a.score ||
             Number(a.f.state === 'dry') - Number(b.f.state === 'dry'),
         )
         .slice(0, 8),
