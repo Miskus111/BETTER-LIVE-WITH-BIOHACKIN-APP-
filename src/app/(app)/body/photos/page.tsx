@@ -45,7 +45,13 @@ export default async function PhotosPage() {
       .select('id, taken_at, storage_path, pose, notes')
       .order('taken_at', { ascending: false })
       .limit(300),
-    db.from('body_measurements').select('measured_at, weight_kg').not('weight_kg', 'is', null),
+    db
+      .from('body_measurements')
+      .select('measured_at, weight_kg')
+      .not('weight_kg', 'is', null)
+      // the API returns at most 1000 rows: unordered, a long history would lose the weights near recent photos
+      .order('measured_at', { ascending: false })
+      .limit(1000),
   ])
   const [{ data: rows }, { data: weights }] = loaded
   // a failed read must not look like "no data"
