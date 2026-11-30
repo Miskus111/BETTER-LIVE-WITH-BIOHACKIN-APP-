@@ -421,8 +421,10 @@ export const MARKERS: Marker[] = [
 export const MARKER_BY_KEY: Record<string, Marker> = Object.fromEntries(MARKERS.map((m) => [m.key, m]))
 
 /** lower-case, strip diacritics and everything that is not a letter/digit */
-/** Specimen prefix of Czech lab printouts: S_ serum, B_ blood, P_ plasma, U_ urine ("S_Feritin", "B-HbA1c"). */
-const SPECIMEN = /^[sbpu][-_ ]/
+/** Specimen prefix of Czech lab printouts: S_ serum, B_ blood, P_ plasma ("S_Feritin", "B-HbA1c"). */
+const SPECIMEN = /^[sbp][-_ ]/
+/** Urine results ("U_Glukóza", "Glukóza v moči") are other measurements than the blood markers of the same name. */
+const URINE = /^u[-_ ]|(^|\s)(v\s+)?moči?(\s|$|[,:(])|\burine\b/i
 
 export const normName = (s: string) =>
   s
@@ -454,6 +456,7 @@ export const normUnit = (u: string) => {
 }
 
 export function matchMarker(name: string): Marker | null {
+  if (URINE.test(name.trim())) return null
   const n = normName(name)
   if (!n) return null
   // exact names: the bare name, and for a prefixed one also the old "s…" spelling some aliases keep ("S-Crea")

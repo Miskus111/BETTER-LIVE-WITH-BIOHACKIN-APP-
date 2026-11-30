@@ -54,3 +54,19 @@ describe('Czech printouts with a specimen prefix (S_ serum, B_ blood)', () => {
     })
   })
 })
+
+describe('urine results are not taken for blood markers', () => {
+  it('skips U_ lines and "v moči", keeps uric acid', () => {
+    const rows = parseLabText(
+      [
+        'U_Glukóza 0 mmol/l 0 - 0,8',
+        'U-Erytrocyty 5 /µl 0 - 10',
+        'Glukóza v moči 0 mmol/l',
+        'S_Kyselina močová 350 µmol/l 200 - 420',
+      ].join('\n'),
+    )
+    expect(rows.map((r) => r.marker)).toEqual(['uric_acid'])
+    // names as an AI may write them from a PDF
+    expect(parseLabText('Glucose, urine 0 mmol/l\nUrine protein 0,1 g/l')).toEqual([])
+  })
+})
