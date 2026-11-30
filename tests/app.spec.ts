@@ -355,6 +355,21 @@ test('workout logger: removing an exercise with finished sets asks first', async
   await expect(ex).toHaveCount(0)
 })
 
+test('mobility routine: at the end, pain during the exercises gives traffic-light advice', async ({
+  page,
+}) => {
+  await page.goto('/preview/routine')
+  const next = page.getByTestId('routine-next')
+  while (await next.isVisible()) await next.click()
+  const pain = page.getByTestId('routine-pain')
+  await pain.getByRole('button', { name: '2', exact: true }).click()
+  await expect(page.getByTestId('routine-advice')).toContainText('Do 3/10 je to v pořádku')
+  await pain.getByRole('button', { name: '5', exact: true }).click()
+  await expect(page.getByTestId('routine-advice')).toContainText('Při 4–5/10 zůstaňte zatím u stejné rutiny')
+  await pain.getByRole('button', { name: '7', exact: true }).click()
+  await expect(page.getByTestId('routine-advice')).toContainText('příště uberte')
+})
+
 test('mobility routine player steps through exercises', async ({ page }) => {
   await page.goto('/preview/routine')
   await page.getByTestId('routine-next').click()

@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { MOBILITY_BY_SLUG, type Routine } from '@/data/mobility'
+import { nextStep } from '@/lib/pain/red-flags'
 
 export function RoutinePlayer({ routine }: { routine: Routine }) {
   const t = useTranslations('mob')
@@ -12,6 +13,8 @@ export function RoutinePlayer({ routine }: { routine: Routine }) {
   const [i, setI] = useState(0)
   const [left, setLeft] = useState<number | null>(null)
   const [running, setRunning] = useState(false)
+  // pain felt during the routine (0–10), for the traffic-light advice at the end
+  const [pain, setPain] = useState<number | null>(null)
   const done = i >= routine.items.length
   const m = done ? null : MOBILITY_BY_SLUG[routine.items[i]]
 
@@ -54,7 +57,28 @@ export function RoutinePlayer({ routine }: { routine: Routine }) {
       {done || !m ? (
         <div className="card mt-6 p-6 text-center">
           <p className="text-[20px]">{t('finished')}</p>
-          <Link href="/mobility" className="btn btn-primary mt-4">
+          <fieldset className="mt-5 text-left" data-testid="routine-pain">
+            <legend className="text-[15px]">{t('painDuringQ')}</legend>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {Array.from({ length: 11 }, (_, n) => (
+                <button
+                  key={n}
+                  type="button"
+                  aria-pressed={pain === n}
+                  onClick={() => setPain(n)}
+                  className={`h-9 w-9 rounded-lg border font-mono text-[14px] ${pain === n ? 'border-cyan bg-cyan/10' : 'border-line'}`}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+            {pain !== null && (
+              <p className="mt-3 text-[14.5px]" role="status" data-testid="routine-advice">
+                {t(`step_${nextStep(pain, false)}`)} <span className="text-muted">{t('stepMorning')}</span>
+              </p>
+            )}
+          </fieldset>
+          <Link href="/mobility" className="btn btn-primary mt-5">
             {t('finish')}
           </Link>
         </div>

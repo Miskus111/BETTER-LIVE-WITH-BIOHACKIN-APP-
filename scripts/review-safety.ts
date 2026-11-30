@@ -65,6 +65,13 @@ const lines: string[] = [
     ([r, flags]) => `- [ ] **${cs.mob.regions[r]}:** ${flags.map((f) => cs.mob.flags[f]).join(' · ')}`,
   ),
   '',
+  '**Po rutině mobility: rada podle bolesti během cvičení (semafor)**',
+  '',
+  `- [ ] ${cs.mob.step_progress}`,
+  `- [ ] ${cs.mob.step_hold}`,
+  `- [ ] ${cs.mob.step_regress}`,
+  `- [ ] Vždy připojeno: ${cs.mob.stepMorning}`,
+  '',
   '## 2. Doplňky: interakce a kdy se vyhnout',
   '',
 ]
@@ -94,4 +101,6 @@ lines.push(
   '',
 )
 writeFileSync('docs/lekarska-kontrola-bezpecnost.md', lines.join('\n').trimEnd() + '\n')
-console.log(`✓ docs/lekarska-kontrola-bezpecnost.md — ${RED_FLAGS.length} red flags, ${SUPPLEMENTS.length} supplements`)
+console.log(
+  `✓ docs/lekarska-kontrola-bezpecnost.md — ${RED_FLAGS.length} red flags, ${SUPPLEMENTS.length} supplements`,
+)

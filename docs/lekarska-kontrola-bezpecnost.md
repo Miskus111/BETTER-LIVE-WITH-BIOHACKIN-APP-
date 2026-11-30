@@ -35,6 +35,13 @@ Než aplikace nabídne cviky, zeptá se na tyto příznaky. Jakékoli „ano“ 
 - [ ] **Kotník:** Bolest začala po vážném úrazu (pád z výšky, autonehoda, silný náraz) · Horečka, zimnice, nevysvětlitelný úbytek váhy nebo nádor v minulosti · Silná noční bolest, kterou neuleví žádná poloha · Postupně slábnoucí síla (např. padá chodidlo, padají věci z ruky) · Kloub je červený, horký a oteklý, případně s horečkou · Viditelná deformace nebo nemůžete končetinu zatížit · Jedno lýtko je oteklé, teplé a bolestivé (zvlášť po dlouhém sezení, cestě nebo operaci)
 - [ ] **Zápěstí / loket:** Bolest začala po vážném úrazu (pád z výšky, autonehoda, silný náraz) · Horečka, zimnice, nevysvětlitelný úbytek váhy nebo nádor v minulosti · Silná noční bolest, kterou neuleví žádná poloha · Postupně slábnoucí síla (např. padá chodidlo, padají věci z ruky) · Kloub je červený, horký a oteklý, případně s horečkou · Viditelná deformace nebo nemůžete končetinu zatížit · Šířící se necitlivost nebo brnění, případně v obou rukou/nohou
 
+**Po rutině mobility: rada podle bolesti během cvičení (semafor)**
+
+- [ ] Do 3/10 je to v pořádku — příště můžete trochu přidat (pár opakování nebo delší výdrž).
+- [ ] Při 4–5/10 zůstaňte zatím u stejné rutiny a nezvyšujte.
+- [ ] Nad 5/10 je to moc — příště uberte (méně opakování, menší rozsah). Když to nepřechází, poraďte se s fyzioterapeutem nebo lékařem.
+- [ ] Vždy připojeno: Když bude zítra ráno bolest horší než obvykle, příště raději uberte.
+
 ## 2. Doplňky: interakce a kdy se vyhnout
 
 **Vitamín D3**

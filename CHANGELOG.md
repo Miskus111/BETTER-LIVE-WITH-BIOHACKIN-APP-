@@ -2,6 +2,8 @@
 
 ## Nevydáno
 
+- **Mobilita:** po rutině se aplikace zeptá, jak moc bolelo (0–10), a poradí podle semaforu fyzioterapeutů —
+  přidat, zůstat, nebo ubrat; pravidlo je i v podkladu pro lékaře.
 - **Rychlejší aplikace:** obrazovky, které něco ukládají, načítají asi o polovinu méně JavaScriptu (spojení s
   databází se načte až při prvním uložení); grafy na stránkách Váha, Mobilita a Historie se načtou až po zbytku
   stránky (Váha 183 → ~50 KB).
