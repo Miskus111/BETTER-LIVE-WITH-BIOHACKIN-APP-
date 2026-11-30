@@ -14,6 +14,15 @@ const base: TipInput = {
 }
 
 describe('todayTip', () => {
+  it('nudges to train only when behind the pace of the week', () => {
+    // 3 a week: on Monday 0 done is on track, by Wednesday one should be done
+    expect(todayTip({ ...base, weekday: 1 }).key).toBe('tipDefault')
+    expect(todayTip({ ...base, weekday: 3 }).key).toBe('tipTrain')
+    expect(todayTip({ ...base, weekday: 3, workouts: 1 }).key).toBe('tipDefault')
+    expect(todayTip({ ...base, weekday: 6, workouts: 1 }).key).toBe('tipTrain') // Saturday: 2 due
+    expect(todayTip({ ...base, weekday: 0 }).key).toBe('tipDefault') // no nagging on Sunday
+    expect(todayTip({ ...base, trainingDays: 0, weekday: 5 }).key).toBe('tipDefault')
+  })
   it('labs first, then strong recent pain instead of a push to train', () => {
     expect(todayTip({ ...base, outOfRange: 2 }).key).toBe('tipLabs')
     expect(todayTip({ ...base, pain: { score: 7, region: 'lower_back', ageDays: 1 } })).toEqual({

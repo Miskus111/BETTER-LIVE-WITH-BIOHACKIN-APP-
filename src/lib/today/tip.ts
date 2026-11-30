@@ -24,7 +24,7 @@ export type Tip =
 /**
  * One practical nudge for today, most important first: lab values out of range, then strong recent pain (6/10
  * or more in the last 3 days — and then no push to train), short sleep, missing protein late in the day, behind
- * on planned workouts.
+ * the week's pace of planned workouts (not on Sundays).
  */
 export function todayTip(i: TipInput): Tip {
   if (i.outOfRange > 0) return { key: 'tipLabs', n: i.outOfRange }
@@ -33,7 +33,9 @@ export function todayTip(i: TipInput): Tip {
   if (i.sleepMin !== null && i.sleepMin < 360) return { key: 'tipSleep' }
   if (i.proteinTarget && i.hour >= 15 && i.protein < i.proteinTarget * 0.5)
     return { key: 'tipProtein', left: Math.round(i.proteinTarget - i.protein) }
-  if (i.workouts < i.trainingDays && i.weekday !== 0)
-    return { key: 'tipTrain', done: i.workouts, plan: i.trainingDays }
+  // behind the week's pace, not merely "not done yet": on Monday morning 0 of 3 is on track
+  const dayOfWeek = i.weekday === 0 ? 7 : i.weekday // Monday = 1 … Sunday = 7
+  const due = Math.floor((i.trainingDays * dayOfWeek) / 7)
+  if (i.workouts < due && i.weekday !== 0) return { key: 'tipTrain', done: i.workouts, plan: i.trainingDays }
   return { key: 'tipDefault' }
 }
