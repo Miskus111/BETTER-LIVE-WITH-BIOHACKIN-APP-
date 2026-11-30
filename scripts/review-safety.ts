@@ -97,6 +97,15 @@ lines.push(
   `- [ ] **Akutní stav:** ${oneLine(FIXED_REPLY.emergency.cs)}`,
   `- [ ] **Krize / sebepoškození:** ${oneLine(FIXED_REPLY.crisis.cs)}`,
   '',
+  '## 5. Pokyny pro AI kouče (anglicky, přesně jak je dostává model)',
+  '',
+  'Celý text systémových pokynů; zvlášť prosím zkontrolujte bezpečnostní pravidla.',
+  '',
+  ...readFileSync('system-prompt.md', 'utf8')
+    .trim()
+    .split('\n')
+    .map((l) => (l.startsWith('#') ? `#${l.replace(/^#+/, '##')}` : l)),
+  '',
   'Poznámky lékaře:',
   '',
 )
