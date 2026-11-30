@@ -93,7 +93,7 @@ export function PainMap({
                           {d < 0 ? '↓' : '↑'} {n1(d)}
                         </span>
                         <span className="sr-only">
-                          {t(d < 0 ? 'trendBetter' : 'trendWorse', { n: n1(d) })}
+                          {t(d < 0 ? 'trendBetter' : 'trendWorse', { n: Math.abs(d) })}
                         </span>
                       </span>
                     )

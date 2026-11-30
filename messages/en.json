@@ -252,7 +252,7 @@
     "protein": "protein",
     "none": "no pain",
     "labsOut": "{n} out of range",
-    "tipLabs": "{n} of your lab values are outside the reference range. Review them in Labs and discuss them with your doctor if needed.",
+    "tipLabs": "{n, plural, one {# of your lab values is} other {# of your lab values are}} outside the reference range. Review them in Labs and discuss them with your doctor if needed.",
     "tipSleep": "You slept under 6 hours last night. Pick a lighter session today and aim for an earlier bedtime — sleep drives recovery.",
     "tipProtein": "You are about {left} g short of today's protein target. Add it to dinner or a snack.",
     "tipTrain": "You have done {done} of {plan} planned workouts this week.",
@@ -500,7 +500,7 @@
     "conflictDiet": "Not {what}",
     "conflictDislike": "You don't eat: {what}",
     "conflictNote": "From your profile — the product's label decides.",
-    "weekAverage": "Average of the last 7 days (without today, {days} days logged): {kcal} of {kcalTarget} kcal, protein {protein} of {proteinTarget} g.",
+    "weekAverage": "Average of the last 7 days (without today, {days, plural, one {# day} other {# days}} logged): {kcal} of {kcalTarget} kcal, protein {protein} of {proteinTarget} g.",
     "sameAsYesterday": "Same as yesterday ({n})"
   },
   "supp": {
@@ -608,8 +608,8 @@
     "save": "Save report",
     "saved": "Report saved",
     "regionScore": "{region}, pain {score}/10",
-    "trendBetter": "{n} points better",
-    "trendWorse": "{n} points worse",
+    "trendBetter": "{n, plural, one {# point} other {# points}} better",
+    "trendWorse": "{n, plural, one {# point} other {# points}} worse",
     "regions": {
       "neck": "Neck",
       "shoulder": "Shoulder",

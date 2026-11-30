@@ -252,7 +252,7 @@
     "protein": "bílkovin",
     "none": "bez bolesti",
     "labsOut": "{n} mimo rozmezí",
-    "tipLabs": "Máte {n} laboratorní hodnoty mimo referenční rozmezí. Podívejte se na ně v Laboratoři a případně je proberte s lékařem.",
+    "tipLabs": "Máte {n, plural, one {# laboratorní hodnotu} few {# laboratorní hodnoty} other {# laboratorních hodnot}} mimo referenční rozmezí. Podívejte se na ně v Laboratoři a případně je proberte s lékařem.",
     "tipSleep": "V noci jste spali méně než 6 hodin. Dnes zvolte lehčí trénink a zkuste jít spát dřív – spánek je základ regenerace.",
     "tipProtein": "Do denního cíle bílkovin vám chybí ještě asi {left} g. Přidejte je do večeře nebo svačiny.",
     "tipTrain": "Tento týden máte za sebou {done} z {plan} plánovaných tréninků.",
@@ -500,7 +500,7 @@
     "conflictDiet": "Neodpovídá stravě: {what}",
     "conflictDislike": "Nejíte: {what}",
     "conflictNote": "Podle vašeho profilu — rozhoduje etiketa výrobku.",
-    "weekAverage": "Průměr za posledních 7 dní (bez dneška, {days} dní se záznamem): {kcal} z {kcalTarget} kcal, bílkoviny {protein} z {proteinTarget} g.",
+    "weekAverage": "Průměr za posledních 7 dní (bez dneška, {days, plural, one {# den} few {# dny} other {# dní}} se záznamem): {kcal} z {kcalTarget} kcal, bílkoviny {protein} z {proteinTarget} g.",
     "sameAsYesterday": "Jako včera ({n})"
   },
   "supp": {
@@ -608,8 +608,8 @@
     "save": "Uložit záznam",
     "saved": "Záznam uložen",
     "regionScore": "{region}, bolest {score}/10",
-    "trendBetter": "zlepšení o {n} bodu",
-    "trendWorse": "zhoršení o {n} bodu",
+    "trendBetter": "zlepšení o {n, plural, one {# bod} few {# body} many {# bodu} other {# bodů}}",
+    "trendWorse": "zhoršení o {n, plural, one {# bod} few {# body} many {# bodu} other {# bodů}}",
     "regions": {
       "neck": "Krk",
       "shoulder": "Rameno",
@@ -745,7 +745,7 @@
     "title": "Vzhled",
     "intro": "Šest návyků, které na vzhled prokazatelně působí. Odškrtávejte je každý den – víc než jakýkoli „hack“ rozhoduje pravidelnost.",
     "progress": "Dnes {done} z {total}",
-    "streak": "série {n} dní",
+    "streak": "série {n, plural, one {# den} few {# dny} other {# dní}}",
     "evidence": "důkazy",
     "readMore": "Proč to funguje a jaké trendy jsou mýtus",
     "safety": "Bez mewingu, bone-smashingu, extrémního hubnutí nebo solárií. Pokud vás vzhled trápí natolik, že to ovlivňuje váš den, promluvte si s odborníkem."
