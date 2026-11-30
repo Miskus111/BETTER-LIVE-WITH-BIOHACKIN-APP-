@@ -21,7 +21,12 @@ export default async function MobilityPage() {
   const t = await getTranslations('mob')
   const db = supabase as unknown as Db
   const loaded = await Promise.all([
-    db.from('pain_reports').select('region, score, reported_at, red_flags').order('reported_at').limit(500),
+    // the newest 500 (ascending + limit would keep the oldest), put back in date order below
+    db
+      .from('pain_reports')
+      .select('region, score, reported_at, red_flags')
+      .order('reported_at', { ascending: false })
+      .limit(500),
     db.from('preferences').select('sports, work_pattern, pain_areas').eq('user_id', user.id).maybeSingle(),
   ])
   const [{ data }, { data: prefs }] = loaded
@@ -32,7 +37,7 @@ export default async function MobilityPage() {
     workPattern: prefs?.work_pattern ?? null,
     painAreas: prefs?.pain_areas ?? [],
   })
-  const reports = (data ?? []) as { region: Region; score: number; reported_at: string }[]
+  const reports = ((data ?? []) as { region: Region; score: number; reported_at: string }[]).slice().reverse()
   const latest: Partial<Record<Region, number>> = {}
   const byRegion: Partial<Record<Region, number[]>> = {}
   for (const r of reports) {

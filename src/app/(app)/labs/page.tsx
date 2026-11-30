@@ -20,7 +20,10 @@ export default async function LabsPage() {
       .from('lab_values')
       .select('marker, value, unit, flag, taken_on, ref_low, ref_high')
       .eq('confirmed', true)
-      .order('taken_on', { ascending: true }),
+      // newest first with an explicit cap (the API returns at most 1000 rows: ascending would drop the latest
+      // results), put back in date order below
+      .order('taken_on', { ascending: false })
+      .limit(1000),
     db
       .from('body_composition')
       .select('measured_on, weight_kg, skeletal_muscle_kg, body_fat_pct, visceral_fat_level')
@@ -46,7 +49,10 @@ export default async function LabsPage() {
       <h1 className="display mb-4 text-[44px] md:text-[56px]">{t('title')}</h1>
       <LoadWarning failed={loadFailed} />
       <LabsClient
-        values={((values ?? []) as LabValue[]).map((v) => num(v, ['value', 'ref_low', 'ref_high']))}
+        values={((values ?? []) as LabValue[])
+          .slice()
+          .reverse()
+          .map((v) => num(v, ['value', 'ref_low', 'ref_high']))}
         comps={((comps ?? []) as BodyComp[]).map((c) =>
           num(c, ['weight_kg', 'skeletal_muscle_kg', 'body_fat_pct', 'visceral_fat_level']),
         )}
