@@ -66,6 +66,5 @@ Pak ručně:
 ## Databáze
 
 Migrace `20261119000000_ai_usage_atomic.sql` a `20261121000000_advisor_hardening.sql` jsou v produkční databázi
-(28. 11. 2026). **Čeká na spuštění:** `20261129000000_ai_release_call.sql` (vrátí denní zprávu kouče, když AI
-služba selže; do té doby to aplikace dělá náhradním způsobem). `npm run check:db` ověří, že databáze má, co aplikace čeká. Nové migrace spusťte v Supabase → SQL
+od 28. 11. 2026, `20261129000000_ai_release_call.sql` (vrátí denní zprávu kouče, když AI služba selže) od 30. 11. 2026. `npm run check:db` ověří, že databáze má, co aplikace čeká. Nové migrace spusťte v Supabase → SQL
 Editor (v pořadí podle názvu souboru), nebo `supabase db push`, a pak se podívejte do Supabase → Advisors.
