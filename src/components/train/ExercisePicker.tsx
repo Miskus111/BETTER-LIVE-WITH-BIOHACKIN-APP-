@@ -4,10 +4,9 @@ import { useTranslations, useLocale } from 'next-intl'
 import { useEscape, useRestoreFocus, useFocusTrap } from '@/lib/dialog'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Search, X } from 'lucide-react'
+import { searchExercises } from '@/lib/train/exercise-search'
 import { EXERCISES, MUSCLES, type Muscle } from '@/data/exercises'
 import { cx } from '@/lib/format'
-
-const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
 /** Modal list for adding exercises to a workout; filter by text and muscle. */
 export function ExercisePicker({ onPick, onClose }: { onPick: (slug: string) => void; onClose: () => void }) {
@@ -25,12 +24,11 @@ export function ExercisePicker({ onPick, onClose }: { onPick: (slug: string) => 
   useEffect(() => input.current?.focus(), [])
 
   const list = useMemo(() => {
-    const nq = norm(q)
-    return EXERCISES.filter(
-      (e) =>
-        (!muscle || e.primary.includes(muscle) || e.secondary.includes(muscle)) &&
-        (!nq || norm(e.name.cs).includes(nq) || norm(e.name.en).includes(nq)),
-    ).sort((a, b) => a.name[locale].localeCompare(b.name[locale], locale))
+    const filtered = EXERCISES.filter(
+      (e) => !muscle || e.primary.includes(muscle) || e.secondary.includes(muscle),
+    )
+    // word by word, Czech endings too ("dřepy", "shyby"), best name matches first
+    return searchExercises(filtered, q, locale)
   }, [q, muscle, locale])
 
   return (

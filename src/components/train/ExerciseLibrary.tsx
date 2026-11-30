@@ -4,9 +4,8 @@ import Link from '@/components/ui/Link'
 import { useLocale, useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
+import { searchExercises } from '@/lib/train/exercise-search'
 import { EQUIPMENT_KINDS, EXERCISES, MUSCLES, type Equipment, type Muscle } from '@/data/exercises'
-
-const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
 export function ExerciseLibrary() {
   const t = useTranslations('train')
@@ -17,13 +16,13 @@ export function ExerciseLibrary() {
   const [muscle, setMuscle] = useState<Muscle | ''>('')
   const [equip, setEquip] = useState<Equipment | ''>('')
   const list = useMemo(() => {
-    const nq = norm(q)
-    return EXERCISES.filter(
+    const filtered = EXERCISES.filter(
       (e) =>
         (!muscle || e.primary.includes(muscle) || e.secondary.includes(muscle)) &&
-        (!equip || e.equipment.includes(equip)) &&
-        (!nq || norm(e.name.cs).includes(nq) || norm(e.name.en).includes(nq)),
-    ).sort((a, b) => a.name[locale].localeCompare(b.name[locale], locale))
+        (!equip || e.equipment.includes(equip)),
+    )
+    // word by word, Czech endings too ("dřepy", "shyby"), best name matches first
+    return searchExercises(filtered, q, locale)
   }, [q, muscle, equip, locale])
 
   return (

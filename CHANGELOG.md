@@ -2,6 +2,8 @@
 
 ## Nevydáno
 
+- **Hledání cviků** rozumí českým koncovkám a pořadí slov: „shyby“, „tlaky“, „dřepy“ i „dřep činka“ najdou
+  cviky (dřív nic); nejlepší shody v názvu nahoře.
 - **Hledání v jídelníčku** řadí podle názvu: „mléko“ ukáže mléko (dřív vejce ze skupiny „Mléko, sýry a vejce“),
   „sýr“ sýry (dřív syrové hovězí); každá potravina se najde podle svého názvu.
 - **Mobilita:** po rutině se aplikace zeptá, jak moc bolelo (0–10), a poradí podle semaforu fyzioterapeutů —
