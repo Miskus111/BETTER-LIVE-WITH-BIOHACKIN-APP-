@@ -8,7 +8,7 @@ import { Calculator, Check, CloudOff, Link2, Plus, Trash2, Trophy, WifiOff } fro
 import { useSession, type SessionExercise, type SessionSet } from '@/lib/train/session-store'
 import { estimate1RM, toLb, volume, type SetType } from '@/lib/train/strength'
 import { syncQueue } from '@/lib/train/sync'
-import { recordSetIds, recordsBySlug } from '@/lib/train/live-records'
+import { recordSetIds, recordsBySlug, withQueued } from '@/lib/train/live-records'
 import type { PRs } from '@/lib/train/strength'
 import { supabaseClient } from '@/lib/supabase/lazy'
 import { isSupabaseConfigured } from '@/lib/supabase/env'
@@ -69,12 +69,14 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
     }
   }, [])
 
+  // workouts not synced yet count too: a queued 105 kg makes today's 102.5 kg no record
+  const known = useMemo(() => withQueued(records, s.queue), [records, s.queue])
   const recordFlags = useMemo(
     () =>
       Object.fromEntries(
-        (s.active?.exercises ?? []).map((e) => [e.id, recordSetIds(records[e.slug], e.slug, e.sets)]),
+        (s.active?.exercises ?? []).map((e) => [e.id, recordSetIds(known[e.slug], e.slug, e.sets)]),
       ),
-    [s.active?.exercises, records],
+    [s.active?.exercises, known],
   )
   const stats = useMemo(() => {
     const all = (s.active?.exercises ?? []).flatMap((e) =>

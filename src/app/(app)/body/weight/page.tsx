@@ -23,7 +23,8 @@ export default async function WeightPage() {
     db
       .from('body_measurements')
       .select('id, measured_at, weight_kg, waist_cm, hips_cm, chest_cm, arm_cm, thigh_cm')
-      .order('measured_at', { ascending: true })
+      // the newest 1000 (ascending + limit would keep the oldest and drop the latest), put in date order below
+      .order('measured_at', { ascending: false })
       .limit(1000),
     db.from('goals').select('goal'),
   ])
@@ -56,7 +57,7 @@ export default async function WeightPage() {
         <p className="text-muted mt-2 max-w-2xl text-[15px]">{t('intro')}</p>
       </div>
       <WeightTracker
-        rows={(rows ?? []) as MeasurementRow[]}
+        rows={((rows ?? []) as MeasurementRow[]).slice().reverse()}
         today={today}
         goal={goal}
         // no risk rating of the body when eating-disorder signals are present

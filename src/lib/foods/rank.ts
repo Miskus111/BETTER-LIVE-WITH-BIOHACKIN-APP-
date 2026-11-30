@@ -27,12 +27,14 @@ export function foodScore(f: Food, query: string): number {
   const { name, words, nameStems, other } = fields(f)
   let score = 0
   for (const w of norm(query).split(/\s+/).filter(Boolean)) {
-    if (words[0] === w) score += 7 // the name starts with the very word ("Mléko plnotučné")
-    else if (words.includes(w)) score += 6 // the word elsewhere ("Cottage sýr") beats a longer word ("Syrovátkový")
+    if (words[0] === w)
+      score += 7 // the name starts with the very word ("Mléko plnotučné")
+    else if (words.includes(w))
+      score += 6 // the word elsewhere ("Cottage sýr") beats a longer word ("Syrovátkový")
     else if (name.startsWith(w)) score += 5
     else if (stems(w).some((s) => nameStems.has(s))) score += 4
     else if (name.includes(w)) score += 3
-    else if (other.split(/\s+/).includes(w) || other.includes(w)) score += 2
+    else if (other.includes(w)) score += 2
   }
   return score
 }

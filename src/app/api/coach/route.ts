@@ -50,7 +50,13 @@ export async function POST(req: Request) {
   // conversation
   let conversationId = parsed.data.conversationId ?? null
   if (conversationId) {
-    const { data } = await db.from('coach_conversations').select('id').eq('id', conversationId).maybeSingle()
+    const { data, error } = await db
+      .from('coach_conversations')
+      .select('id')
+      .eq('id', conversationId)
+      .maybeSingle()
+    // a failed lookup is not "no such conversation": don't split the chat into a new one
+    if (error) return NextResponse.json({ error: 'db' }, { status: 500 })
     if (!data) conversationId = null
   }
   const { data: history } = conversationId
@@ -203,7 +209,8 @@ export async function POST(req: Request) {
   } catch (e) {
     if (e instanceof Anthropic.APIError) console.error('[coach] Anthropic API error', e.status, e.message)
     // the model never answered at all: don't charge the user's daily allowance for the provider's failure
-    if (reserved && !inputTokens && !outputTokens) await releaseAiCall(s.user.id, day)
+    if (reserved && e instanceof Anthropic.APIError && !inputTokens && !outputTokens)
+      await releaseAiCall(s.user.id, day)
     if (e instanceof Anthropic.RateLimitError)
       return NextResponse.json({ error: 'rate_limited' }, { status: 429 })
     if (e instanceof Anthropic.APIError) return NextResponse.json({ error: 'ai_error' }, { status: 502 })

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { recordSetIds, recordsBySlug } from './live-records'
-import type { SessionSet } from './session-store'
+import { recordSetIds, recordsBySlug, withQueued } from './live-records'
+import type { QueuedWorkout, SessionSet } from './session-store'
 
 const set = (
   id: string,
@@ -33,5 +33,20 @@ describe('recordSetIds', () => {
   })
   it('flags nothing without known history (offline or first time)', () => {
     expect(recordSetIds(undefined, 'bench', [set('a', 200, 1)]).size).toBe(0)
+  })
+  it('a heavier set in a workout still waiting to sync raises the bar', () => {
+    const queued: QueuedWorkout = {
+      id: 'w0',
+      name: '',
+      startedAt: '2026-11-29T08:00:00Z',
+      finishedAt: '2026-11-29T09:00:00Z',
+      notes: '',
+      synced: false,
+      exercises: [{ id: 'e0', slug: 'bench', superset: null, notes: '', sets: [set('q', 105, 1)] }],
+    }
+    const known = withQueued(best, [queued])
+    expect(known.bench.maxWeight).toBe(105)
+    expect(recordSetIds(known.bench, 'bench', [set('a', 102.5, 1)]).size).toBe(0)
+    expect(withQueued(best, [{ ...queued, synced: true }]).bench.maxWeight).toBe(100)
   })
 })

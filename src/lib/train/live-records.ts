@@ -1,4 +1,4 @@
-import type { SessionSet } from './session-store'
+import type { QueuedWorkout, SessionSet } from './session-store'
 import { newRecords, personalRecords, type LoggedSet, type PRs } from './strength'
 
 /**
@@ -43,6 +43,39 @@ export function recordsBySlug(
     if (!slug || !k) continue
     out[slug] ??= { e1rm: 0, maxWeight: 0, maxReps: 0, maxVolume: 0 }
     out[slug][k] = Math.max(out[slug][k], Number(r.value))
+  }
+  return out
+}
+
+/**
+ * Database records plus the bests of workouts still waiting to sync (logged offline, or finished moments ago), so a
+ * set isn't celebrated as a record when a queued workout already beat it. Only exercises the database knows get
+ * merged: a first-ever exercise stays without a baseline (see recordSetIds).
+ */
+export function withQueued(records: Record<string, PRs>, queue: QueuedWorkout[]): Record<string, PRs> {
+  const out: Record<string, PRs> = { ...records }
+  for (const w of queue) {
+    if (w.synced) continue
+    for (const e of w.exercises) {
+      const base = out[e.slug]
+      if (!base) continue
+      const sets: LoggedSet[] = e.sets
+        .filter((x) => x.done && x.weightKg !== null && x.reps !== null)
+        .map((x) => ({
+          exercise: e.slug,
+          weightKg: x.weightKg!,
+          reps: x.reps!,
+          type: x.type,
+          completed: true,
+        }))
+      const b = personalRecords(sets)
+      out[e.slug] = {
+        e1rm: Math.max(base.e1rm, b.e1rm),
+        maxWeight: Math.max(base.maxWeight, b.maxWeight),
+        maxReps: Math.max(base.maxReps, b.maxReps),
+        maxVolume: Math.max(base.maxVolume, b.maxVolume),
+      }
+    }
   }
   return out
 }
