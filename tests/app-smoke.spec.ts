@@ -87,12 +87,16 @@ test('sign-in with an unconfirmed e-mail explains it and offers to send the e-ma
   // before hydration the button submits the plain HTML form and reloads the page
   await page.waitForLoadState('networkidle')
   // under load the click can still land before the form is wired up (the page then reloads empty): retry it
+  // (but once the answer screen is showing, there is no form left to fill: only wait for it then)
+  const status = page.getByRole('status')
   await expect(async () => {
-    await page.locator('input[type="email"]').fill('unconfirmed@example.test')
-    await page.locator('input[type="password"]').fill('correct-horse-battery')
-    await page.getByRole('button', { name: /^(Přihlásit se|Sign in)$/ }).click()
-    await expect(page.getByRole('status')).toContainText(/není potvrzený|not confirmed/, { timeout: 2000 })
-  }).toPass({ timeout: 15_000 })
+    if (!(await status.isVisible())) {
+      await page.locator('input[type="email"]').fill('unconfirmed@example.test')
+      await page.locator('input[type="password"]').fill('correct-horse-battery')
+      await page.getByRole('button', { name: /^(Přihlásit se|Sign in)$/ }).click()
+    }
+    await expect(status).toContainText(/není potvrzený|not confirmed/, { timeout: 5000 })
+  }).toPass({ timeout: 25_000 })
   await page.getByTestId('resend').click()
   await expect(page.getByTestId('resend')).toBeDisabled()
   expect(resends).toBe(1)

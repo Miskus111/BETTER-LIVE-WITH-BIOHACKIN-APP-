@@ -1666,6 +1666,7 @@ export const BODY_GUIDES: BodyGuide[] = [
       { label: 'Srdce v mapě těla', href: '/organ/heart' },
       { label: 'Omega-3', href: '/doplnky/omega-3' },
       { label: 'Pohyb a sezení', href: '/jak-funguje-telo/pohyb-a-sezeni' },
+      { label: 'BMI a pas', href: '/jak-funguje-telo/bmi-a-pas' },
     ],
     sources: [SOURCES.whoHypertension, SOURCES.whoSodium, SOURCES.escHypertension, SOURCES.ssass],
   },
@@ -1812,6 +1813,7 @@ export const BODY_GUIDES: BodyGuide[] = [
       { label: 'Bílkoviny', href: '/doplnky/bilkoviny' },
       { label: 'Svaly a metabolismus', href: '/jak-funguje-telo/svaly-a-metabolismus' },
       { label: 'Pohyb a sezení', href: '/jak-funguje-telo/pohyb-a-sezeni' },
+      { label: 'BMI a pas', href: '/jak-funguje-telo/bmi-a-pas' },
     ],
     sources: [
       SOURCES.hallEnergy,
@@ -1894,6 +1896,7 @@ export const BODY_GUIDES: BodyGuide[] = [
       { label: 'Vláknina', href: '/doplnky/vlaknina' },
       { label: 'Hubnutí', href: '/jak-funguje-telo/hubnuti-a-energie' },
       { label: 'Svaly a metabolismus', href: '/jak-funguje-telo/svaly-a-metabolismus' },
+      { label: 'BMI a pas', href: '/jak-funguje-telo/bmi-a-pas' },
     ],
     sources: [SOURCES.dpp, SOURCES.whoSugar, SOURCES.glucotypes, SOURCES.wolraich],
   },
