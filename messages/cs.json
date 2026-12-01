@@ -1049,7 +1049,9 @@
     "notConfigured": "Propojení na tomto serveru zatím není zapnuté.",
     "privacy": "Data se ukládají jen k vašemu účtu a jen se souhlasem se zpracováním zdravotních údajů. Klíč nikomu nedávejte; když unikne, vytvořte nový.",
     "lastImport": "Poslední data ze Zdraví: {when} ({days, plural, one {# den} few {# dny} other {# dní}})",
-    "lastImportNone": "Zatím nepřišla žádná data. Spusťte zkratku nebo automatizaci jednou ručně."
+    "lastImportNone": "Zatím nepřišla žádná data. Spusťte zkratku nebo automatizaci jednou ručně.",
+    "exportTitle": "Z aplikace do Zdraví",
+    "exportIntro": "Stejným klíčem si zkratka nebo automatizace stáhne tréninky, snědené kalorie a makra a vypitou vodu za den a zapíše je do Apple Zdraví / Health Connect (akce „Získat obsah URL“ metodou GET se stejnou hlavičkou, pak „Zaznamenat vzorek zdraví“). Bez parametru date dnešek."
   },
   "recovery": {
     "title": "Regenerace",

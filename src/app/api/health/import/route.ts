@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createServiceClient } from '@/lib/supabase/server'
-import { isSupabaseConfigured } from '@/lib/supabase/env'
-import { healthTokenKey, readHealthToken } from '@/lib/health/token'
+import { healthAuth } from '@/lib/health/auth'
 import { parseHealthPayload } from '@/lib/health/import'
 import { storeHealthDays, type HealthDb } from '@/lib/health/store'
 import { pragueDay } from '@/lib/dates'
@@ -16,14 +14,8 @@ const json = (body: unknown, status = 200) =>
  * The token is checked against the version stored on the account, so a new or revoked token stops older ones.
  */
 export async function POST(req: Request) {
-  const key = healthTokenKey()
-  if (!isSupabaseConfigured() || !key) return json({ ok: false, error: 'not_configured' }, 503)
-
-  const auth = req.headers.get('authorization') ?? ''
-  // header only: a token in the address would end up in access logs
-  const raw = auth.toLowerCase().startsWith('bearer ') ? auth.slice(7) : null
-  const claim = raw ? readHealthToken(key, raw) : null
-  if (!claim) return json({ ok: false, error: 'invalid_token' }, 401)
+  const a = await healthAuth(req)
+  if (!a.ok) return json({ ok: false, error: a.error }, a.status)
 
   const text = await req.text()
   if (text.length > MAX_BYTES) return json({ ok: false, error: 'too_large' }, 413)
@@ -36,29 +28,11 @@ export async function POST(req: Request) {
   const parsed = parseHealthPayload(body, pragueDay(new Date()))
   if (!parsed.ok) return json({ ok: false, error: 'invalid_body', detail: parsed.error }, 400)
 
-  const db = createServiceClient()
-  const { data: who, error: whoError } = await db.auth.admin.getUserById(claim.userId)
-  if (whoError || !who?.user) return json({ ok: false, error: 'invalid_token' }, 401)
-  if (who.user.app_metadata?.health_token_v !== claim.version)
-    return json({ ok: false, error: 'revoked_token' }, 401)
-  // health data are stored only with the person's current consent (GDPR art. 9)
-  const { data: consent } = await (db as unknown as HealthDb)
-    .from('current_consents')
-    .select('granted')
-    .eq('user_id', claim.userId)
-    .eq('kind', 'health_data')
-    .maybeSingle()
-  if (consent?.granted !== true) return json({ ok: false, error: 'no_consent' }, 403)
-
   try {
-    const saved = await storeHealthDays(db as unknown as HealthDb, claim.userId, parsed.days)
+    const saved = await storeHealthDays(a.db as unknown as HealthDb, a.userId, parsed.days)
     // when data last arrived, for "last sync" in Settings; a failure here must not fail the import
-    const { error: metaError } = await db.auth.admin.updateUserById(claim.userId, {
-      app_metadata: {
-        ...who.user.app_metadata,
-        health_last_import: new Date().toISOString(),
-        health_last_days: saved.days,
-      },
+    const { error: metaError } = await a.db.auth.admin.updateUserById(a.userId, {
+      app_metadata: { ...a.meta, health_last_import: new Date().toISOString(), health_last_days: saved.days },
     })
     if (metaError) console.error('[health-import] last-sync not recorded', metaError.message)
     return json({ ok: true, saved, skipped: parsed.skipped })

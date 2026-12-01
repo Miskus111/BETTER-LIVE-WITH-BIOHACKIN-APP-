@@ -256,6 +256,9 @@ test('health connection: steps for iPhone and Android, the import address, and a
   await expect(page.getByTestId('health-status')).toHaveText('Nepropojeno')
   await expect(page.getByTestId('health-endpoint')).toHaveText(/^POST http:\/\/[^/]+\/api\/health\/import$/)
   await expect(page.getByTestId('health-ios')).toContainText('Zkratky')
+  await expect(page.getByTestId('health-export-endpoint')).toHaveText(
+    /^GET http:\/\/[^/]+\/api\/health\/export\?date=/,
+  )
   await page.getByTestId('health-tab-android').click()
   await expect(page.getByTestId('health-android')).toContainText('Health Connect')
   // the preview server has no signing key: creating a key says so instead of failing silently
@@ -380,6 +383,12 @@ test('health connection: once connected, Settings shows when data last arrived',
   await expect(page.getByTestId('health-status')).toHaveText('Propojení zapnuto')
   await expect(page.getByTestId('health-last')).toHaveText('Poslední data ze Zdraví: 1. 12. 21:30 (3 dny)')
   await expect(page.getByTestId('health-revoke')).toBeVisible()
+})
+
+test('health export endpoint refuses requests without a key', async ({ request }) => {
+  const res = await request.get('/api/health/export')
+  expect([401, 503]).toContain(res.status())
+  expect(await res.json()).toMatchObject({ ok: false })
 })
 
 test('health import endpoint refuses requests without a key', async ({ request }) => {

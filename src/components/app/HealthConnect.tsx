@@ -19,6 +19,16 @@ const EXAMPLE = `{
   "weight_kg": 81.2
 }`
 
+const EXPORT_EXAMPLE = `{
+  "ok": true,
+  "date": "2026-12-01",
+  "workouts": [{ "name": "Push", "kind": "strength",
+    "start": "…", "end": "…", "minutes": 52 }],
+  "nutrition": { "kcal": 2150, "protein_g": 142,
+    "carbs_g": 210, "fat_g": 70, "fiber_g": 28 },
+  "water_ml": 2250
+}`
+
 /** Settings: connect Apple Health (iOS Shortcuts) or Health Connect (Android automation), or import a file. */
 export function HealthConnect({
   connected: initial,
@@ -39,6 +49,7 @@ export function HealthConnect({
   // the full address only after hydration: the server doesn't know which host the page is open on
   const hydrated = useHydrated()
   const endpoint = `${hydrated ? window.location.origin : ''}/api/health/import`
+  const exportEndpoint = `${hydrated ? window.location.origin : ''}/api/health/export?date=RRRR-MM-DD`
 
   const copy = async (what: string, text: string) => {
     try {
@@ -208,6 +219,22 @@ export function HealthConnect({
             {EXAMPLE}
           </pre>
           <p className="text-subtle mt-2 text-[12.5px]">{t('fieldsHint')}</p>
+          <div className="border-line mt-5 border-t pt-4" data-testid="health-export">
+            <p className="text-[14px] font-semibold">{t('exportTitle')}</p>
+            <p className="text-muted mt-1 text-[13.5px]">{t('exportIntro')}</p>
+            <div className="mt-2 flex items-center gap-2">
+              <code
+                className="text-subtle min-w-0 flex-1 truncate text-[12.5px]"
+                data-testid="health-export-endpoint"
+              >
+                GET {exportEndpoint}
+              </code>
+              {copyButton('export', exportEndpoint)}
+            </div>
+            <pre className="mt-2 overflow-x-auto rounded-xl bg-black/40 p-3 text-[12.5px] leading-relaxed">
+              {EXPORT_EXAMPLE}
+            </pre>
+          </div>
         </>
       )}
       {tab === 'file' && (

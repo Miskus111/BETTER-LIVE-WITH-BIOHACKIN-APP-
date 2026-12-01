@@ -2,6 +2,10 @@
 
 ## Nevydáno
 
+- **Z aplikace do Zdraví:** `GET /api/health/export?date=…` se stejným klíčem vrací tréninky a sport (začátek,
+  konec, minuty), snědené kalorie a makra a vypitou vodu za den, aby je zkratka nebo automatizace zapsala do
+  Apple Zdraví / Health Connect. Každý dotaz je omezený na majitele klíče; návod je v Nastavení.
+
 - **Kontrola propojení se Zdravím:** Nastavení ukazuje, kdy naposledy přišla data a za kolik dní, nebo že zatím
   nepřišla žádná (a poradí zkratku jednou spustit ručně).
 

@@ -1049,7 +1049,9 @@
     "notConfigured": "Connecting is not switched on on this server yet.",
     "privacy": "Data are stored only with your account and only with your consent to processing health data. Keep the key to yourself; if it leaks, create a new one.",
     "lastImport": "Last data from Health: {when} ({days, plural, one {# day} other {# days}})",
-    "lastImportNone": "No data has arrived yet. Run the shortcut or automation once by hand."
+    "lastImportNone": "No data has arrived yet. Run the shortcut or automation once by hand.",
+    "exportTitle": "From the app to Health",
+    "exportIntro": "With the same key a shortcut or automation can fetch the day’s workouts, calories and macros eaten and water drunk, and write them to Apple Health / Health Connect (“Get Contents of URL” with GET and the same header, then “Log Health Sample”). Without the date parameter it is today."
   },
   "recovery": {
     "title": "Recovery",
