@@ -9,13 +9,15 @@ const COLOR: Record<Ring['key'], string> = {
   kcal: 'var(--color-ember)',
   protein: 'var(--color-cyan)',
   steps: 'var(--color-bio)',
+  water: 'var(--color-aqua)',
 }
 
 /** Concentric progress rings, outermost first (drawn, not announced: the legend next to it carries the numbers). */
 function RingsSvg({ rings }: { rings: Ring[] }) {
   const size = 168
-  const stroke = 13
-  const gap = 4
+  // five rings need thinner strokes so the innermost one still reads as a ring
+  const stroke = rings.length > 4 ? 11 : 13
+  const gap = rings.length > 4 ? 3 : 4
   return (
     <svg
       viewBox={`0 0 ${size} ${size}`}

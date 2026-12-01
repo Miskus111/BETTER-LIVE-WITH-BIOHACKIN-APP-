@@ -1,6 +1,7 @@
 import Link from '@/components/ui/Link'
 import { getTranslations } from 'next-intl/server'
-import { Bot, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Bot, Trophy, type LucideIcon } from 'lucide-react'
+import type { Milestone } from '@/lib/train/milestones'
 import type { ComponentProps } from 'react'
 import { CheckIn } from '@/components/today/CheckIn'
 import { LoadWarning } from '@/components/app/LoadWarning'
@@ -36,6 +37,7 @@ export async function TodayView({
   trainingDays = [],
   streak = 0,
   water = null,
+  badge = null,
   locale = 'cs',
   loadFailed = false,
 }: {
@@ -55,6 +57,8 @@ export async function TodayView({
   streak?: number
   /** today's water and the daily goal (ml); null hides the card (no health consent) */
   water?: { ml: number | null; goal: number } | null
+  /** the milestone badge closest to being earned */
+  badge?: Milestone | null
   locale?: 'cs' | 'en'
   /** some of today's data didn't load: warn, and keep the check-in from overwriting values it never saw */
   loadFailed?: boolean
@@ -117,6 +121,31 @@ export async function TodayView({
           </li>
         ))}
       </ul>
+
+      {badge && badge.next !== null && (
+        <Link
+          href="/train/history"
+          className="card hover:border-volt/40 mt-3 flex items-center gap-3 p-4 transition"
+          data-testid="today-badge"
+        >
+          <span className="bg-volt/15 text-volt grid size-10 shrink-0 place-items-center rounded-2xl">
+            <Trophy size={19} aria-hidden />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="text-subtle block text-[12.5px]">{t('badgeNext')}</span>
+            <span className="block text-[14.5px] font-semibold">
+              {t('badgeLine', { kind: t(`badge_${badge.kind}`), value: badge.value, next: badge.next })}
+            </span>
+            <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-white/[0.07]" aria-hidden>
+              <span
+                className="bg-volt block h-full rounded-full"
+                style={{ width: `${Math.min(100, (badge.value / badge.next) * 100)}%` }}
+              />
+            </span>
+          </span>
+          <ArrowRight size={17} className="text-volt shrink-0" aria-hidden />
+        </Link>
+      )}
 
       {week.length > 0 && (
         <section className="card mt-6 p-5" aria-labelledby="week" data-testid="today-week">

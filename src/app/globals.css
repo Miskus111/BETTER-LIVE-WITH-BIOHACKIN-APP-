@@ -19,6 +19,7 @@
   --color-volt-2: #a9d81a;
   /* calories / energy */
   --color-ember: #ff8a4c;
+  --color-aqua: #4da3ff;
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   /* numbers and small labels: the same sans as the rest, with equal-width digits (set below) */

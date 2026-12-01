@@ -2,6 +2,9 @@
 
 ## Nevydáno
 
+- **Voda jako pátý kruh na Dnes** (vlastní modrá barva, cíl podle hmotnosti) a karta **Nejbližší odznak**
+  (např. „Osobní rekordy: 4 z 5“) s odkazem na milníky v Historii.
+
 - **Voda na Dnes:** karta s vypitým množstvím, denním cílem podle hmotnosti (asi 35 ml/kg, 1,5–4 l) a tlačítky
   +250 ml, +500 ml a ubrat; číslo se změní hned a při chybě se vrátí. Zapisuje jen vodu, ostatní hodnoty
   check-inu zůstanou. Voda je i v nabídce +.

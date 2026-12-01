@@ -9,6 +9,7 @@ import { readingFor } from '@/lib/today/reading'
 import { todayTip } from '@/lib/today/tip'
 import { weekOverview } from '@/lib/today/week'
 import { waterGoal } from '@/lib/today/water'
+import { milestones, nextMilestone } from '@/lib/train/milestones'
 import { todayRings, trainingStreak, trainingWeek } from '@/lib/today/rings'
 
 export async function generateMetadata() {
@@ -85,8 +86,30 @@ export default async function TodayPage() {
       .gte('started_at', pragueMidnight(dayBefore(today, 60)).toISOString())
       .order('started_at', { ascending: false })
       .limit(500),
+    // counts only, for the next milestone badge
+    db.from('workouts').select('id', { count: 'exact', head: true }),
+    db.from('body_measurements').select('id', { count: 'exact', head: true }).not('weight_kg', 'is', null),
+    db.from('personal_records').select('exercise_id'),
   ])
-  const [w, food, stack, taken, pain, sleep, rec, labs, goals, prefs, bw, sleep14, rec14, recent] = loaded
+  const [
+    w,
+    food,
+    stack,
+    taken,
+    pain,
+    sleep,
+    rec,
+    labs,
+    goals,
+    prefs,
+    bw,
+    sleep14,
+    rec14,
+    recent,
+    workoutCount,
+    weighInCount,
+    records,
+  ] = loaded
   // a failed read must not look like "no data"
   const loadFailed = loaded.some((r: { error: unknown }) => r.error)
 
@@ -109,6 +132,7 @@ export default async function TodayPage() {
     })),
   )
   const wLast = weights[weights.length - 1]
+  const waterGoalMl = waterGoal(wLast?.trend ?? profile?.weight_kg)
   const w30 = trendChange(weights, 30)
   const stackN = (stack.data ?? []).length
   const takenN = new Set((taken.data ?? []).map((r: { user_supplement_id: string }) => r.user_supplement_id))
@@ -255,6 +279,8 @@ export default async function TodayPage() {
         protein,
         proteinTarget: tk?.proteinG ?? null,
         steps: rc?.steps ?? null,
+        water: rc?.water_ml ?? null,
+        waterTarget: waterGoalMl,
       })}
       trainingDays={trainingWeek(
         workouts.map((x) => x.started_at),
@@ -264,7 +290,16 @@ export default async function TodayPage() {
         ((recent.data ?? []) as { started_at: string }[]).map((x) => x.started_at),
         today,
       )}
-      water={{ ml: rc?.water_ml ?? null, goal: waterGoal(wLast?.trend ?? profile?.weight_kg) }}
+      water={{ ml: rc?.water_ml ?? null, goal: waterGoalMl }}
+      badge={nextMilestone(
+        milestones({
+          workouts: workoutCount.count ?? 0,
+          // one record row per exercise and kind: count the exercises
+          records: new Set(((records.data ?? []) as { exercise_id: string }[]).map((r) => r.exercise_id))
+            .size,
+          weighIns: weighInCount.count ?? 0,
+        }),
+      )}
       locale={(await getLocale()) === 'en' ? 'en' : 'cs'}
       checkIn={{
         sleep_hours: sl?.duration_min ? Math.round((sl.duration_min / 60) * 10) / 10 : null,

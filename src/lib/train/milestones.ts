@@ -30,3 +30,10 @@ export function milestones(counts: Record<MilestoneKind, number>): Milestone[] {
     }
   })
 }
+
+/** The badge closest to being earned (largest share of the way to its threshold), or null when all are earned. */
+export function nextMilestone(list: Milestone[]): Milestone | null {
+  const open = list.filter((m) => m.next !== null)
+  if (!open.length) return null
+  return open.reduce((a, b) => (b.value / b.next! > a.value / a.next! ? b : a))
+}

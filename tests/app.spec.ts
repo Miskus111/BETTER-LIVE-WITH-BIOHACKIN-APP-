@@ -701,6 +701,8 @@ test('Today: goal rings, the training week and a start button; + opens the quick
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/preview/today')
   await expect(page.getByTestId('ring-kcal')).toContainText('640')
+  await expect(page.getByTestId('today-badge')).toContainText('Osobní rekordy: 4 z 5')
+  await expect(page.getByTestId('ring-water')).toContainText(/1\s?250\s*\/\s*2\s?800 ml/)
   await expect(page.getByTestId('streak')).toContainText('1 den v řadě')
   await expect(page.getByTestId('today-start-workout')).toHaveAttribute('href', '/train/session?new=1')
   await page.getByTestId('quick-add').click()

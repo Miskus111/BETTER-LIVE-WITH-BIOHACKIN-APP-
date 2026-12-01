@@ -44,7 +44,7 @@ export function WaterCard({ initialMl, goalMl }: { initialMl: number | null; goa
       data-testid="water-card"
     >
       <div className="flex items-center justify-between gap-3">
-        <h2 id="water-title" className="eyebrow !text-cyan flex items-center gap-1.5">
+        <h2 id="water-title" className="eyebrow !text-aqua flex items-center gap-1.5">
           <Droplet size={14} aria-hidden /> {t('waterTitle')}
         </h2>
         <span className="text-subtle text-[12.5px]">{t('waterGoal', { goal: l(goalMl) })}</span>
@@ -65,7 +65,7 @@ export function WaterCard({ initialMl, goalMl }: { initialMl: number | null; goa
         aria-valuenow={ml}
       >
         <div
-          className="bg-cyan h-full rounded-full transition-[width]"
+          className="bg-aqua h-full rounded-full transition-[width]"
           style={{ width: `${share * 100}%` }}
         />
       </div>

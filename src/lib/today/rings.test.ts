@@ -28,6 +28,23 @@ describe('todayRings', () => {
     expect(r[0].target).toBeNull()
     expect(r[3]).toEqual({ key: 'steps', value: 0, target: 8000 })
   })
+  it('adds a water ring when there is a water goal', () => {
+    const base = {
+      workouts: 0,
+      trainingDays: 3,
+      kcal: 0,
+      kcalTarget: null,
+      protein: 0,
+      proteinTarget: null,
+      steps: 0,
+    }
+    expect(todayRings({ ...base, water: null, waterTarget: 2800 }).at(-1)).toEqual({
+      key: 'water',
+      value: 0,
+      target: 2800,
+    })
+    expect(todayRings(base).map((x) => x.key)).not.toContain('water')
+  })
 })
 
 describe('trainingWeek', () => {

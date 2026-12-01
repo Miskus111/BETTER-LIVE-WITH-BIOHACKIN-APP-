@@ -323,7 +323,14 @@
     "waterGoal": "goal {goal} l",
     "waterDone": "Done",
     "waterUndo": "Take back {ml} ml",
-    "waterError": "Could not save the water, please try again."
+    "waterError": "Could not save the water, please try again.",
+    "ring_water": "Water",
+    "ringUnit_water": "ml",
+    "badgeNext": "Next badge",
+    "badgeLine": "{kind}: {value} of {next}",
+    "badge_workouts": "Workouts",
+    "badge_records": "Personal records",
+    "badge_weighIns": "Weigh-ins"
   },
   "settings": {
     "title": "Settings",

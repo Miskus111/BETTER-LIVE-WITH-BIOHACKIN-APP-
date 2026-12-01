@@ -31,7 +31,7 @@ import { rankTemplates } from '@/lib/train/template-fit'
 import { WorkoutLogger } from '@/components/train/WorkoutLogger'
 import { HistoryView } from '@/components/train/HistoryView'
 import { workoutCards } from '@/lib/train/history'
-import { milestones } from '@/lib/train/milestones'
+import { milestones, nextMilestone } from '@/lib/train/milestones'
 import { ExerciseLibrary } from '@/components/train/ExerciseLibrary'
 import { PainFlow } from '@/components/mobility/PainFlow'
 import { PainMap } from '@/components/mobility/PainMap'
@@ -396,10 +396,13 @@ export default async function Preview({
             protein: 52,
             proteinTarget: 140,
             steps: 6400,
+            water: 1250,
+            waterTarget: 2800,
           })}
           trainingDays={trainingWeek(['2026-11-21T08:00:00Z'], '2026-11-22')}
           streak={1}
           water={{ ml: 1250, goal: 2800 }}
+          badge={nextMilestone(milestones({ workouts: 12, records: 4, weighIns: 400 }))}
           week={weekOverview(
             Array.from({ length: 12 }, (_, i) => ({
               night_of: dayDaysAgo(i + 1),

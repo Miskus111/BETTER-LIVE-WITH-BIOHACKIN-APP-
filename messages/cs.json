@@ -323,7 +323,14 @@
     "waterGoal": "cíl {goal} l",
     "waterDone": "Splněno",
     "waterUndo": "Ubrat {ml} ml",
-    "waterError": "Vodu se nepodařilo uložit, zkuste to znovu."
+    "waterError": "Vodu se nepodařilo uložit, zkuste to znovu.",
+    "ring_water": "Voda",
+    "ringUnit_water": "ml",
+    "badgeNext": "Nejbližší odznak",
+    "badgeLine": "{kind}: {value} z {next}",
+    "badge_workouts": "Tréninky",
+    "badge_records": "Osobní rekordy",
+    "badge_weighIns": "Vážení"
   },
   "settings": {
     "title": "Nastavení",
