@@ -51,6 +51,11 @@ async function main() {
       body: JSON.stringify(body),
     })
 
+  // "Test the connection" in Settings: no values, nothing stored, still a success
+  const ping = await post({ ping: true })
+  assert.equal(ping.status, 200)
+  assert.deepEqual((await ping.json()).saved, { days: 0, recovery: 0, sleep: 0, weight: 0 })
+
   const r1 = await post({
     entries: [
       { date: '2026-11-30', steps: '6 210 kroků', weight: '81,6 kg' },

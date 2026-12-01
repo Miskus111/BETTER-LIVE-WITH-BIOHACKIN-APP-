@@ -163,6 +163,27 @@ export function HealthConnect({
             </code>
             {copyButton('token', token)}
           </div>
+          <button
+            type="button"
+            className="btn btn-ghost mt-3 !py-1.5 text-[13.5px]"
+            disabled={pending}
+            data-testid="health-ping"
+            onClick={() =>
+              start(async () => {
+                // the same request a Shortcut sends, with no values: checks key, consent and the database
+                // and notes the time, without storing any health data
+                const res = await fetch('/api/health/import', {
+                  method: 'POST',
+                  headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+                  body: JSON.stringify({ ping: true }),
+                }).catch(() => null)
+                const ok = res?.ok && ((await res.json().catch(() => null)) as { ok?: boolean } | null)?.ok
+                setMsg(ok ? { ok: true, text: t('pingOk') } : { ok: false, text: t('pingFail') })
+              })
+            }
+          >
+            {t('ping')}
+          </button>
         </div>
       )}
 

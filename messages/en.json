@@ -1051,7 +1051,10 @@
     "lastImport": "Last data from Health: {when} ({days, plural, one {# day} other {# days}})",
     "lastImportNone": "No data has arrived yet. Run the shortcut or automation once by hand.",
     "exportTitle": "From the app to Health",
-    "exportIntro": "With the same key a shortcut or automation can fetch the day’s workouts, calories and macros eaten and water drunk, and write them to Apple Health / Health Connect (“Get Contents of URL” with GET and the same header, then “Log Health Sample”). Without the date parameter it is today."
+    "exportIntro": "With the same key a shortcut or automation can fetch the day’s workouts, calories and macros eaten and water drunk, and write them to Apple Health / Health Connect (“Get Contents of URL” with GET and the same header, then “Log Health Sample”). Without the date parameter it is today.",
+    "ping": "Test the connection",
+    "pingOk": "The connection works: key, consent and database are fine. Now set up the Shortcut or automation.",
+    "pingFail": "Could not verify the connection. Create a new key and try again."
   },
   "recovery": {
     "title": "Recovery",

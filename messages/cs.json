@@ -1051,7 +1051,10 @@
     "lastImport": "Poslední data ze Zdraví: {when} ({days, plural, one {# den} few {# dny} other {# dní}})",
     "lastImportNone": "Zatím nepřišla žádná data. Spusťte zkratku nebo automatizaci jednou ručně.",
     "exportTitle": "Z aplikace do Zdraví",
-    "exportIntro": "Stejným klíčem si zkratka nebo automatizace stáhne tréninky, snědené kalorie a makra a vypitou vodu za den a zapíše je do Apple Zdraví / Health Connect (akce „Získat obsah URL“ metodou GET se stejnou hlavičkou, pak „Zaznamenat vzorek zdraví“). Bez parametru date dnešek."
+    "exportIntro": "Stejným klíčem si zkratka nebo automatizace stáhne tréninky, snědené kalorie a makra a vypitou vodu za den a zapíše je do Apple Zdraví / Health Connect (akce „Získat obsah URL“ metodou GET se stejnou hlavičkou, pak „Zaznamenat vzorek zdraví“). Bez parametru date dnešek.",
+    "ping": "Ověřit spojení",
+    "pingOk": "Spojení funguje: klíč, souhlas i databáze jsou v pořádku. Teď nastavte Zkratku nebo automatizaci.",
+    "pingFail": "Spojení se nepodařilo ověřit. Vytvořte nový klíč a zkuste to znovu."
   },
   "recovery": {
     "title": "Regenerace",

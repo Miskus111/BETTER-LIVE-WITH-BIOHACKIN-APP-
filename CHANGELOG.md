@@ -2,6 +2,9 @@
 
 ## Nevydáno
 
+- **Ověřit spojení se Zdravím jedním klepnutím:** po vytvoření klíče tlačítko pošle stejný požadavek jako Zkratka,
+  jen bez hodnot — ověří klíč, souhlas a databázi a zapíše čas, ale žádná zdravotní data.
+
 - **`npm run check:health`:** ověří propojení se Zdravím od začátku do konce na produkčním buildu bez telefonu
   (náhradní Supabase v paměti): import jako ze Zkratky, přepsání váhy ve stejný den, odmítnutí podvrženého
   klíče a zpětný export.
