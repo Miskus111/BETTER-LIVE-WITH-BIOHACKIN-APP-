@@ -1054,7 +1054,8 @@
     "exportIntro": "Stejným klíčem si zkratka nebo automatizace stáhne tréninky, snědené kalorie a makra a vypitou vodu za den a zapíše je do Apple Zdraví / Health Connect (akce „Získat obsah URL“ metodou GET se stejnou hlavičkou, pak „Zaznamenat vzorek zdraví“). Bez parametru date dnešek.",
     "ping": "Ověřit spojení",
     "pingOk": "Spojení funguje: klíč, souhlas i databáze jsou v pořádku. Teď nastavte Zkratku nebo automatizaci.",
-    "pingFail": "Spojení se nepodařilo ověřit. Vytvořte nový klíč a zkuste to znovu."
+    "pingFail": "Spojení se nepodařilo ověřit. Vytvořte nový klíč a zkuste to znovu.",
+    "headerHint": "Do Zkratky / automatizace jako hlavičku (název Authorization, hodnota začíná „Bearer “):"
   },
   "recovery": {
     "title": "Regenerace",

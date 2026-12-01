@@ -163,6 +163,16 @@ export function HealthConnect({
             </code>
             {copyButton('token', token)}
           </div>
+          <p className="text-subtle mt-3 text-[12.5px]">{t('headerHint')}</p>
+          <div className="mt-1 flex items-center gap-2">
+            <code
+              className="min-w-0 flex-1 truncate rounded-lg bg-black/40 px-2.5 py-1.5 text-[12.5px]"
+              data-testid="health-header"
+            >
+              Authorization: Bearer {token}
+            </code>
+            {copyButton('header', `Bearer ${token}`)}
+          </div>
           <button
             type="button"
             className="btn btn-ghost mt-3 !py-1.5 text-[13.5px]"
