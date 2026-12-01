@@ -2,6 +2,10 @@
 
 ## Nevydáno
 
+- **Regenerace (Tělo → Regenerace):** spánek, kroky, klidový tep, HRV a voda za 30 dní jako sloupcové grafy,
+  průměr tohoto týdne a změna proti minulému (zelená, když jde správným směrem). Plní se z check-inu i z Apple
+  Zdraví / Health Connect; bez propojení nabídne odkaz do Nastavení.
+
 - **Propojení s Apple Zdravím a Health Connect (Android):** v Nastavení si vytvoříte osobní přístupový klíč a
   iPhone (Zkratky) nebo Android (automatizace nad Health Connect) pak každý den pošle kroky, spánek, klidový
   tep, HRV, vodu a váhu na adresu `/api/health/import`. Klíč je podepsaný serverem, ukáže se jen jednou, nový

@@ -1,6 +1,6 @@
 import Link from '@/components/ui/Link'
 import { useLocale, useTranslations } from 'next-intl'
-import { ArrowRight, Camera, ExternalLink, Plus, Scale } from 'lucide-react'
+import { ArrowRight, Camera, ExternalLink, HeartPulse, Plus, Scale } from 'lucide-react'
 import { sparkPoints, type BodySummary } from '@/lib/body/summary'
 import { webUrl } from '@/lib/web'
 
@@ -124,6 +124,18 @@ export function BodyHub({ summary: s }: { summary: BodySummary }) {
       </div>
 
       <h2 className="eyebrow pt-4">{t('more')}</h2>
+      <Link
+        href="/body/recovery"
+        className="card hover:border-volt/40 flex items-center gap-3 p-4 transition"
+        data-testid="recovery-link"
+      >
+        <HeartPulse size={20} className="text-volt shrink-0" aria-hidden />
+        <span className="flex-1">
+          <span className="block text-[15px] font-medium">{t('recoveryTitle')}</span>
+          <span className="text-subtle block text-[13px]">{t('recoveryHint')}</span>
+        </span>
+        <ArrowRight size={17} className="text-volt" aria-hidden />
+      </Link>
       <a
         href={webUrl('/')}
         className="card hover:border-volt/40 flex items-center gap-3 p-4 transition"

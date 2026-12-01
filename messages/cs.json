@@ -1007,7 +1007,9 @@
     "noPhotos": "Zatím žádná fotka",
     "lastPhoto": "Poslední {date}",
     "addPhoto": "Přidat fotku",
-    "more": "Další"
+    "more": "Další",
+    "recoveryTitle": "Regenerace",
+    "recoveryHint": "Spánek, tep, HRV a kroky — i z Apple Zdraví a Health Connect"
   },
   "health": {
     "title": "Apple Zdraví a Health Connect",
@@ -1046,5 +1048,26 @@
     "error": "Nepodařilo se, zkuste to znovu.",
     "notConfigured": "Propojení na tomto serveru zatím není zapnuté.",
     "privacy": "Data se ukládají jen k vašemu účtu a jen se souhlasem se zpracováním zdravotních údajů. Klíč nikomu nedávejte; když unikne, vytvořte nový."
+  },
+  "recovery": {
+    "title": "Regenerace",
+    "back": "Tělo",
+    "intro": "Spánek, kroky, klidový tep, HRV a voda za posledních 30 dní. Plné sloupce jsou tento týden, číslo je jeho průměr a šipka změna proti minulému týdnu.",
+    "connect": "Propojit s Apple Zdravím nebo Health Connect",
+    "connectHint": "Data se budou plnit sama, bez ručního zapisování.",
+    "empty": "Zatím tu nic není. Vyplňte denní check-in na Dnes nebo propojte Zdraví v Nastavení.",
+    "avg7": "průměr 7 dní",
+    "vsLastWeek": "proti minulému týdnu",
+    "days30": "posledních 30 dní",
+    "m_sleep": "Spánek",
+    "m_steps": "Kroky",
+    "m_resting_hr": "Klidový tep",
+    "m_hrv": "HRV",
+    "m_water": "Voda",
+    "u_sleep": "h",
+    "u_steps": "kroků",
+    "u_resting_hr": "tepů/min",
+    "u_hrv": "ms",
+    "u_water": "ml"
   }
 }

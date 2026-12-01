@@ -31,6 +31,8 @@ import { rankTemplates } from '@/lib/train/template-fit'
 import { WorkoutLogger } from '@/components/train/WorkoutLogger'
 import { HistoryView } from '@/components/train/HistoryView'
 import { HealthConnect } from '@/components/app/HealthConnect'
+import { RecoveryView } from '@/components/body/RecoveryView'
+import { recoveryHistory } from '@/lib/body/recovery'
 import { workoutCards } from '@/lib/train/history'
 import { milestones, nextMilestone } from '@/lib/train/milestones'
 import { ExerciseLibrary } from '@/components/train/ExerciseLibrary'
@@ -69,6 +71,23 @@ export default async function Preview({
           fit={rankTemplates(TEMPLATES, { equipment: ['none'], sports: ['running'] })}
         />
       )
+    case 'recovery': {
+      const today = dayDaysAgo(0)
+      const sleep = Array.from({ length: 30 }, (_, i) => ({
+        night_of: dayDaysAgo(i + 1),
+        duration_min: i % 6 === 3 ? null : 400 + ((i * 37) % 80),
+      }))
+      const rec = Array.from({ length: 30 }, (_, i) => ({
+        logged_on: dayDaysAgo(i),
+        steps: 5000 + ((i * 1733) % 7000),
+        resting_hr: 56 + ((i * 3) % 7),
+        hrv_ms: i < 20 ? 38 + ((i * 5) % 15) : null,
+        water_ml: i % 3 ? 1800 + ((i * 97) % 900) : null,
+      }))
+      return <RecoveryView metrics={recoveryHistory(sleep, rec, today).metrics} connected={false} />
+    }
+    case 'recovery-empty':
+      return <RecoveryView metrics={recoveryHistory([], [], dayDaysAgo(0)).metrics} connected />
     case 'health':
       return <HealthConnect connected={false} />
     case 'history': {

@@ -55,7 +55,12 @@ export function HealthConnect({ connected: initial }: { connected: boolean }) {
   )
 
   return (
-    <section className="card mt-4 p-5" aria-labelledby="health-title" data-testid="health-connect">
+    <section
+      id="health"
+      className="card mt-4 scroll-mt-20 p-5"
+      aria-labelledby="health-title"
+      data-testid="health-connect"
+    >
       <h2 id="health-title" className="eyebrow mb-1 flex items-center gap-1.5">
         <HeartPulse size={14} aria-hidden /> {t('title')}
       </h2>

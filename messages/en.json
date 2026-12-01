@@ -1007,7 +1007,9 @@
     "noPhotos": "No photos yet",
     "lastPhoto": "Latest {date}",
     "addPhoto": "Add a photo",
-    "more": "More"
+    "more": "More",
+    "recoveryTitle": "Recovery",
+    "recoveryHint": "Sleep, heart rate, HRV and steps — also from Apple Health and Health Connect"
   },
   "health": {
     "title": "Apple Health and Health Connect",
@@ -1046,5 +1048,26 @@
     "error": "That did not work, please try again.",
     "notConfigured": "Connecting is not switched on on this server yet.",
     "privacy": "Data are stored only with your account and only with your consent to processing health data. Keep the key to yourself; if it leaks, create a new one."
+  },
+  "recovery": {
+    "title": "Recovery",
+    "back": "Body",
+    "intro": "Sleep, steps, resting heart rate, HRV and water over the last 30 days. Solid bars are this week, the number is its average and the arrow the change from last week.",
+    "connect": "Connect Apple Health or Health Connect",
+    "connectHint": "The data fills in by itself, no typing.",
+    "empty": "Nothing here yet. Fill in the daily check-in on Today or connect Health in Settings.",
+    "avg7": "7-day average",
+    "vsLastWeek": "vs last week",
+    "days30": "last 30 days",
+    "m_sleep": "Sleep",
+    "m_steps": "Steps",
+    "m_resting_hr": "Resting heart rate",
+    "m_hrv": "HRV",
+    "m_water": "Water",
+    "u_sleep": "h",
+    "u_steps": "steps",
+    "u_resting_hr": "bpm",
+    "u_hrv": "ms",
+    "u_water": "ml"
   }
 }

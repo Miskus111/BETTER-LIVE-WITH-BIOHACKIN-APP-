@@ -273,6 +273,21 @@ test('health connection: steps for iPhone and Android, the import address, and a
   await expect(box).toBeVisible()
 })
 
+test('recovery: 30 days of sleep, steps, heart rate, HRV and water with weekly averages', async ({
+  page,
+}) => {
+  await page.goto('/preview/recovery')
+  for (const k of ['sleep', 'steps', 'resting_hr', 'hrv', 'water'])
+    await expect(page.getByTestId(`recovery-${k}`)).toBeVisible()
+  await expect(page.getByTestId('recovery-sleep')).toContainText(/\d,\d\s*h/)
+  await expect(page.getByTestId('recovery-connect')).toHaveAttribute('href', '/settings#health')
+  await page.goto('/preview/recovery-empty')
+  await expect(page.getByTestId('recovery-empty')).toBeVisible()
+  await expect(page.getByTestId('recovery-connect')).toHaveCount(0)
+  await page.goto('/preview/body')
+  await expect(page.getByTestId('recovery-link')).toHaveAttribute('href', '/body/recovery')
+})
+
 test('health import endpoint refuses requests without a key', async ({ request }) => {
   const res = await request.post('/api/health/import', { data: { steps: 1000 } })
   // the e2e server has no signing key (503); with one, a missing token is 401 — never 200
