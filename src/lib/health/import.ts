@@ -26,13 +26,19 @@ const ALIASES: Record<Exclude<keyof HealthDay, 'date'>, string[]> = {
 }
 const SLEEP_HOURS = ['sleep_hours', 'sleepHours', 'sleep', 'sleep_h']
 
-/** "7,5", "7.5", 7.5 and "8 123" all read as numbers; empty and junk as undefined. */
+/**
+ * "7,5", "7.5", 7.5 and "8 123" all read as numbers, also with a unit after them as Shortcuts often write it
+ * ("81,2 kg", "8 123 kroků"); "7:30" (hours:minutes) reads as 7.5. Empty and junk are undefined.
+ */
 export function readNumber(v: unknown): number | undefined {
   if (typeof v === 'number') return Number.isFinite(v) ? v : undefined
   if (typeof v !== 'string') return undefined
-  const s = v.replace(/[\s ]/g, '').replace(',', '.')
-  if (!/^-?\d+(\.\d+)?$/.test(s)) return undefined
-  return Number(s)
+  const s = v.trim().replace(/[\u00a0\u202f]/g, ' ')
+  const hm = /^(\d{1,2}):([0-5]\d)$/.exec(s)
+  if (hm) return Number(hm[1]) + Number(hm[2]) / 60
+  const m = /^(-?\d{1,3}(?: \d{3})+|-?\d+)(?:[.,](\d+))?\s*[\p{L}/%°]*\.?$/u.exec(s)
+  if (!m) return undefined
+  return Number(`${m[1].replace(/ /g, '')}${m[2] ? `.${m[2]}` : ''}`)
 }
 
 const pick = (o: Record<string, unknown>, keys: string[]) => {

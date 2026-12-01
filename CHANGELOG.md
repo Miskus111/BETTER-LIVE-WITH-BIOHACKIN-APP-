@@ -2,6 +2,9 @@
 
 ## Nevydáno
 
+- **Import ze Zdraví snese hodnoty s jednotkou** („81,2 kg“, „8 123 kroků“, „58 bpm“) a spánek jako „7:30“,
+  jak je Zkratky často vkládají.
+
 - **Z aplikace do Zdraví:** `GET /api/health/export?date=…` se stejným klíčem vrací tréninky a sport (začátek,
   konec, minuty), snědené kalorie a makra a vypitou vodu za den, aby je zkratka nebo automatizace zapsala do
   Apple Zdraví / Health Connect. Každý dotaz je omezený na majitele klíče; návod je v Nastavení.

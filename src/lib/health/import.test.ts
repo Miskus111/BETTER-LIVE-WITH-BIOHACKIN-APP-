@@ -12,6 +12,16 @@ describe('readNumber', () => {
     expect(readNumber('abc')).toBeUndefined()
     expect(readNumber(NaN)).toBeUndefined()
   })
+  it('reads values with a unit and hours:minutes, as Shortcuts write them', () => {
+    expect(readNumber('81,2 kg')).toBe(81.2)
+    expect(readNumber('8 123 kroků')).toBe(8123)
+    expect(readNumber('8\u00a0123 steps')).toBe(8123)
+    expect(readNumber('58 bpm')).toBe(58)
+    expect(readNumber('1800ml')).toBe(1800)
+    expect(readNumber('7:30')).toBe(7.5)
+    expect(readNumber('kg 81')).toBeUndefined()
+    expect(readNumber('1,2,3')).toBeUndefined()
+  })
 })
 
 describe('parseHealthPayload', () => {
