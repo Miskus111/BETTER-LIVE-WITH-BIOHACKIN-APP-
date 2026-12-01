@@ -6,6 +6,7 @@ import { getPlan } from '@/lib/plan'
 import { requireAppUser } from '@/lib/auth'
 import { isAiConfigured } from '@/lib/ai/client'
 import { LanguageSwitch } from '@/components/app/LanguageSwitch'
+import { HealthConnect } from '@/components/app/HealthConnect'
 import { signOut } from '@/app/(auth)/actions'
 import { deleteAccount, withdrawHealthConsent } from './actions'
 
@@ -74,6 +75,8 @@ export default async function SettingsPage({
           {t('seePricing')} →
         </Link>
       </section>
+
+      <HealthConnect connected={typeof user.app_metadata?.health_token_v === 'number'} />
 
       <section className="card mt-4 p-5">
         <h2 className="eyebrow mb-3">{t('privacy')}</h2>

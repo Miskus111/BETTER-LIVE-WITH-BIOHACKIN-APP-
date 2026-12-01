@@ -248,6 +248,38 @@ test('history: workout cards with time, volume, sets and the records they hold',
   )
 })
 
+test('health connection: steps for iPhone and Android, the import address, and a file import', async ({
+  page,
+}) => {
+  await page.goto('/preview/health')
+  const box = page.getByTestId('health-connect')
+  await expect(page.getByTestId('health-status')).toHaveText('Nepropojeno')
+  await expect(page.getByTestId('health-endpoint')).toHaveText(/^POST http:\/\/[^/]+\/api\/health\/import$/)
+  await expect(page.getByTestId('health-ios')).toContainText('Zkratky')
+  await page.getByTestId('health-tab-android').click()
+  await expect(page.getByTestId('health-android')).toContainText('Health Connect')
+  // the preview server has no signing key: creating a key says so instead of failing silently
+  await page.getByTestId('health-create-token').click()
+  await expect(page.getByTestId('health-msg')).toBeVisible()
+  await expect(page.getByTestId('health-token')).toHaveCount(0)
+  // a file without usable days is refused in the browser before anything is sent
+  await page.getByTestId('health-tab-file').click()
+  await page.getByTestId('health-file-input').setInputFiles({
+    name: 'zdravi.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from('date;steps\n'),
+  })
+  await expect(page.getByTestId('health-msg')).toContainText('použitelné dny')
+  await expect(box).toBeVisible()
+})
+
+test('health import endpoint refuses requests without a key', async ({ request }) => {
+  const res = await request.post('/api/health/import', { data: { steps: 1000 } })
+  // the e2e server has no signing key (503); with one, a missing token is 401 — never 200
+  expect([401, 503]).toContain(res.status())
+  expect(await res.json()).toMatchObject({ ok: false })
+})
+
 test('body tab without data invites the first weigh-in and photo', async ({ page }) => {
   await page.goto('/preview/body-empty')
   await expect(page.getByTestId('weight-link')).toContainText('Zapsat váhu')
@@ -743,4 +775,10 @@ test('Start workout during a running one resumes it, and finishing it does not s
   await expect(summary).toContainText('640')
   await expect(summary).toContainText(/Hotových sérií\s*1/)
   await expect(summary).toContainText(/Cviky\s*1/)
+  // Share: without a share sheet in the test browser, the summary goes to the clipboard
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }))
+  await page.getByTestId('workout-finished').getByTestId('share').click()
+  await expect(page.getByTestId('workout-finished').getByTestId('share')).toContainText('Zkopírováno')
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/640 kg, 1 série, 1 cvik\./)
 })

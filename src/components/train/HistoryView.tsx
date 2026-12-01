@@ -5,6 +5,7 @@ import { MuscleSetsChartLazy } from '@/components/train/MuscleSetsChartLazy'
 import type { WorkoutCard } from '@/lib/train/history'
 import type { Milestone } from '@/lib/train/milestones'
 import { cx } from '@/lib/format'
+import { ShareButton } from '@/components/ui/ShareButton'
 
 export interface HistoryRecordRow {
   slug: string
@@ -111,9 +112,22 @@ export function HistoryView({
       )}
 
       <section aria-labelledby="h-week">
-        <h2 id="h-week" className="eyebrow mb-3">
-          {t('thisWeek')}
-        </h2>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 id="h-week" className="eyebrow">
+            {t('thisWeek')}
+          </h2>
+          {week.workouts > 0 && (
+            <ShareButton
+              className="!px-3 !py-1.5 text-[13px]"
+              title={t('shareWeekTitle')}
+              text={t('shareWeek', {
+                workouts: week.workouts,
+                sets: week.sets,
+                volume: nf.format(Math.round(week.volumeKg)),
+              })}
+            />
+          )}
+        </div>
         <dl className="grid grid-cols-3 gap-2 sm:gap-3" data-testid="history-week">
           {(
             [

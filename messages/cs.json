@@ -19,7 +19,9 @@
     "backToToday": "Zpět na Dnes",
     "skipToContent": "Přeskočit na obsah",
     "close": "Zavřít",
-    "loadError": "Nepodařilo se načíst všechna data — co tu vidíte, nemusí být úplné. Obnovte prosím stránku."
+    "loadError": "Nepodařilo se načíst všechna data — co tu vidíte, nemusí být úplné. Obnovte prosím stránku.",
+    "share": "Sdílet",
+    "copied": "Zkopírováno"
   },
   "nav": {
     "bodyMap": "Mapa těla",
@@ -450,7 +452,11 @@
     "milestone_weighIns": "Vážení",
     "milestoneNext": "odznak {earned} · další {next}",
     "milestoneAll": "všechny odznaky získány",
-    "milestoneNone": "první odznak je na dosah"
+    "milestoneNone": "první odznak je na dosah",
+    "shareWorkoutTitle": "Můj trénink",
+    "shareWorkout": "💪 {name}: {minutes} min, objem {volume}, {sets, plural, one {# série} few {# série} other {# sérií}}, {exercises, plural, one {# cvik} few {# cviky} other {# cviků}}. Zapsáno v BLWB.",
+    "shareWeekTitle": "Můj tréninkový týden",
+    "shareWeek": "🏋️ Tento týden: {workouts, plural, one {# trénink} few {# tréninky} other {# tréninků}}, {sets, plural, one {# série} few {# série} other {# sérií}}, objem {volume} kg. Zapsáno v BLWB."
   },
   "muscles": {
     "chest": "Prsa",
@@ -1002,5 +1008,43 @@
     "lastPhoto": "Poslední {date}",
     "addPhoto": "Přidat fotku",
     "more": "Další"
+  },
+  "health": {
+    "title": "Apple Zdraví a Health Connect",
+    "intro": "Kroky, spánek, klidový tep, HRV, vodu a váhu může do aplikace posílat iPhone (Zkratky z Apple Zdraví) nebo Android (Health Connect). Stačí jednou nastavit.",
+    "statusOn": "Propojení zapnuto",
+    "statusOff": "Nepropojeno",
+    "createToken": "Vytvořit přístupový klíč",
+    "newToken": "Vytvořit nový klíč",
+    "revoke": "Odpojit",
+    "revokeConfirm": "Odpojit? Stávající klíč přestane fungovat a automatizace data neodešle.",
+    "revoked": "Odpojeno. Klíč už nefunguje.",
+    "tokenOnce": "Váš klíč — zkopírujte ho teď, znovu ho neuvidíte. Nový klíč zruší ten starý.",
+    "copy": "Kopírovat",
+    "copied": "Zkopírováno",
+    "tabIos": "iPhone",
+    "tabAndroid": "Android",
+    "tabFile": "Soubor",
+    "ios1": "Otevřete aplikaci Zkratky a vytvořte novou zkratku, např. „BLWB – Zdraví“.",
+    "ios2": "Přidejte akce „Najít vzorky zdraví“ pro údaje, které chcete posílat: kroky (dnes, součet), klidová srdeční frekvence, variabilita srdeční frekvence, spánek, voda a hmotnost (poslední).",
+    "ios3": "Přidejte akci „Získat obsah URL“: adresa níže, metoda POST, hlavička Authorization s hodnotou „Bearer “ a váš klíč, tělo požadavku JSON s poli podle příkladu (hodnoty z předchozích akcí).",
+    "ios4": "Zkratku jednou spusťte a povolte přístup ke Zdraví. Odpověď s „ok: true“ znamená, že data dorazila.",
+    "ios5": "V záložce Automatizace vytvořte osobní automatizaci „Denní čas“ (např. 21:30), která zkratku spustí bez dotazu.",
+    "ios6": "Data se hned objeví na Dnes a v Těle. Stejný údaj ze stejného dne se přepíše, ostatní hodnoty zůstanou.",
+    "android1": "V Health Connect povolte zápis aplikacím, které měří (hodinky, Samsung Health, Google Fit…).",
+    "android2": "Použijte automatizační aplikaci, která umí číst Health Connect a odeslat HTTP požadavek (webhook).",
+    "android3": "Nastavte denní odeslání POST na adresu níže s hlavičkou Authorization: Bearer a váš klíč, tělo JSON podle příkladu.",
+    "android4": "Bez automatizace: vyexportujte data do CSV a nahrajte je v záložce Soubor.",
+    "exampleTitle": "Příklad těla požadavku (posílejte jen to, co máte; víc dní najednou jako seznam v poli „entries“)",
+    "fieldsHint": "Pole: date (RRRR-MM-DD, bez něj dnešek), steps, sleep_hours nebo sleep_min, resting_hr, hrv_ms, water_ml, weight_kg. Desetinná čárka i tečka fungují.",
+    "fileIntro": "Nahrajte CSV nebo JSON s denními hodnotami. První řádek CSV jsou názvy sloupců: date, steps, sleep_hours, resting_hr, hrv_ms, water_ml, weight_kg.",
+    "filePick": "Vybrat soubor",
+    "fileFormats": "CSV (oddělené čárkou nebo středníkem) nebo JSON, nejvýš 62 dní",
+    "fileTooBig": "Soubor je moc velký (max. 2 MB).",
+    "fileInvalid": "V souboru nejsou žádné použitelné dny. Zkontrolujte názvy sloupců a data.",
+    "fileSaved": "Uloženo dní: {days}{skipped, plural, =0 {} other {, přeskočeno: #}}.",
+    "error": "Nepodařilo se, zkuste to znovu.",
+    "notConfigured": "Propojení na tomto serveru zatím není zapnuté.",
+    "privacy": "Data se ukládají jen k vašemu účtu a jen se souhlasem se zpracováním zdravotních údajů. Klíč nikomu nedávejte; když unikne, vytvořte nový."
   }
 }

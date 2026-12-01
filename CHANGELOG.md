@@ -2,6 +2,14 @@
 
 ## Nevydáno
 
+- **Propojení s Apple Zdravím a Health Connect (Android):** v Nastavení si vytvoříte osobní přístupový klíč a
+  iPhone (Zkratky) nebo Android (automatizace nad Health Connect) pak každý den pošle kroky, spánek, klidový
+  tep, HRV, vodu a váhu na adresu `/api/health/import`. Klíč je podepsaný serverem, ukáže se jen jednou, nový
+  klíč nebo „Odpojit“ zruší starý; bez souhlasu se zdravotními údaji se nic neuloží. Návod krok za krokem pro
+  iPhone i Android je přímo v aplikaci. Bez automatizace jde nahrát soubor CSV nebo JSON (až 62 dní).
+- **Sdílení:** po dokončení tréninku a u týdenního souhrnu v Historii je tlačítko Sdílet (systémové sdílení na
+  mobilu, jinde zkopíruje text).
+
 - **Voda jako pátý kruh na Dnes** (vlastní modrá barva, cíl podle hmotnosti) a karta **Nejbližší odznak**
   (např. „Osobní rekordy: 4 z 5“) s odkazem na milníky v Historii.
 

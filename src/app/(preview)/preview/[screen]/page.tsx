@@ -30,6 +30,7 @@ import { TEMPLATES } from '@/data/exercises/templates'
 import { rankTemplates } from '@/lib/train/template-fit'
 import { WorkoutLogger } from '@/components/train/WorkoutLogger'
 import { HistoryView } from '@/components/train/HistoryView'
+import { HealthConnect } from '@/components/app/HealthConnect'
 import { workoutCards } from '@/lib/train/history'
 import { milestones, nextMilestone } from '@/lib/train/milestones'
 import { ExerciseLibrary } from '@/components/train/ExerciseLibrary'
@@ -68,6 +69,8 @@ export default async function Preview({
           fit={rankTemplates(TEMPLATES, { equipment: ['none'], sports: ['running'] })}
         />
       )
+    case 'health':
+      return <HealthConnect connected={false} />
     case 'history': {
       const at = (d: number, h: number) => `${dayDaysAgo(d)}T${String(h).padStart(2, '0')}:00:00Z`
       const workouts = [

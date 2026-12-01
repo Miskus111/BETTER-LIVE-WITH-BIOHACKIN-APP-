@@ -21,6 +21,7 @@ const PAGES = [
   ['app-paywall', '/preview/paywall'],
   ['app-body', '/preview/body'],
   ['app-history', '/preview/history'],
+  ['app-health', '/preview/health'],
   ['app-store', '/preview/store'],
   ['login', '/login'],
   ['reset-password', '/reset-password'],

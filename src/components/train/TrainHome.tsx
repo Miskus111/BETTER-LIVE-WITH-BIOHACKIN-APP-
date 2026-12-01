@@ -14,6 +14,7 @@ import { ProBadge } from '@/components/app/ProBadge'
 import type { TemplateFit } from '@/lib/train/template-fit'
 import { lastFinished, workoutSummary } from '@/lib/train/summary'
 import { toLb } from '@/lib/train/strength'
+import { ShareButton } from '@/components/ui/ShareButton'
 
 export function TrainHome({
   finished,
@@ -188,6 +189,17 @@ function FinishedCard({ summary, lb }: { summary: ReturnType<typeof workoutSumma
               </div>
             ))}
           </dl>
+          <ShareButton
+            className="mt-3"
+            title={t('shareWorkoutTitle')}
+            text={t('shareWorkout', {
+              name: summary.name || t('defaultName'),
+              minutes: summary.minutes,
+              volume: `${nf.format(lb ? toLb(summary.volumeKg) : summary.volumeKg)} ${lb ? 'lb' : 'kg'}`,
+              sets: summary.sets,
+              exercises: summary.exercises,
+            })}
+          />
         </>
       )}
     </section>
