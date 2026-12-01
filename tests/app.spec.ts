@@ -661,3 +661,30 @@ test('Today: goal rings, the training week and a start button; + opens the quick
   await expect(page.locator('#quick-add')).toHaveCount(0)
   await expect(page.getByTestId('quick-add')).toBeFocused()
 })
+
+test('Start workout during a running one resumes it, and finishing it does not start another', async ({
+  page,
+}) => {
+  await page.goto('/preview/train')
+  await page.evaluate(() => localStorage.clear())
+  await page.reload()
+  await page.getByTestId('start-workout').click()
+  await page.getByTestId('add-exercise').click()
+  await page.getByTestId('exercise-search').fill('bench press')
+  await page.getByTestId('pick-barbell-bench-press').click()
+  // "Start workout" on Today / the + menu while this one runs
+  await page.goto('/preview/session?new=1')
+  const ex = page.getByTestId('exercise-barbell-bench-press')
+  await expect(ex).toBeVisible() // the running workout, not a new one
+  await expect(page).toHaveURL(/\/preview\/session$/)
+  await ex.getByLabel('kg').first().fill('80')
+  await ex
+    .getByLabel(/Opak|Reps/)
+    .first()
+    .fill('8')
+  await ex.getByTestId('set-done').first().click()
+  await page.getByTestId('finish-workout').click()
+  await expect(page).toHaveURL(/\/preview\/train/)
+  // the flag left in the address used to start an empty workout right after Finish
+  await expect(page.getByTestId('resume-workout')).toHaveCount(0)
+})

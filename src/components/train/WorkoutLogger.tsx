@@ -92,15 +92,16 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
   }, [s.active])
 
   useEffect(() => {
-    if (!hydrated || s.active || savedOffline) return
-    // "Start workout" links from Today, the + menu and the sidebar open ?new=1: start an empty workout here
-    // (once: the flag is dropped from the address, so reload or Back doesn't start another one)
+    if (!hydrated || savedOffline) return
+    // "Start workout" links from Today, the + menu and the sidebar open ?new=1: start an empty workout here, or
+    // resume the one already running. The flag is always dropped from the address: left there, Finish (which
+    // clears the active workout before navigating away) would start a new empty one, and so would reload or Back.
     if (new URLSearchParams(window.location.search).get('new') === '1') {
-      s.start()
       window.history.replaceState(null, '', window.location.pathname)
+      if (!s.active) s.start()
       return
     }
-    router.replace(home)
+    if (!s.active) router.replace(home)
   }, [hydrated, s, router, home, savedOffline])
 
   if (savedOffline) {
