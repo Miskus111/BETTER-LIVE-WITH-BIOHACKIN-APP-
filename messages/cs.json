@@ -96,6 +96,7 @@
     "errSignupDisabled": "Registrace je momentálně vypnutá.",
     "errNotConfirmed": "E-mail ještě není potvrzený. Klikněte na odkaz v e-mailu, nebo si ho pošlete znovu.",
     "errGeneric": "Něco se nepovedlo. Zkuste to prosím znovu.",
+    "errPwned": "Toto heslo uniklo při únicích dat z jiných služeb a útočníci ho zkoušejí jako první. Zvolte prosím jiné.",
     "requestNewLink": "Poslat nový odkaz",
     "showPassword": "Zobrazit heslo",
     "hidePassword": "Skrýt heslo",

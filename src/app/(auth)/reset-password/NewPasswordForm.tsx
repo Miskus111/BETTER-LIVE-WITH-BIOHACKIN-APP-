@@ -7,6 +7,7 @@ import { Loader2 } from 'lucide-react'
 import { PasswordInput } from '@/components/ui/PasswordInput'
 import { authErrorKey } from '@/lib/supabase/auth-errors'
 import { supabaseClient } from '@/lib/supabase/lazy'
+import { pwnedCount } from '@/lib/supabase/pwned'
 
 export function NewPasswordForm() {
   const t = useTranslations('auth')
@@ -29,6 +30,11 @@ export function NewPasswordForm() {
       return
     }
     setStatus('loading')
+    if (await pwnedCount(password)) {
+      setStatus('error')
+      setMessage(t('errPwned'))
+      return
+    }
     const { error } = await (await supabaseClient()).auth.updateUser({ password })
     if (error) {
       setStatus('error')

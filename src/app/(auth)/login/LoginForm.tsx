@@ -8,6 +8,7 @@ import { Loader2, MailCheck } from 'lucide-react'
 import { PasswordInput } from '@/components/ui/PasswordInput'
 import { authErrorKey } from '@/lib/supabase/auth-errors'
 import { supabaseClient } from '@/lib/supabase/lazy'
+import { pwnedCount } from '@/lib/supabase/pwned'
 
 export function LoginForm({
   next,
@@ -79,6 +80,12 @@ export function LoginForm({
       router.replace(next)
       router.refresh()
     } else {
+      // a password from a known breach is the first one attackers try (Supabase checks this only on paid plans)
+      if (await pwnedCount(password)) {
+        setStatus('error')
+        setMessage(t('errPwned'))
+        return
+      }
       const { data, error } = await supabase.auth.signUp({
         email,
         password,

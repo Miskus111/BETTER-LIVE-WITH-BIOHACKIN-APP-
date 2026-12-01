@@ -324,3 +324,43 @@ test('JavaScript budget: login and the screens bundle stay light (gzip)', async 
     expect(Math.round(bytes / 1024), `${path} JS (KB gzip)`).toBeLessThanOrEqual(maxKb)
   }
 })
+
+test('sign-up refuses a password from a known breach and never sends it to Supabase', async ({ page }) => {
+  await page.goto('/login?mode=signup')
+  // without Supabase keys (CI) the page is a setup notice instead of the form
+  test.skip(!(await page.locator('input[type="password"]').isVisible()), 'Supabase not configured')
+  // both services are answered here: no real account is created and nothing leaves for the real API
+  let asked = ''
+  await page.route('https://api.pwnedpasswords.com/range/**', (route) => {
+    asked = route.request().url()
+    // SHA-1("password123") = CBFDAC6008F9CAB4083784CBD1874F76618D2A97
+    return route.fulfill({ status: 200, body: 'C6008F9CAB4083784CBD1874F76618D2A97:251682\r\n' })
+  })
+  let signups = 0
+  await page.route('**/auth/v1/signup**', (route) => {
+    signups++
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ user: null }),
+    })
+  })
+  await page.waitForLoadState('networkidle')
+  await expect(async () => {
+    await page.locator('input[type="email"]').fill('breach-test@example.test')
+    await page.locator('input[type="password"]').fill('password123')
+    await page.getByRole('button', { name: /^(Zaregistrovat se|Sign up)$/ }).click()
+    await expect(page.getByText(/únicích dat|data breaches/)).toBeVisible({ timeout: 5000 })
+  }).toPass({ timeout: 25_000 })
+  // only the first 5 characters of the hash left the browser
+  expect(asked).toMatch(/\/range\/CBFDA$/)
+  expect(signups).toBe(0)
+
+  // a password that is not in any breach goes on to Supabase
+  await page.route('https://api.pwnedpasswords.com/range/**', (route) =>
+    route.fulfill({ status: 200, body: '0018A45C4D1DEF81644B54AB7F969B88D65:0\r\n' }),
+  )
+  await page.locator('input[type="password"]').fill('kolo-hruska-lampa-77')
+  await page.getByRole('button', { name: /^(Zaregistrovat se|Sign up)$/ }).click()
+  await expect.poll(() => signups).toBe(1)
+})

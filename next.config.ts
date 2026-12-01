@@ -43,7 +43,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: https://*.supabase.co ${SUPABASE_ORIGIN}`.trim(),
   "font-src 'self' data:",
-  `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://world.openfoodfacts.org ${SUPABASE_ORIGIN} ${SUPABASE_WS}`.trim(),
+  `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://world.openfoodfacts.org https://api.pwnedpasswords.com ${SUPABASE_ORIGIN} ${SUPABASE_WS}`.trim(),
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "form-action 'self'",

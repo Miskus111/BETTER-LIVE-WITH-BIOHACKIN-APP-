@@ -96,6 +96,7 @@
     "errSignupDisabled": "Sign-up is turned off at the moment.",
     "errNotConfirmed": "Your e-mail address is not confirmed yet. Click the link in the e-mail, or send it again.",
     "errGeneric": "Something went wrong. Please try again.",
+    "errPwned": "This password has appeared in data breaches of other services, so attackers try it first. Please choose another one.",
     "requestNewLink": "Send a new link",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
