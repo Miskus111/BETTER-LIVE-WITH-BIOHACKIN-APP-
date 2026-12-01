@@ -71,7 +71,7 @@ export function PlateCalculator({ initial, onClose }: { initial: number; onClose
           {r.plates.map((p, i) => (
             <span
               key={i}
-              className="bg-cyan/15 text-cyan grid h-11 min-w-11 place-items-center rounded-lg px-2 font-mono text-[14px]"
+              className="bg-volt/15 text-volt grid h-11 min-w-11 place-items-center rounded-lg px-2 font-mono text-[14px]"
             >
               {p}
             </span>

@@ -20,6 +20,7 @@ const PAGES = [
   ['app-photos', '/preview/photos'],
   ['app-paywall', '/preview/paywall'],
   ['app-body', '/preview/body'],
+  ['app-history', '/preview/history'],
   ['app-store', '/preview/store'],
   ['login', '/login'],
   ['reset-password', '/reset-password'],

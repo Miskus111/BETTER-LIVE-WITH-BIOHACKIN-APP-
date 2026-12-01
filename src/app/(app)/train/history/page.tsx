@@ -1,10 +1,11 @@
-import Link from '@/components/ui/Link'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { LoadWarning } from '@/components/app/LoadWarning'
+import { HistoryView } from '@/components/train/HistoryView'
 import { requireAppUser } from '@/lib/auth'
 import { EXERCISE_BY_SLUG } from '@/data/exercises'
-import { setsPerMuscle, volume, type LoggedSet } from '@/lib/train/strength'
-import { MuscleSetsChartLazy } from '@/components/train/MuscleSetsChartLazy'
+import { setsPerMuscle, type LoggedSet } from '@/lib/train/strength'
+import { workoutCards, type HistorySet, type HistoryWorkout } from '@/lib/train/history'
+import { allRows } from '@/lib/supabase/all-rows'
 import { isoDaysAgo } from '@/lib/dates'
 import { ageFrom } from '@/lib/eat/targets'
 import { zoneOf } from '@/lib/train/sport'
@@ -32,10 +33,6 @@ export default async function HistoryPage() {
       .select('id, name, started_at, finished_at')
       .order('started_at', { ascending: false })
       .limit(30),
-    db
-      .from('workout_sets')
-      .select('workout_id, exercise_id, reps, weight_kg, set_type, created_at')
-      .gte('created_at', weekAgo),
     db.from('personal_records').select('exercise_id, kind, value, achieved_at'),
     db
       .from('sport_sessions')
@@ -44,135 +41,105 @@ export default async function HistoryPage() {
       .limit(20),
     db.from('exercises').select('id, slug').is('owner_id', null),
   ])
-  const [{ data: workouts }, { data: sets }, { data: prs }, { data: sports }, { data: ex }] = loaded
+  const [{ data: workouts }, { data: prs }, { data: sports }, { data: ex }] = loaded
+  const list = (workouts ?? []) as HistoryWorkout[]
+  // every set of the listed workouts (an active lifter logs more than the API's 1000 rows per request)
+  const setsRead = list.length
+    ? await allRows<HistorySet>((from, to) =>
+        db
+          .from('workout_sets')
+          .select('workout_id, exercise_id, reps, weight_kg, set_type')
+          .in(
+            'workout_id',
+            list.map((w) => w.id),
+          )
+          .order('id', { ascending: true })
+          .range(from, to),
+      )
+    : { data: [] as HistorySet[], error: null }
   // a failed read must not look like "no data"
-  const loadFailed = loaded.some((r: { error: unknown }) => r.error)
+  const loadFailed = loaded.some((r: { error: unknown }) => r.error) || Boolean(setsRead.error)
   const slugById: Record<string, string> = Object.fromEntries(
     (ex ?? []).map((r: { id: string; slug: string }) => [r.id, r.slug]),
   )
-  const name = (id: string) => EXERCISE_BY_SLUG[slugById[id]]?.name[locale] ?? '—'
+  const exerciseName = Object.fromEntries(
+    Object.entries(slugById).map(([id, slug]) => [id, EXERCISE_BY_SLUG[slug]?.name[locale] ?? '—']),
+  )
 
-  const logged: LoggedSet[] = (sets ?? []).map(
-    (s: { exercise_id: string; reps: number; weight_kg: number; set_type: LoggedSet['type'] }) => ({
+  const cards = workoutCards(list, setsRead.data, prs ?? [])
+  const thisWeek = cards.filter((c) => Date.parse(c.startedAt) >= Date.parse(weekAgo))
+  const weekIds = new Set(thisWeek.map((c) => c.id))
+  const logged: LoggedSet[] = setsRead.data
+    .filter((s) => weekIds.has(s.workout_id))
+    .map((s) => ({
       exercise: slugById[s.exercise_id],
       reps: s.reps ?? 0,
       weightKg: Number(s.weight_kg ?? 0),
       type: s.set_type,
       completed: true,
-    }),
-  )
+    }))
   const perMuscle = setsPerMuscle(logged, (slug) => {
     const e = EXERCISE_BY_SLUG[slug]
     return e && { primary: e.primary, secondary: e.secondary }
   })
+
   const prByExercise = new Map<string, Record<string, number>>()
   for (const p of prs ?? []) {
     const cur = prByExercise.get(p.exercise_id) ?? {}
     cur[p.kind] = Number(p.value)
     prByExercise.set(p.exercise_id, cur)
   }
+  const records = [...prByExercise]
+    .filter(([id]) => slugById[id])
+    .map(([id, r]) => ({
+      slug: slugById[id],
+      name: exerciseName[id],
+      e1rm: r.e1rm ?? null,
+      maxWeight: r.max_weight ?? null,
+      maxReps: r.max_reps ?? null,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, nl))
+
   const fmt = (d: string) =>
     new Date(d).toLocaleDateString(locale === 'cs' ? 'cs-CZ' : 'en-GB', { day: 'numeric', month: 'short' })
+  const sportRows = (
+    (sports ?? []) as {
+      id: string
+      sport: string
+      started_at: string
+      duration_min: number
+      distance_km: number | null
+      avg_hr: number | null
+    }[]
+  ).map((s) => {
+    const zone = zoneOf(s.avg_hr, age)
+    return {
+      id: s.id,
+      // the stored key ("running") in the reader's language
+      label: sp.has(s.sport) ? sp(s.sport) : s.sport,
+      detail:
+        `${fmt(s.started_at)} · ${s.duration_min} min` +
+        (s.distance_km ? ` · ${Number(s.distance_km).toLocaleString(nl)} km` : '') +
+        (s.avg_hr ? ` · ${t('avgHrShort', { hr: s.avg_hr })}` : '') +
+        (zone ? ` · ${t('hrZone', { zone })}` : ''),
+    }
+  })
 
   return (
-    <div className="space-y-10">
-      <h1 className="display text-[34px]">{t('history')}</h1>
+    <>
       <LoadWarning failed={loadFailed} />
-
-      <section>
-        <h2 className="eyebrow mb-3">
-          {t('thisWeek')} · {t('setsPerMuscle')} · {t('volume')} {volume(logged)} kg
-        </h2>
-        {Object.keys(perMuscle).length ? (
-          <MuscleSetsChartLazy data={perMuscle} />
-        ) : (
-          <p className="text-muted">{t('noHistory')}</p>
-        )}
-      </section>
-
-      <section>
-        <ul className="divide-line border-line divide-y rounded-2xl border">
-          {(workouts ?? []).length === 0 && <li className="text-muted p-4">{t('noHistory')}</li>}
-          {(workouts ?? []).map(
-            (w: { id: string; name: string; started_at: string; finished_at: string | null }) => (
-              <li key={w.id} className="flex items-center justify-between gap-3 p-4">
-                <span className="font-medium">{w.name}</span>
-                <span className="text-subtle font-mono text-[13px]">
-                  {fmt(w.started_at)}
-                  {w.finished_at &&
-                    ` · ${Math.round((+new Date(w.finished_at) - +new Date(w.started_at)) / 60000)} min`}
-                </span>
-              </li>
-            ),
-          )}
-        </ul>
-      </section>
-
-      <section id="prs" className="scroll-mt-20">
-        <h2 className="eyebrow mb-3">{t('prs')}</h2>
-        {prByExercise.size === 0 ? (
-          <p className="text-muted">{t('noHistory')}</p>
-        ) : (
-          <div className="border-line overflow-x-auto rounded-2xl border">
-            <table className="w-full min-w-[480px] text-left text-[14px]">
-              <thead className="text-subtle bg-white/[0.03] font-mono text-[12px]">
-                <tr>
-                  <th className="px-4 py-2.5 font-normal">&nbsp;</th>
-                  <th className="px-4 py-2.5 font-normal">{t('e1rm')}</th>
-                  <th className="px-4 py-2.5 font-normal">{t('maxWeight')}</th>
-                  <th className="px-4 py-2.5 font-normal">{t('maxReps')}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-line divide-y">
-                {[...prByExercise].map(([id, r]) => (
-                  <tr key={id}>
-                    <td className="px-4 py-2.5">
-                      <Link href={`/train/exercises/${slugById[id]}`} className="hover:text-cyan">
-                        {name(id)}
-                      </Link>
-                    </td>
-                    <td className="px-4 py-2.5 font-mono">{r.e1rm ?? '—'} kg</td>
-                    <td className="px-4 py-2.5 font-mono">{r.max_weight ?? '—'} kg</td>
-                    <td className="px-4 py-2.5 font-mono">{r.max_reps ?? '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
-
-      {(sports ?? []).length > 0 && (
-        <section>
-          <h2 className="eyebrow mb-3">{t('sport')}</h2>
-          <ul className="divide-line border-line divide-y rounded-2xl border">
-            {(sports ?? []).map(
-              (s: {
-                id: string
-                sport: string
-                started_at: string
-                duration_min: number
-                distance_km: number | null
-                avg_hr: number | null
-              }) => {
-                const zone = zoneOf(s.avg_hr, age)
-                return (
-                  <li key={s.id} className="flex flex-wrap justify-between gap-x-3 gap-y-1 p-4">
-                    {/* the stored key ("running") in the reader's language */}
-                    <span>{sp.has(s.sport) ? sp(s.sport) : s.sport}</span>
-                    <span className="text-subtle font-mono text-[13px]">
-                      {fmt(s.started_at)} · {s.duration_min} min
-                      {s.distance_km ? ` · ${Number(s.distance_km).toLocaleString(nl)} km` : ''}
-                      {s.avg_hr ? ` · ${t('avgHrShort', { hr: s.avg_hr })}` : ''}
-                      {zone ? ` · ${t('hrZone', { zone })}` : ''}
-                    </span>
-                  </li>
-                )
-              },
-            )}
-          </ul>
-        </section>
-      )}
-    </div>
+      <HistoryView
+        cards={cards}
+        exerciseName={exerciseName}
+        week={{
+          workouts: thisWeek.length,
+          sets: thisWeek.reduce((n, c) => n + c.sets, 0),
+          volumeKg: thisWeek.reduce((n, c) => n + c.volumeKg, 0),
+        }}
+        perMuscle={perMuscle}
+        records={records}
+        sports={sportRows}
+      />
+    </>
   )
 }

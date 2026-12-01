@@ -2,6 +2,11 @@
 
 ## Nevydáno
 
+- **Historie tréninků jako karty:** nahoře tento týden v číslech (tréninky, hotové série, objem), pod tím karta
+  každého tréninku s datem, délkou, objemem, počtem sérií, cviky a odznakem, když v něm padl dosud platný
+  osobní rekord. Osobní rekordy jsou karty s odkazem na cvik. Objem a série se počítají ze všech sérií
+  zobrazených tréninků (dřív jen z posledních 7 dní). Grafy progresu a sérií na sval jsou limetkové.
+
 - **Tělo jako přehled:** karta s aktuální váhou (7denní trend) velkým číslem, křivkou za posledních 30 dní,
   změnou za 30 dní, tempem za týden a datem posledního vážení; vedle počet fotek pokroku a datum poslední.
   Bez dat karty nabídnou první vážení a první fotku.

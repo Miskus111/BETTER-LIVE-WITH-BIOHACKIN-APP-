@@ -424,7 +424,11 @@
     "templateFit": "{n} of {total} exercises work with your equipment",
     "sessionTitle": "Workout in progress",
     "summaryTime": "Time",
-    "summaryExercises": "Exercises"
+    "summaryExercises": "Exercises",
+    "historyWorkouts": "Workouts",
+    "historyRecords": "{count, plural, one {# record} other {# records}}",
+    "historySets": "{count, plural, one {# set} other {# sets}}",
+    "historySport": "Sport"
   },
   "muscles": {
     "chest": "Chest",

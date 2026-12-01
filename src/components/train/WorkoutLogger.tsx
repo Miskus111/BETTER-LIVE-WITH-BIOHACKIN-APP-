@@ -224,7 +224,10 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
               data-testid={`exercise-${e.slug}`}
             >
               <div className="flex items-start justify-between gap-2">
-                <Link href={`/train/exercises/${e.slug}`} className="hover:text-cyan text-[17px] font-medium">
+                <Link
+                  href={`/train/exercises/${e.slug}`}
+                  className="hover:text-volt text-[17px] font-semibold"
+                >
                   {name(e.slug)}
                 </Link>
                 <div className="flex items-center gap-1">
@@ -235,7 +238,7 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
                       aria-label={t('superset')}
                       aria-pressed={linked}
                       onClick={() => s.toggleSuperset(e.id)}
-                      className={cx('rounded-lg p-2', linked ? 'text-cyan' : 'text-subtle')}
+                      className={cx('rounded-lg p-2', linked ? 'text-volt' : 'text-subtle')}
                     >
                       <Link2 size={16} />
                     </button>

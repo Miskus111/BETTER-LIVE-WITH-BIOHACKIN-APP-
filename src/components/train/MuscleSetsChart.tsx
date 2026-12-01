@@ -23,7 +23,7 @@ export function MuscleSetsChart({ data }: { data: Record<string, number> }) {
               borderRadius: 12,
             }}
           />
-          <Bar dataKey="sets" fill="#5ee7ff" radius={[0, 6, 6, 0]} />
+          <Bar dataKey="sets" fill="#c6f432" radius={[0, 6, 6, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>

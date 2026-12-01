@@ -225,6 +225,24 @@ test('body tab: own data stays in the app, the body map opens on the website', a
   await expect(page.getByTestId('body-photos')).toHaveText('2')
 })
 
+test('history: workout cards with time, volume, sets and the records they hold', async ({ page }) => {
+  await page.goto('/preview/history')
+  await expect(page.getByTestId('history-week')).toContainText(/2\s?370/)
+  const cards = page.getByTestId('history-workout')
+  await expect(cards).toHaveCount(3)
+  // Tah: 70×8 + 75×6 + 0×10 = 1010 kg in 60 min, 3 sets, and it still holds the row record
+  await expect(cards.first()).toContainText('60 min')
+  await expect(cards.first()).toContainText(/1\s?010 kg/)
+  await expect(cards.first()).toContainText('3 série')
+  await expect(cards.first().getByTestId('history-records')).toHaveText('1 rekord')
+  // an unfinished workout has no duration
+  await expect(cards.nth(1)).not.toContainText('min')
+  await expect(page.getByTestId('history-prs').getByRole('link').first()).toHaveAttribute(
+    'href',
+    /\/train\/exercises\//,
+  )
+})
+
 test('body tab without data invites the first weigh-in and photo', async ({ page }) => {
   await page.goto('/preview/body-empty')
   await expect(page.getByTestId('weight-link')).toContainText('Zapsat váhu')

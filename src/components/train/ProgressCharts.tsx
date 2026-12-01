@@ -17,7 +17,7 @@ import {
 import { niceAxis, type ExercisePoint, type WeekPoint } from '@/lib/train/progress'
 
 // one series per chart → the app's accent; text stays in text tokens
-const SERIES = '#5ee7ff'
+const SERIES = '#c6f432'
 const AXIS = '#7f8e9c'
 const GRID = 'rgba(255,255,255,0.06)'
 

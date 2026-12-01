@@ -29,6 +29,8 @@ import { TrainHome } from '@/components/train/TrainHome'
 import { TEMPLATES } from '@/data/exercises/templates'
 import { rankTemplates } from '@/lib/train/template-fit'
 import { WorkoutLogger } from '@/components/train/WorkoutLogger'
+import { HistoryView } from '@/components/train/HistoryView'
+import { workoutCards } from '@/lib/train/history'
 import { ExerciseLibrary } from '@/components/train/ExerciseLibrary'
 import { PainFlow } from '@/components/mobility/PainFlow'
 import { PainMap } from '@/components/mobility/PainMap'
@@ -65,6 +67,43 @@ export default async function Preview({
           fit={rankTemplates(TEMPLATES, { equipment: ['none'], sports: ['running'] })}
         />
       )
+    case 'history': {
+      const at = (d: number, h: number) => `${dayDaysAgo(d)}T${String(h).padStart(2, '0')}:00:00Z`
+      const workouts = [
+        { id: 'w3', name: 'Tah', started_at: at(1, 17), finished_at: at(1, 18) },
+        { id: 'w2', name: 'Tlak', started_at: at(3, 17), finished_at: '' },
+        { id: 'w1', name: 'Nohy', started_at: at(9, 7), finished_at: at(9, 8) },
+      ].map((w) => ({ ...w, finished_at: w.finished_at || null }))
+      const set = (workout_id: string, exercise_id: string, weight_kg: number, reps: number) => ({
+        workout_id,
+        exercise_id,
+        weight_kg,
+        reps,
+        set_type: 'normal' as const,
+      })
+      const sets = [
+        set('w3', 'barbell-row', 70, 8),
+        set('w3', 'barbell-row', 75, 6),
+        set('w3', 'pull-up', 0, 10),
+        set('w2', 'barbell-bench-press', 80, 8),
+        set('w2', 'barbell-bench-press', 80, 8),
+        set('w1', 'back-squat', 100, 5),
+      ]
+      const name = (slug: string) => EXERCISE_BY_SLUG[slug]?.name.cs ?? slug
+      return (
+        <HistoryView
+          cards={workoutCards(workouts, sets, [{ exercise_id: 'barbell-row', achieved_at: at(1, 18) }])}
+          exerciseName={Object.fromEntries(sets.map((s) => [s.exercise_id, name(s.exercise_id)]))}
+          week={{ workouts: 2, sets: 5, volumeKg: 2370 }}
+          perMuscle={{}}
+          records={[
+            { slug: 'barbell-row', name: name('barbell-row'), e1rm: 89.2, maxWeight: 75, maxReps: 10 },
+            { slug: 'back-squat', name: name('back-squat'), e1rm: 112.5, maxWeight: 100, maxReps: 8 },
+          ]}
+          sports={[{ id: 's1', label: 'Běh', detail: '28. 11. · 42 min · 7,5 km' }]}
+        />
+      )
+    }
     case 'session':
       return <WorkoutLogger home="/preview/train" />
     case 'library':

@@ -424,7 +424,11 @@
     "templateFit": "S vaším vybavením půjde {n} z {total} cviků",
     "sessionTitle": "Probíhající trénink",
     "summaryTime": "Čas",
-    "summaryExercises": "Cviky"
+    "summaryExercises": "Cviky",
+    "historyWorkouts": "Tréninky",
+    "historyRecords": "{count, plural, one {# rekord} few {# rekordy} other {# rekordů}}",
+    "historySets": "{count, plural, one {# série} few {# série} other {# sérií}}",
+    "historySport": "Sport"
   },
   "muscles": {
     "chest": "Prsa",
