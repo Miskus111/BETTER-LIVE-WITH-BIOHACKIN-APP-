@@ -127,14 +127,14 @@ Než aplikace nabídne cviky, zeptá se na tyto příznaky. Jakékoli „ano“ 
 
 Uživatel píše léky volným textem; tato slova (i části slov, bez ohledu na velikost písmen) zařadí lék do skupiny. Lék, který tu chybí, upozornění na interakci nespustí.
 
-- [ ] **léky na ředění krve:** warfarin, lawarin, apixaban, eliquis, rivaroxaban, xarelto, dabigatran, pradaxa, edoxaban, clopidogrel, antikoagul, anticoagul, ředění krve, blood thinner
+- [ ] **léky na ředění krve:** warfarin, lawarin, apixaban, eliquis, rivaroxaban, xarelto, dabigatran, pradaxa, edoxaban, clopidogrel, plavix, trombex, ticagrelor, brilique, anopyrin, godasal, antikoagul, anticoagul, ředění krve, blood thinner
 - [ ] **levothyroxin (štítná žláza):** levothyrox, euthyrox, letrox, thyrox, štítn, thyroid
 - [ ] **antibiotika (chinolony, tetracykliny):** ciproflox, levoflox, moxiflox, doxycyklin, doxycyclin, tetracyklin, tetracyclin, minocyc
 - [ ] **metformin:** metformin, siofor, glucophage
-- [ ] **antidepresiva (SSRI/SNRI):** sertralin, escitalopram, citalopram, fluoxetin, paroxetin, venlafaxin, duloxetin, ssri, snri, antidepres
-- [ ] **léky na tlak:** hypertenz, hypertens, tlak, ramipril, perindopril, amlodipin, bisoprolol, metoprolol, losartan, telmisartan
-- [ ] **diuretika:** hydrochlorothiazid, indapamid, furosemid, diuretik, diuretic
-- [ ] **sedativa a léky na spaní:** benzodiazep, diazepam, alprazolam, zolpidem, hypnotik, sedativ, sleeping pill
+- [ ] **antidepresiva (SSRI/SNRI):** sertralin, escitalopram, citalopram, fluoxetin, paroxetin, venlafaxin, duloxetin, zoloft, asentr, cipralex, elicea, prozac, deprex, seroxat, velaxin, cymbalta, mirtazapin, trazodon, trittico, ssri, snri, antidepres
+- [ ] **léky na tlak:** hypertenz, hypertens, tlak, ramipril, perindopril, amlodipin, bisoprolol, metoprolol, losartan, telmisartan, valsartan, candesartan, lisinopril, enalapril, nebivolol, prestari, tritac, concor, betaloc, lozap, micardis
+- [ ] **diuretika:** hydrochlorothiazid, indapamid, furosemid, spironolakton, spironolacton, verospiron, diuretik, diuretic
+- [ ] **sedativa a léky na spaní:** benzodiazep, diazepam, alprazolam, zolpidem, xanax, stilnox, hypnogen, bromazepam, lexaurin, clonazepam, rivotril, lorazepam, oxazepam, hypnotik, sedativ, sleeping pill
 - [ ] **imunosupresiva, chemoterapie:** takrolimus, tacrolimus, cyklosporin, ciclosporin, methotrexat, imunosupres, immunosuppress, chemoterap, chemotherap
 - [ ] **stimulancia (ADHD aj.):** methylfenid, ritalin, concerta, amfetamin, amphetamin, elvanse, modafinil
 

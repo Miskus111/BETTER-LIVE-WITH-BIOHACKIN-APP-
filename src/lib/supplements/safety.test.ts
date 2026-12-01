@@ -29,6 +29,17 @@ describe('medications', () => {
     expect(medicationCategories('beru Xarelto')).toContain('anticoagulants')
     expect(medicationCategories('')).toEqual([])
   })
+  it('recognises common Czech brand names, also declined (no warning was shown for them)', () => {
+    expect(medicationCategories('beru Asentru 50 mg')).toEqual(['antidepressants'])
+    expect(medicationCategories('Cipralex')).toEqual(['antidepressants'])
+    expect(medicationCategories('Prestarium, Concor')).toEqual(['blood_pressure'])
+    expect(medicationCategories('Xanax na spaní')).toEqual(['sedatives'])
+    expect(medicationCategories('Plavix po stentu')).toEqual(['anticoagulants'])
+    expect(medicationCategories('Verospiron')).toEqual(['diuretics'])
+  })
+  it('does not flag supplements that only resemble a drug name', () => {
+    expect(medicationCategories('kolagen, kreatin, vitamin D')).toEqual([])
+  })
   it('flags omega-3 with anticoagulants for a doctor', () => {
     const r = checkStack([{ id: 'omega-3', dailyAmount: 1000 }], { medications: 'warfarin' })
     expect(r.some((i) => i.level === 'doctor')).toBe(true)

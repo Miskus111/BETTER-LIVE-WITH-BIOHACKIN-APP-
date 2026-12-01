@@ -11,11 +11,14 @@ import {
  * Wellness only: anything uncertain defers to a doctor or pharmacist.
  */
 
-/** Medication text (free, cs/en) → interaction categories. Matching is deliberately broad. */
+/**
+ * Medication text (free, cs/en) → interaction categories. Matching is deliberately broad and includes common Czech
+ * brand names and word stems ("beru Asentru"); avoid short stems that hit other words ("agen" is in "kolagen").
+ */
 export const MED_PATTERNS: [InteractionKey, RegExp][] = [
   [
     'anticoagulants',
-    /warfarin|lawarin|apixaban|eliquis|rivaroxaban|xarelto|dabigatran|pradaxa|edoxaban|clopidogrel|antikoagul|anticoagul|ředění krve|blood thinner/i,
+    /warfarin|lawarin|apixaban|eliquis|rivaroxaban|xarelto|dabigatran|pradaxa|edoxaban|clopidogrel|plavix|trombex|ticagrelor|brilique|anopyrin|godasal|antikoagul|anticoagul|ředění krve|blood thinner/i,
   ],
   ['levothyroxine', /levothyrox|euthyrox|letrox|thyrox|štítn|thyroid/i],
   [
@@ -25,14 +28,20 @@ export const MED_PATTERNS: [InteractionKey, RegExp][] = [
   ['metformin', /metformin|siofor|glucophage/i],
   [
     'antidepressants',
-    /sertralin|escitalopram|citalopram|fluoxetin|paroxetin|venlafaxin|duloxetin|ssri|snri|antidepres/i,
+    /sertralin|escitalopram|citalopram|fluoxetin|paroxetin|venlafaxin|duloxetin|zoloft|asentr|cipralex|elicea|prozac|deprex|seroxat|velaxin|cymbalta|mirtazapin|trazodon|trittico|ssri|snri|antidepres/i,
   ],
   [
     'blood_pressure',
-    /hypertenz|hypertens|tlak|ramipril|perindopril|amlodipin|bisoprolol|metoprolol|losartan|telmisartan/i,
+    /hypertenz|hypertens|tlak|ramipril|perindopril|amlodipin|bisoprolol|metoprolol|losartan|telmisartan|valsartan|candesartan|lisinopril|enalapril|nebivolol|prestari|tritac|concor|betaloc|lozap|micardis/i,
   ],
-  ['diuretics', /hydrochlorothiazid|indapamid|furosemid|diuretik|diuretic/i],
-  ['sedatives', /benzodiazep|diazepam|alprazolam|zolpidem|hypnotik|sedativ|sleeping pill/i],
+  [
+    'diuretics',
+    /hydrochlorothiazid|indapamid|furosemid|spironolakton|spironolacton|verospiron|diuretik|diuretic/i,
+  ],
+  [
+    'sedatives',
+    /benzodiazep|diazepam|alprazolam|zolpidem|xanax|stilnox|hypnogen|bromazepam|lexaurin|clonazepam|rivotril|lorazepam|oxazepam|hypnotik|sedativ|sleeping pill/i,
+  ],
   [
     'immunosuppressants',
     /takrolimus|tacrolimus|cyklosporin|ciclosporin|methotrexat|imunosupres|immunosuppress|chemoterap|chemotherap/i,
