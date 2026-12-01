@@ -1106,5 +1106,28 @@
     "linkTitle": "Zpráva pro lékaře nebo trenéra",
     "linkHint": "30 dní na jedné stránce — vytisknout, PDF, sdílet",
     "change30Label": "Za 30 dní"
+  },
+  "scan": {
+    "open": "Skenovat čárový kód",
+    "title": "Čárový kód",
+    "close": "Zavřít",
+    "camera": "Zapnout kameru",
+    "unsupported": "Tento prohlížeč neumí číst kód kamerou (např. Safari na iPhonu). Opište číslo pod čárovým kódem.",
+    "cameraDenied": "Kamera není dostupná. Opište číslo pod čárovým kódem.",
+    "codeLabel": "Číslo čárového kódu",
+    "codePlaceholder": "např. 8594001234567",
+    "lookup": "Najít",
+    "invalid": "Tohle není platný čárový kód (8 nebo 12–14 číslic).",
+    "notFound": "Produkt v databázi Open Food Facts není nebo nemá nutriční hodnoty. Zapište ho v deníku ručně.",
+    "offline": "Databázi produktů se nepodařilo načíst. Zkontrolujte připojení.",
+    "per100": "Na 100 g: {kcal} kcal · bílkoviny {protein} g · sacharidy {carbs} g · tuky {fat} g",
+    "grams": "Snědeno (g)",
+    "meal": "Jídlo",
+    "add": "Přidat do deníku",
+    "added": "Přidáno: {name}",
+    "saveError": "Uložení se nepovedlo, zkuste to znovu.",
+    "gramsInvalid": "Zadejte gramy (0–{max}).",
+    "error": "Nepodařilo se, zkuste to znovu.",
+    "source": "Údaje o produktech: Open Food Facts (otevřená databáze, ověřte hodnoty na obalu)."
   }
 }

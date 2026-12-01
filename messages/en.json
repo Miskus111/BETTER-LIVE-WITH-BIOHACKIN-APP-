@@ -1106,5 +1106,28 @@
     "linkTitle": "Report for a doctor or coach",
     "linkHint": "30 days on one page — print, PDF, share",
     "change30Label": "Over 30 days"
+  },
+  "scan": {
+    "open": "Scan a barcode",
+    "title": "Barcode",
+    "close": "Close",
+    "camera": "Turn on the camera",
+    "unsupported": "This browser cannot read barcodes with the camera (e.g. Safari on iPhone). Type the number under the barcode.",
+    "cameraDenied": "The camera is not available. Type the number under the barcode.",
+    "codeLabel": "Barcode number",
+    "codePlaceholder": "e.g. 4006381333931",
+    "lookup": "Find",
+    "invalid": "That is not a valid barcode (8 or 12–14 digits).",
+    "notFound": "The product is not in Open Food Facts or has no nutrition data. Log it in the diary by hand.",
+    "offline": "Could not reach the product database. Check your connection.",
+    "per100": "Per 100 g: {kcal} kcal · protein {protein} g · carbs {carbs} g · fat {fat} g",
+    "grams": "Eaten (g)",
+    "meal": "Meal",
+    "add": "Add to diary",
+    "added": "Added: {name}",
+    "saveError": "Saving failed, please try again.",
+    "gramsInvalid": "Enter grams (0–{max}).",
+    "error": "That did not work, please try again.",
+    "source": "Product data: Open Food Facts (an open database; check the values on the pack)."
   }
 }

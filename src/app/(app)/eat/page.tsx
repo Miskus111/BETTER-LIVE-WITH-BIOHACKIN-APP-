@@ -1,4 +1,5 @@
 import { dayBefore, pragueDay } from '@/lib/dates'
+import { BarcodeScan } from '@/components/eat/BarcodeScan'
 import Link from '@/components/ui/Link'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { LoadWarning } from '@/components/app/LoadWarning'
@@ -76,6 +77,7 @@ export default async function EatPage({ searchParams }: { searchParams: Promise<
         </Link>
       </div>
       <TargetsCard result={result} totals={totals} week={diaryWeek(weekLogs ?? [], day)} />
+      <BarcodeScan day={day} />
       <FoodDiary
         rows={rows}
         day={day}

@@ -326,6 +326,55 @@ test('30-day report: weight, training, recovery, labs out of range and supplemen
   await expect(page.getByTestId('report-link')).toHaveAttribute('href', '/body/report')
 })
 
+test('barcode: a typed code is looked up in Open Food Facts and the eaten grams go to the diary', async ({
+  page,
+}) => {
+  await page.route('https://world.openfoodfacts.org/api/v2/product/**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: route.request().url().includes('4006381333931')
+        ? JSON.stringify({
+            status: 1,
+            product: {
+              product_name: 'Jogurt bílý',
+              brands: 'Olma',
+              serving_quantity: 150,
+              nutriments: {
+                'energy-kcal_100g': 61,
+                proteins_100g: 3.5,
+                fat_100g: 3,
+                carbohydrates_100g: 4.7,
+              },
+            },
+          })
+        : JSON.stringify({ status: 0 }),
+    }),
+  )
+  const inserts: unknown[] = []
+  await page.route('**/rest/v1/food_logs**', (route) => {
+    if (route.request().method() === 'POST') inserts.push(route.request().postDataJSON())
+    return route.fulfill({ status: 201, contentType: 'application/json', body: '[]' })
+  })
+  await page.goto('/preview/eat')
+  await page.getByTestId('scan-open').click()
+  // a wrong check digit is refused before anything is asked
+  await page.getByTestId('scan-code').fill('4006381333932')
+  await page.getByTestId('scan-lookup').click()
+  await expect(page.getByTestId('scan-msg')).toContainText('není platný')
+  // a valid code that the database doesn't know
+  await page.getByTestId('scan-code').fill('96385074')
+  await page.getByTestId('scan-lookup').click()
+  await expect(page.getByTestId('scan-msg')).toContainText('Open Food Facts')
+  await page.getByTestId('scan-code').fill('4006381333931')
+  await page.getByTestId('scan-lookup').click()
+  await expect(page.getByTestId('scan-food')).toContainText('Jogurt bílý')
+  await expect(page.getByTestId('scan-grams')).toHaveValue('150')
+  await page.getByTestId('scan-add').click()
+  await expect(page.getByTestId('scan-msg')).toContainText('Přidáno: Jogurt bílý')
+  expect(inserts[0]).toMatchObject({ title: 'Jogurt bílý (Olma)', grams: 150, kcal: 92, protein_g: 5.3 })
+})
+
 test('health import endpoint refuses requests without a key', async ({ request }) => {
   const res = await request.post('/api/health/import', { data: { steps: 1000 } })
   // the e2e server has no signing key (503); with one, a missing token is 401 — never 200

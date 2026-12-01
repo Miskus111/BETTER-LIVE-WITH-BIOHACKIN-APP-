@@ -31,6 +31,7 @@ import { rankTemplates } from '@/lib/train/template-fit'
 import { WorkoutLogger } from '@/components/train/WorkoutLogger'
 import { HistoryView } from '@/components/train/HistoryView'
 import { HealthConnect } from '@/components/app/HealthConnect'
+import { BarcodeScan } from '@/components/eat/BarcodeScan'
 import { ReportView } from '@/components/body/ReportView'
 import { buildReport } from '@/lib/report'
 import { RecoveryView } from '@/components/body/RecoveryView'
@@ -498,6 +499,7 @@ export default async function Preview({
             totals={{ kcal: 1450, protein: 96, fat: 52, carbs: 150, fiber: 18 }}
             week={{ days: 5, kcal: 2310, protein: 128 }}
           />
+          <BarcodeScan day="2026-11-16" />
           <FoodDiary
             day="2026-11-16"
             history={[

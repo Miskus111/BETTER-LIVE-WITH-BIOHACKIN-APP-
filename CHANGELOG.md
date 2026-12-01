@@ -2,6 +2,11 @@
 
 ## Nevydáno
 
+- **Skenování čárových kódů v Jídle:** produkt se najde v Open Food Facts podle kódu načteného kamerou (prohlížeče
+  s BarcodeDetector, např. Chrome na Androidu) nebo opsaného čísla (Safari na iPhonu), ukáže hodnoty na 100 g,
+  předvyplní porci z obalu a zapíše snědené gramy do zvoleného jídla. Kód se kontroluje (kontrolní číslice).
+  Kamera je povolená jen pro vlastní stránky aplikace (`Permissions-Policy: camera=(self)`).
+
 - **Zpráva za 30 dní pro lékaře nebo trenéra (Tělo → Zpráva):** váha a její změna, tréninky a sport, spánek,
   kroky, tep, HRV a voda (průměr 30 a 7 dní), potvrzené rozbory mimo normu a užívané doplňky na jedné stránce.
   Jde vytisknout nebo uložit jako PDF (bez menu aplikace, na bílém papíře) a sdílet jako text.
