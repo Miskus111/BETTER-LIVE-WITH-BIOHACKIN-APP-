@@ -375,6 +375,13 @@ test('barcode: a typed code is looked up in Open Food Facts and the eaten grams 
   expect(inserts[0]).toMatchObject({ title: 'Jogurt bílý (Olma)', grams: 150, kcal: 92, protein_g: 5.3 })
 })
 
+test('health connection: once connected, Settings shows when data last arrived', async ({ page }) => {
+  await page.goto('/preview/health-on')
+  await expect(page.getByTestId('health-status')).toHaveText('Propojení zapnuto')
+  await expect(page.getByTestId('health-last')).toHaveText('Poslední data ze Zdraví: 1. 12. 21:30 (3 dny)')
+  await expect(page.getByTestId('health-revoke')).toBeVisible()
+})
+
 test('health import endpoint refuses requests without a key', async ({ request }) => {
   const res = await request.post('/api/health/import', { data: { steps: 1000 } })
   // the e2e server has no signing key (503); with one, a missing token is 401 — never 200

@@ -1047,7 +1047,9 @@
     "fileSaved": "Uloženo dní: {days}{skipped, plural, =0 {} other {, přeskočeno: #}}.",
     "error": "Nepodařilo se, zkuste to znovu.",
     "notConfigured": "Propojení na tomto serveru zatím není zapnuté.",
-    "privacy": "Data se ukládají jen k vašemu účtu a jen se souhlasem se zpracováním zdravotních údajů. Klíč nikomu nedávejte; když unikne, vytvořte nový."
+    "privacy": "Data se ukládají jen k vašemu účtu a jen se souhlasem se zpracováním zdravotních údajů. Klíč nikomu nedávejte; když unikne, vytvořte nový.",
+    "lastImport": "Poslední data ze Zdraví: {when} ({days, plural, one {# den} few {# dny} other {# dní}})",
+    "lastImportNone": "Zatím nepřišla žádná data. Spusťte zkratku nebo automatizaci jednou ručně."
   },
   "recovery": {
     "title": "Regenerace",

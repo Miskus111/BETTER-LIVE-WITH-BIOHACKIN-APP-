@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Apple, Check, Copy, FileUp, HeartPulse, KeyRound, Smartphone, Unplug } from 'lucide-react'
 import { createHealthToken, importHealthFile, revokeHealthToken } from '@/app/(app)/settings/health-actions'
 import { csvToObjects } from '@/lib/health/import'
@@ -20,8 +20,16 @@ const EXAMPLE = `{
 }`
 
 /** Settings: connect Apple Health (iOS Shortcuts) or Health Connect (Android automation), or import a file. */
-export function HealthConnect({ connected: initial }: { connected: boolean }) {
+export function HealthConnect({
+  connected: initial,
+  lastImport = null,
+}: {
+  connected: boolean
+  /** when the last data arrived (ISO) and how many days it carried */
+  lastImport?: { at: string; days: number } | null
+}) {
   const t = useTranslations('health')
+  const dateLocale = useLocale() === 'en' ? 'en-GB' : 'cs-CZ'
   const [connected, setConnected] = useState(initial)
   const [token, setToken] = useState<string | null>(null)
   const [copied, setCopied] = useState<string | null>(null)
@@ -75,6 +83,22 @@ export function HealthConnect({ connected: initial }: { connected: boolean }) {
       >
         {connected ? t('statusOn') : t('statusOff')}
       </p>
+      {connected && (
+        <p className="text-subtle mt-2 text-[13px]" data-testid="health-last">
+          {lastImport
+            ? t('lastImport', {
+                when: new Date(lastImport.at).toLocaleString(dateLocale, {
+                  day: 'numeric',
+                  month: 'numeric',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  timeZone: 'Europe/Prague',
+                }),
+                days: lastImport.days,
+              })
+            : t('lastImportNone')}
+        </p>
+      )}
 
       <div className="mt-4 flex flex-wrap gap-2">
         <button

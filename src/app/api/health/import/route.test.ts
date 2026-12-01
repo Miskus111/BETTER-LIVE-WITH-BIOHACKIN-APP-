@@ -9,6 +9,7 @@ const state = {
   version: 2 as number | null,
   consent: true,
   writes: [] as { table: string; op: string; row: unknown }[],
+  meta: [] as { id: string; attrs: unknown }[],
 }
 
 function chain(table: string) {
@@ -37,6 +38,10 @@ vi.mock('@/lib/supabase/server', () => ({
     from: chain,
     auth: {
       admin: {
+        updateUserById: async (id: string, attrs: unknown) => {
+          state.meta.push({ id, attrs })
+          return { error: null }
+        },
         getUserById: async (id: string) =>
           id === USER
             ? { data: { user: { id, app_metadata: { health_token_v: state.version } } }, error: null }
@@ -62,6 +67,7 @@ beforeEach(() => {
   state.version = 2
   state.consent = true
   state.writes = []
+  state.meta = []
 })
 
 describe('POST /api/health/import', () => {
@@ -71,6 +77,11 @@ describe('POST /api/health/import', () => {
     expect(await res.json()).toMatchObject({ ok: true, saved: { days: 1, recovery: 1, sleep: 1, weight: 0 } })
     expect(state.writes.map((w) => w.table)).toEqual(['recovery_logs', 'sleep_logs'])
     expect(state.writes[0].row).toMatchObject({ user_id: USER, steps: 8000 })
+    // the last sync is noted on the account, keeping the token version
+    expect(state.meta[0]).toMatchObject({
+      id: USER,
+      attrs: { app_metadata: { health_token_v: 2, health_last_days: 1 } },
+    })
   })
   it('refuses no token, a forged one, an old version and a revoked account', async () => {
     expect((await call({ steps: 1 })).status).toBe(401)

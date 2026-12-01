@@ -52,6 +52,15 @@ export async function POST(req: Request) {
 
   try {
     const saved = await storeHealthDays(db as unknown as HealthDb, claim.userId, parsed.days)
+    // when data last arrived, for "last sync" in Settings; a failure here must not fail the import
+    const { error: metaError } = await db.auth.admin.updateUserById(claim.userId, {
+      app_metadata: {
+        ...who.user.app_metadata,
+        health_last_import: new Date().toISOString(),
+        health_last_days: saved.days,
+      },
+    })
+    if (metaError) console.error('[health-import] last-sync not recorded', metaError.message)
     return json({ ok: true, saved, skipped: parsed.skipped })
   } catch (e) {
     console.error('[health-import] failed', e instanceof Error ? e.message : e)

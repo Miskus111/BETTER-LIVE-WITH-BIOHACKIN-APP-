@@ -2,6 +2,9 @@
 
 ## Nevydáno
 
+- **Kontrola propojení se Zdravím:** Nastavení ukazuje, kdy naposledy přišla data a za kolik dní, nebo že zatím
+  nepřišla žádná (a poradí zkratku jednou spustit ručně).
+
 - **Skenování čárových kódů v Jídle:** produkt se najde v Open Food Facts podle kódu načteného kamerou (prohlížeče
   s BarcodeDetector, např. Chrome na Androidu) nebo opsaného čísla (Safari na iPhonu), ukáže hodnoty na 100 g,
   předvyplní porci z obalu a zapíše snědené gramy do zvoleného jídla. Kód se kontroluje (kontrolní číslice).

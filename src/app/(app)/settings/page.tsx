@@ -76,7 +76,17 @@ export default async function SettingsPage({
         </Link>
       </section>
 
-      <HealthConnect connected={typeof user.app_metadata?.health_token_v === 'number'} />
+      <HealthConnect
+        connected={typeof user.app_metadata?.health_token_v === 'number'}
+        lastImport={
+          typeof user.app_metadata?.health_last_import === 'string'
+            ? {
+                at: user.app_metadata.health_last_import,
+                days: Number(user.app_metadata.health_last_days ?? 0),
+              }
+            : null
+        }
+      />
 
       <section className="card mt-4 p-5">
         <h2 className="eyebrow mb-3">{t('privacy')}</h2>

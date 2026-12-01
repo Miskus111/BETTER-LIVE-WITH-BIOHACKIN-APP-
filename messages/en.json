@@ -1047,7 +1047,9 @@
     "fileSaved": "Days saved: {days}{skipped, plural, =0 {} other {, skipped: #}}.",
     "error": "That did not work, please try again.",
     "notConfigured": "Connecting is not switched on on this server yet.",
-    "privacy": "Data are stored only with your account and only with your consent to processing health data. Keep the key to yourself; if it leaks, create a new one."
+    "privacy": "Data are stored only with your account and only with your consent to processing health data. Keep the key to yourself; if it leaks, create a new one.",
+    "lastImport": "Last data from Health: {when} ({days, plural, one {# day} other {# days}})",
+    "lastImportNone": "No data has arrived yet. Run the shortcut or automation once by hand."
   },
   "recovery": {
     "title": "Recovery",

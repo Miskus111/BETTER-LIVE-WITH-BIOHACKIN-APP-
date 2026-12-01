@@ -123,6 +123,8 @@ export default async function Preview({
       )
     case 'health':
       return <HealthConnect connected={false} />
+    case 'health-on':
+      return <HealthConnect connected lastImport={{ at: '2026-12-01T20:30:00Z', days: 3 }} />
     case 'history': {
       const at = (d: number, h: number) => `${dayDaysAgo(d)}T${String(h).padStart(2, '0')}:00:00Z`
       const workouts = [
