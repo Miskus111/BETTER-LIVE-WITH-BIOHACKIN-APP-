@@ -303,6 +303,29 @@ test('Today: the setup card offers install and Health, and stays closed once clo
   await expect(page.getByTestId('setup-card')).toHaveCount(0)
 })
 
+test('30-day report: weight, training, recovery, labs out of range and supplements; share text', async ({
+  page,
+}) => {
+  await page.goto('/preview/report')
+  await expect(page.getByTestId('report-training')).toContainText(
+    '1 posilovací trénink, 1 sport, celkem 100 min',
+  )
+  await expect(page.getByTestId('report-labs')).toContainText('nízká')
+  await expect(page.getByTestId('report-supplements')).toContainText('Vitamín D3')
+  await expect(page.getByTestId('report-recovery')).toContainText('Spánek')
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }))
+  await page.getByTestId('share').click()
+  const text = await page.evaluate(() => navigator.clipboard.readText())
+  expect(text).toMatch(/^Zpráva za 30 dní — Jana/)
+  expect(text).toContain('Užívané doplňky: Omega-3')
+  // printing hides the app chrome and the buttons
+  await page.emulateMedia({ media: 'print' })
+  await expect(page.getByTestId('print')).toBeHidden()
+  await page.goto('/preview/body')
+  await expect(page.getByTestId('report-link')).toHaveAttribute('href', '/body/report')
+})
+
 test('health import endpoint refuses requests without a key', async ({ request }) => {
   const res = await request.post('/api/health/import', { data: { steps: 1000 } })
   // the e2e server has no signing key (503); with one, a missing token is 401 — never 200

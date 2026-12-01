@@ -2,6 +2,10 @@
 
 ## Nevydáno
 
+- **Zpráva za 30 dní pro lékaře nebo trenéra (Tělo → Zpráva):** váha a její změna, tréninky a sport, spánek,
+  kroky, tep, HRV a voda (průměr 30 a 7 dní), potvrzené rozbory mimo normu a užívané doplňky na jedné stránce.
+  Jde vytisknout nebo uložit jako PDF (bez menu aplikace, na bílém papíře) a sdílet jako text.
+
 - **Karta „Připrav si aplikaci“ na Dnes:** instalace na plochu (na Androidu tlačítko Nainstalovat, na iPhonu
   návod Sdílet → Přidat na plochu) a propojení se Zdravím; hotové kroky se odškrtnou, kartu jde zavřít.
 

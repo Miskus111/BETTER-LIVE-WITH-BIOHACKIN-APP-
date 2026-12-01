@@ -161,6 +161,30 @@
     line-height: 1;
   }
   /* underlined by default: inside running text colour alone is not enough to spot a link (WCAG 1.4.1) */
+  /* printing a page (the 30-day report): white paper, no app chrome */
+  @media print {
+    html,
+    body {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    aside,
+    header.sticky,
+    nav,
+    [data-print-hide] {
+      display: none !important;
+    }
+    .card {
+      background: #fff !important;
+      border-color: #ccc !important;
+      break-inside: avoid;
+    }
+    .text-muted,
+    .text-subtle,
+    .eyebrow {
+      color: #444 !important;
+    }
+  }
   .link {
     color: var(--color-volt);
     text-decoration-line: underline;

@@ -31,6 +31,8 @@ import { rankTemplates } from '@/lib/train/template-fit'
 import { WorkoutLogger } from '@/components/train/WorkoutLogger'
 import { HistoryView } from '@/components/train/HistoryView'
 import { HealthConnect } from '@/components/app/HealthConnect'
+import { ReportView } from '@/components/body/ReportView'
+import { buildReport } from '@/lib/report'
 import { RecoveryView } from '@/components/body/RecoveryView'
 import { recoveryHistory } from '@/lib/body/recovery'
 import { workoutCards } from '@/lib/train/history'
@@ -88,6 +90,36 @@ export default async function Preview({
     }
     case 'recovery-empty':
       return <RecoveryView metrics={recoveryHistory([], [], dayDaysAgo(0)).metrics} connected />
+    case 'report':
+      return (
+        <ReportView
+          name="Jana"
+          report={buildReport({
+            today: dayDaysAgo(0),
+            weighIns: Array.from({ length: 40 }, (_, i) => ({
+              date: dayDaysAgo(39 - i),
+              weightKg: 82 - i * 0.05,
+            })),
+            sleep: Array.from({ length: 30 }, (_, i) => ({
+              night_of: dayDaysAgo(i + 1),
+              duration_min: 410 + (i % 5) * 10,
+            })),
+            recovery: Array.from({ length: 30 }, (_, i) => ({
+              logged_on: dayDaysAgo(i),
+              steps: 7000 + (i % 4) * 900,
+              resting_hr: 57 + (i % 3),
+              hrv_ms: null,
+              water_ml: 2000,
+            })),
+            workouts: [
+              { started_at: `${dayDaysAgo(2)}T17:00:00Z`, finished_at: `${dayDaysAgo(2)}T17:55:00Z` },
+            ],
+            sports: [{ duration_min: 45 }],
+            labs: [{ marker: 'ferritin', value: 14, unit: 'µg/l', flag: 'low', taken_on: dayDaysAgo(20) }],
+            supplements: ['vitamin-d3', 'omega-3'],
+          })}
+        />
+      )
     case 'health':
       return <HealthConnect connected={false} />
     case 'history': {

@@ -1,6 +1,6 @@
 import Link from '@/components/ui/Link'
 import { useLocale, useTranslations } from 'next-intl'
-import { ArrowRight, Camera, ExternalLink, HeartPulse, Plus, Scale } from 'lucide-react'
+import { ArrowRight, Camera, ExternalLink, FileText, HeartPulse, Plus, Scale } from 'lucide-react'
 import { sparkPoints, type BodySummary } from '@/lib/body/summary'
 import { webUrl } from '@/lib/web'
 
@@ -14,6 +14,7 @@ const H = 48
 export function BodyHub({ summary: s }: { summary: BodySummary }) {
   const t = useTranslations('bodyHub')
   const nav = useTranslations('nav')
+  const rep = useTranslations('report')
   const locale = useLocale() === 'en' ? 'en' : 'cs'
   const nf = new Intl.NumberFormat(locale === 'en' ? 'en' : 'cs-CZ', { maximumFractionDigits: 1 })
   const df = (iso: string) =>
@@ -133,6 +134,18 @@ export function BodyHub({ summary: s }: { summary: BodySummary }) {
         <span className="flex-1">
           <span className="block text-[15px] font-medium">{t('recoveryTitle')}</span>
           <span className="text-subtle block text-[13px]">{t('recoveryHint')}</span>
+        </span>
+        <ArrowRight size={17} className="text-volt" aria-hidden />
+      </Link>
+      <Link
+        href="/body/report"
+        className="card hover:border-volt/40 flex items-center gap-3 p-4 transition"
+        data-testid="report-link"
+      >
+        <FileText size={20} className="text-volt shrink-0" aria-hidden />
+        <span className="flex-1">
+          <span className="block text-[15px] font-medium">{rep('linkTitle')}</span>
+          <span className="text-subtle block text-[13px]">{rep('linkHint')}</span>
         </span>
         <ArrowRight size={17} className="text-volt" aria-hidden />
       </Link>

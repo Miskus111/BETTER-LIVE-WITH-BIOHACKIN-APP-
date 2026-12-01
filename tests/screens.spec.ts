@@ -23,6 +23,7 @@ const PAGES = [
   ['app-history', '/preview/history'],
   ['app-health', '/preview/health'],
   ['app-recovery', '/preview/recovery'],
+  ['app-report', '/preview/report'],
   ['app-store', '/preview/store'],
   ['login', '/login'],
   ['reset-password', '/reset-password'],

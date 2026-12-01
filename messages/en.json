@@ -1081,5 +1081,30 @@
     "healthTitle": "Connect Apple Health or Health Connect",
     "healthDone": "Connected, the data fills in by itself.",
     "healthLink": "Set up the connection"
+  },
+  "report": {
+    "title": "30-day report",
+    "back": "Body",
+    "print": "Print / PDF",
+    "weight": "Weight",
+    "current": "Current (trend)",
+    "change30": "over 30 days",
+    "weighIns": "Weigh-ins",
+    "training": "Training",
+    "trainingLine": "{workouts, plural, one {# strength workout} other {# strength workouts}}, {sports, plural, one {# sport session} other {# sport sessions}}, {minutes} min in total",
+    "recovery": "Sleep and recovery",
+    "avg30": "30-day average",
+    "avg7": "last 7 days",
+    "labs": "Lab results out of range",
+    "labsNone": "No confirmed value out of range.",
+    "flag_low": "low",
+    "flag_high": "high",
+    "flag_critical": "critical",
+    "supplements": "Supplements taken",
+    "none": "Nothing logged.",
+    "note": "A summary of what you logged or imported. Not a medical examination.",
+    "linkTitle": "Report for a doctor or coach",
+    "linkHint": "30 days on one page — print, PDF, share",
+    "change30Label": "Over 30 days"
   }
 }

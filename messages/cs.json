@@ -1081,5 +1081,30 @@
     "healthTitle": "Propojit Apple Zdraví nebo Health Connect",
     "healthDone": "Propojeno, data se plní sama.",
     "healthLink": "Nastavit propojení"
+  },
+  "report": {
+    "title": "Zpráva za 30 dní",
+    "back": "Tělo",
+    "print": "Vytisknout / PDF",
+    "weight": "Váha",
+    "current": "Aktuálně (trend)",
+    "change30": "za 30 dní",
+    "weighIns": "Vážení",
+    "training": "Trénink",
+    "trainingLine": "{workouts, plural, one {# posilovací trénink} few {# posilovací tréninky} other {# posilovacích tréninků}}, {sports, plural, one {# sport} few {# sporty} other {# sportů}}, celkem {minutes} min",
+    "recovery": "Spánek a regenerace",
+    "avg30": "průměr 30 dní",
+    "avg7": "posledních 7 dní",
+    "labs": "Rozbory mimo normu",
+    "labsNone": "Žádná potvrzená hodnota mimo normu.",
+    "flag_low": "nízká",
+    "flag_high": "vysoká",
+    "flag_critical": "kritická",
+    "supplements": "Užívané doplňky",
+    "none": "Nic zapsáno.",
+    "note": "Souhrn z údajů, které jste zapsali nebo importovali. Nejde o lékařské vyšetření.",
+    "linkTitle": "Zpráva pro lékaře nebo trenéra",
+    "linkHint": "30 dní na jedné stránce — vytisknout, PDF, sdílet",
+    "change30Label": "Za 30 dní"
   }
 }
