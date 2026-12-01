@@ -18,4 +18,12 @@ describe('database queries', () => {
     }
     expect(bad).toEqual([])
   })
+
+  it('never ask for more than the API returns: a limit above 1000 silently gets 1000 (progress once lost sets)', () => {
+    const bad: string[] = []
+    for (const f of files('src'))
+      for (const m of readFileSync(f, 'utf8').matchAll(/\.limit\((\d+)\)/g))
+        if (Number(m[1]) > 1000) bad.push(`${f}: limit(${m[1]}), use allRows`)
+    expect(bad).toEqual([])
+  })
 })

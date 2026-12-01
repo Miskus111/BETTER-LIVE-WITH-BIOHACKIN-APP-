@@ -10,6 +10,7 @@ import { exerciseProgress, weeklyVolume, type ProgressSet } from '@/lib/train/pr
 import { ProgressCharts, type ExerciseSeries } from '@/components/train/ProgressCharts'
 import { Stat } from '@/components/train/Stat'
 import { isoDaysAgo } from '@/lib/dates'
+import { allRows } from '@/lib/supabase/all-rows'
 
 type Db = { from: (t: string) => any } // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -19,6 +20,16 @@ export async function generateMetadata() {
 }
 
 const WEEKS = 12
+
+type SetRow = {
+  workout_id: string
+  exercise_id: string
+  reps: number | null
+  weight_kg: number | null
+  set_type: ProgressSet['type']
+  created_at: string
+  workouts: { started_at: string } | null
+}
 
 export default async function ProgressPage() {
   const { supabase, user } = await requireAppUser()
@@ -36,12 +47,18 @@ export default async function ProgressPage() {
   const since = isoDaysAgo(26 * 7)
 
   const loaded = await Promise.all([
-    db
-      .from('workout_sets')
-      .select('workout_id, exercise_id, reps, weight_kg, set_type, created_at, workouts(started_at)')
-      .gte('created_at', since)
-      .eq('completed', true)
-      .limit(10000),
+    // the API returns at most 1000 rows per request: an active lifter logs more sets in 26 weeks, so page through
+    // them newest first (a single request kept an arbitrary 1000 and the charts had gaps)
+    allRows<SetRow>((from, to) =>
+      db
+        .from('workout_sets')
+        .select('workout_id, exercise_id, reps, weight_kg, set_type, created_at, workouts(started_at)')
+        .gte('created_at', since)
+        .eq('completed', true)
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(from, to),
+    ),
     db.from('exercises').select('id, slug'),
   ])
   const [{ data: rows }, { data: ex }] = loaded
@@ -50,25 +67,15 @@ export default async function ProgressPage() {
   const slugById: Record<string, string> = Object.fromEntries(
     (ex ?? []).map((r: { id: string; slug: string }) => [r.id, r.slug]),
   )
-  const sets: ProgressSet[] = (rows ?? []).map(
-    (r: {
-      workout_id: string
-      exercise_id: string
-      reps: number | null
-      weight_kg: number | null
-      set_type: ProgressSet['type']
-      created_at: string
-      workouts: { started_at: string } | null
-    }) => ({
-      workoutId: r.workout_id,
-      exercise: slugById[r.exercise_id] ?? r.exercise_id,
-      // the workout's start date groups sets synced later with the right day
-      date: r.workouts?.started_at ?? r.created_at,
-      reps: r.reps ?? 0,
-      weightKg: Number(r.weight_kg ?? 0),
-      type: r.set_type,
-    }),
-  )
+  const sets: ProgressSet[] = (rows ?? []).map((r) => ({
+    workoutId: r.workout_id,
+    exercise: slugById[r.exercise_id] ?? r.exercise_id,
+    // the workout's start date groups sets synced later with the right day
+    date: r.workouts?.started_at ?? r.created_at,
+    reps: r.reps ?? 0,
+    weightKg: Number(r.weight_kg ?? 0),
+    type: r.set_type,
+  }))
 
   const weeks = weeklyVolume(sets, WEEKS)
   const exercises: ExerciseSeries[] = [...exerciseProgress(sets)]
