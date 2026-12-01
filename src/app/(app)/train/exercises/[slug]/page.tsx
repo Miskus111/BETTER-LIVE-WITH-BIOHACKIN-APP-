@@ -27,7 +27,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ slug:
       <Link href="/train/exercises" className="link text-[14px]">
         ← {t('library')}
       </Link>
-      <h1 className="display mt-3 text-[40px] md:text-[52px]">{e.name[locale]}</h1>
+      <h1 className="display mt-3 text-[32px] md:text-[42px]">{e.name[locale]}</h1>
 
       <dl className="mt-6 grid gap-4 sm:grid-cols-3">
         <div>

@@ -52,7 +52,7 @@ export default async function WeightPage() {
         <Link href="/body" className="text-subtle hover:text-fg inline-flex items-center gap-1.5 text-[14px]">
           <ArrowLeft size={15} aria-hidden /> {t('back')}
         </Link>
-        <h1 className="display mt-2 text-[44px] md:text-[56px]">{t('title')}</h1>
+        <h1 className="display mt-2 text-[34px] md:text-[44px]">{t('title')}</h1>
         <LoadWarning failed={loadFailed} />
         <p className="text-muted mt-2 max-w-2xl text-[15px]">{t('intro')}</p>
       </div>

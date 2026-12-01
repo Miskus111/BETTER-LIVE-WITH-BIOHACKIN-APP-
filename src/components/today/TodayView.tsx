@@ -8,6 +8,8 @@ import type { BodyGuide } from '@/data/body-guides'
 import { cx } from '@/lib/format'
 import { readingMinutes } from '@/lib/today/reading'
 import type { WeekMetric } from '@/lib/today/week'
+import type { Ring, WeekDay } from '@/lib/today/rings'
+import { GoalRings, TrainingWeek } from '@/components/today/GoalRings'
 
 export interface TodayCard {
   href: string
@@ -29,6 +31,9 @@ export async function TodayView({
   today,
   checkIn,
   week = [],
+  rings = [],
+  trainingDays = [],
+  streak = 0,
   locale = 'cs',
   loadFailed = false,
 }: {
@@ -40,6 +45,12 @@ export async function TodayView({
   checkIn: ComponentProps<typeof CheckIn>['initial']
   /** this week's averages from the daily check-in vs the week before */
   week?: WeekMetric[]
+  /** today's goals as progress rings */
+  rings?: Ring[]
+  /** Monday–Sunday of this week with the days trained */
+  trainingDays?: WeekDay[]
+  /** consecutive days with a workout */
+  streak?: number
   locale?: 'cs' | 'en'
   /** some of today's data didn't load: warn, and keep the check-in from overwriting values it never saw */
   loadFailed?: boolean
@@ -48,10 +59,17 @@ export async function TodayView({
   return (
     <div>
       <p className="eyebrow">{t('subtitle')}</p>
-      <h1 className="display mt-2 text-[44px] md:text-[56px]">{t('greeting', { name })}</h1>
+      <h1 className="display mt-2 text-[34px] md:text-[44px]">{t('greeting', { name })}</h1>
       <LoadWarning failed={loadFailed} />
 
-      <section className="card mt-6 flex gap-4 p-5" aria-label={t('coach')}>
+      {(rings.length > 0 || trainingDays.length > 0) && (
+        <div className="mt-6 grid gap-3 md:grid-cols-2">
+          {rings.length > 0 && <GoalRings rings={rings} locale={locale} />}
+          {trainingDays.length > 0 && <TrainingWeek days={trainingDays} streak={streak} locale={locale} />}
+        </div>
+      )}
+
+      <section className="card mt-3 flex gap-4 p-5" aria-label={t('coach')}>
         <Bot size={22} className="text-cyan shrink-0" aria-hidden />
         <div>
           <p className="text-subtle font-mono text-[12px] uppercase">{t('coach')}</p>
@@ -78,10 +96,12 @@ export async function TodayView({
               />
               <span>
                 <span className="text-subtle block text-[13px]">{c.label}</span>
-                <span className="mt-0.5 block font-mono text-[18px] leading-tight">
+                <span className="stat-num mt-1 block text-[21px]">
                   {c.value}
                   {'unit' in c && c.unit && (
-                    <span className="text-subtle ml-1.5 font-sans text-[12.5px]">{c.unit}</span>
+                    <span className="text-subtle ml-1.5 text-[12.5px] font-normal tracking-normal">
+                      {c.unit}
+                    </span>
                   )}
                 </span>
                 {c.sub && <span className="text-subtle block truncate text-[12.5px]">{c.sub}</span>}
@@ -106,9 +126,11 @@ export async function TodayView({
               return (
                 <div key={m.key} data-testid={`week-${m.key}`}>
                   <dt className="text-subtle text-[13px]">{t(`week_${m.key}`)}</dt>
-                  <dd className="mt-0.5 font-mono text-[18px] leading-tight">
+                  <dd className="stat-num mt-1 text-[21px]">
                     {m.now === null ? '—' : nf.format(m.now)}
-                    <span className="text-subtle ml-1 font-sans text-[12.5px]">{t(`weekUnit_${m.key}`)}</span>
+                    <span className="text-subtle ml-1 text-[12.5px] font-normal tracking-normal">
+                      {t(`weekUnit_${m.key}`)}
+                    </span>
                   </dd>
                   <dd className="text-subtle text-[12.5px]">
                     {delta === null

@@ -8,6 +8,7 @@ import { trendChange, withTrend } from '@/lib/body/weight'
 import { readingFor } from '@/lib/today/reading'
 import { todayTip } from '@/lib/today/tip'
 import { weekOverview } from '@/lib/today/week'
+import { todayRings, trainingStreak, trainingWeek } from '@/lib/today/rings'
 
 export async function generateMetadata() {
   const t = await getTranslations('nav')
@@ -76,8 +77,15 @@ export default async function TodayPage() {
       .from('recovery_logs')
       .select('logged_on, steps, water_ml, resting_hr')
       .gte('logged_on', dayBefore(today, 13)),
+    // recent workout days for the streak (it can reach back past this week)
+    db
+      .from('workouts')
+      .select('started_at')
+      .gte('started_at', pragueMidnight(dayBefore(today, 60)).toISOString())
+      .order('started_at', { ascending: false })
+      .limit(500),
   ])
-  const [w, food, stack, taken, pain, sleep, rec, labs, goals, prefs, bw, sleep14, rec14] = loaded
+  const [w, food, stack, taken, pain, sleep, rec, labs, goals, prefs, bw, sleep14, rec14, recent] = loaded
   // a failed read must not look like "no data"
   const loadFailed = loaded.some((r: { error: unknown }) => r.error)
 
@@ -238,6 +246,23 @@ export default async function TodayPage() {
       reading={reading}
       today={today}
       week={weekOverview(sleep14.data ?? [], rec14.data ?? [], today)}
+      rings={todayRings({
+        workouts: workouts.length,
+        trainingDays,
+        kcal,
+        kcalTarget: tk?.kcal ?? null,
+        protein,
+        proteinTarget: tk?.proteinG ?? null,
+        steps: rc?.steps ?? null,
+      })}
+      trainingDays={trainingWeek(
+        workouts.map((x) => x.started_at),
+        today,
+      )}
+      streak={trainingStreak(
+        ((recent.data ?? []) as { started_at: string }[]).map((x) => x.started_at),
+        today,
+      )}
       locale={(await getLocale()) === 'en' ? 'en' : 'cs'}
       checkIn={{
         sleep_hours: sl?.duration_min ? Math.round((sl.duration_min / 60) * 10) / 10 : null,

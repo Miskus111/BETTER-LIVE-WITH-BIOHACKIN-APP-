@@ -5,12 +5,13 @@ import { usePathname } from 'next/navigation'
 import { useRef, useState } from 'react'
 import { useEscape } from '@/lib/dialog'
 import { useTranslations } from 'next-intl'
-import { BookOpen, LogOut, Menu, X } from 'lucide-react'
+import { BookOpen, Dumbbell, LogOut, Menu, X } from 'lucide-react'
 import { SECONDARY, TABS, type NavItem } from '@/lib/app-nav'
 import { cx } from '@/lib/format'
 import { Logo } from '@/components/layout/Logo'
 import { signOut } from '@/app/(auth)/actions'
 import { LanguageSwitch } from './LanguageSwitch'
+import { QuickAddButton, QuickAddSheet } from './QuickAdd'
 
 const active = (path: string, href: string) => path === href || path.startsWith(`${href}/`)
 
@@ -23,10 +24,10 @@ function SideLink({ item, path }: { item: NavItem; path: string }) {
       aria-current={on ? 'page' : undefined}
       className={cx(
         'flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] transition',
-        on ? 'bg-cyan/10 text-fg' : 'text-muted hover:text-fg hover:bg-white/[0.04]',
+        on ? 'bg-volt/10 text-fg font-semibold' : 'text-muted hover:text-fg hover:bg-white/[0.04]',
       )}
     >
-      <item.icon size={18} className={on ? 'text-cyan' : undefined} aria-hidden />
+      <item.icon size={18} className={on ? 'text-volt' : undefined} aria-hidden />
       {t(item.key)}
     </Link>
   )
@@ -36,12 +37,16 @@ function SideLink({ item, path }: { item: NavItem; path: string }) {
 export function Sidebar() {
   const path = usePathname()
   const t = useTranslations('common')
+  const tn = useTranslations('nav')
   return (
     <aside className="border-line bg-ink-2/60 sticky top-0 hidden h-svh w-64 shrink-0 flex-col border-r px-4 py-5 lg:flex">
       <Link href="/today" className="px-2" aria-label="BLWB — Better Live with Biohacking">
         <Logo />
       </Link>
-      <nav className="mt-8 flex flex-col gap-1" aria-label="App">
+      <Link href="/train/session" className="btn btn-primary mt-6 w-full">
+        <Dumbbell size={17} strokeWidth={2.4} aria-hidden /> {tn('quickWorkout')}
+      </Link>
+      <nav className="mt-6 flex flex-col gap-1" aria-label="App">
         {TABS.map((i) => (
           <SideLink key={i.href} item={i} path={path} />
         ))}
@@ -76,10 +81,18 @@ export function MobileNav() {
     setOpen(false)
     moreButton.current?.focus()
   }, open)
+  // the quick-add sheet: Escape closes it and puts the keyboard back on the + button
+  const [quick, setQuick] = useState(false)
+  const quickButton = useRef<HTMLButtonElement>(null)
+  useEscape(() => {
+    setQuick(false)
+    quickButton.current?.focus()
+  }, quick)
   const [menuPath, setMenuPath] = useState(path)
   if (menuPath !== path) {
     setMenuPath(path)
     setOpen(false)
+    setQuick(false)
   }
   return (
     <>
@@ -92,7 +105,10 @@ export function MobileNav() {
           <button
             type="button"
             ref={moreButton}
-            onClick={() => setOpen((o) => !o)}
+            onClick={() => {
+              setOpen((o) => !o)
+              setQuick(false)
+            }}
             aria-expanded={open}
             aria-controls="app-more"
             className="text-muted hover:text-fg flex items-center gap-1.5 rounded-full p-2 text-[14px]"
@@ -121,29 +137,54 @@ export function MobileNav() {
           </form>
         </div>
       )}
+      {quick && (
+        <>
+          {/* dimmed page behind the sheet; a tap on it closes the sheet (keyboard: Escape or the + button) */}
+          <div
+            aria-hidden
+            onClick={() => setQuick(false)}
+            className="fixed inset-0 z-30 bg-black/55 backdrop-blur-[2px] lg:hidden"
+          />
+          <QuickAddSheet />
+        </>
+      )}
       <nav
         aria-label="App"
         className="border-line bg-ink/90 fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
       >
-        {TABS.map((i) => {
-          const on = active(path, i.href)
-          return (
-            <Link
-              key={i.href}
-              href={i.href}
-              aria-current={on ? 'page' : undefined}
-              className={cx(
-                'flex flex-col items-center gap-1 py-2.5 text-[12px]',
-                on ? 'text-cyan' : 'text-muted',
-              )}
-            >
-              <i.icon size={21} aria-hidden />
-              {t(i.key)}
-            </Link>
-          )
-        })}
+        {TABS.slice(0, 2).map((i) => (
+          <Tab key={i.href} item={i} on={active(path, i.href)} />
+        ))}
+        <QuickAddButton
+          open={quick}
+          buttonRef={quickButton}
+          onToggle={() => {
+            setQuick((q) => !q)
+            setOpen(false)
+          }}
+        />
+        {TABS.slice(2).map((i) => (
+          <Tab key={i.href} item={i} on={active(path, i.href)} />
+        ))}
       </nav>
     </>
+  )
+}
+
+function Tab({ item, on }: { item: NavItem; on: boolean }) {
+  const t = useTranslations('nav')
+  return (
+    <Link
+      href={item.href}
+      aria-current={on ? 'page' : undefined}
+      className={cx(
+        'flex flex-col items-center gap-1 py-2.5 text-[12px]',
+        on ? 'text-volt font-semibold' : 'text-muted',
+      )}
+    >
+      <item.icon size={21} strokeWidth={on ? 2.4 : 2} aria-hidden />
+      {t(item.key)}
+    </Link>
   )
 }
 

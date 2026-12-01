@@ -63,7 +63,7 @@ export function PainFlow({ region }: { region: Region }) {
       <Link href="/mobility" className="link text-[14px]">
         ← {t('title')}
       </Link>
-      <h1 className="display mt-3 text-[40px]">{t(`regions.${region}`)}</h1>
+      <h1 className="display mt-3 text-[32px]">{t(`regions.${region}`)}</h1>
 
       {step === 'score' && (
         <section className="card mt-6 p-5">

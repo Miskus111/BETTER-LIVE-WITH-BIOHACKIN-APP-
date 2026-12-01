@@ -2,6 +2,11 @@
 
 ## Nevydáno
 
+- **Nový sportovní vzhled:** tučné nadpisy, energická limetková barva pro akce a aktivní záložky, výraznější
+  karty a čísla. Na obrazovce **Dnes** jsou nahoře **kruhy denních cílů** (tréninky v týdnu, kalorie, bílkoviny,
+  kroky), **tréninkový týden** po–ne s odškrtnutými dny a sérií dní v řadě a velké tlačítko **Začít trénink**.
+- **Tlačítko + uprostřed spodní lišty:** jedním klepnutím začít trénink, zapsat jídlo, zvážit se nebo vyplnit
+  denní check-in. Kouč se přesunul do nabídky Další; na počítači je „Začít trénink“ nahoře v postranním panelu.
 - **Laboratoř — vložený text:** zprávy s předponou vzorku („S_TSH“, „B_Hemoglobin“, „S-Fe“) se už čtou celé
   (dřív se většina řádků ztratila) a **feritin se už nesplete se železem**; rozmezí „(ref. 3,9–5,6)“ funguje.
 - **Hledání cviků** rozumí českým koncovkám a pořadí slov: „shyby“, „tlaky“, „dřepy“ i „dřep činka“ najdou

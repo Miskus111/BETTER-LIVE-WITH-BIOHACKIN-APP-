@@ -6,6 +6,7 @@ import { rankRoutines } from '@/lib/pain/routine-fit'
 import { ProfileSuggestions } from '@/components/supplements/ProfileSuggestions'
 import { profileSuggestions } from '@/lib/supplements/suggestions'
 import { TodayView } from '@/components/today/TodayView'
+import { todayRings, trainingWeek } from '@/lib/today/rings'
 import { readingFor } from '@/lib/today/reading'
 import { todayTip } from '@/lib/today/tip'
 import { getLocale, getTranslations } from 'next-intl/server'
@@ -338,6 +339,17 @@ export default async function Preview({
             sports: ['running'],
           })}
           today="2026-11-22"
+          rings={todayRings({
+            workouts: 1,
+            trainingDays: 3,
+            kcal: 640,
+            kcalTarget: 1900,
+            protein: 52,
+            proteinTarget: 140,
+            steps: 6400,
+          })}
+          trainingDays={trainingWeek(['2026-11-21T08:00:00Z'], '2026-11-22')}
+          streak={1}
           week={weekOverview(
             Array.from({ length: 12 }, (_, i) => ({
               night_of: dayDaysAgo(i + 1),

@@ -76,7 +76,7 @@ export default async function HistoryPage() {
 
   return (
     <div className="space-y-10">
-      <h1 className="display text-[44px]">{t('history')}</h1>
+      <h1 className="display text-[34px]">{t('history')}</h1>
       <LoadWarning failed={loadFailed} />
 
       <section>

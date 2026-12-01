@@ -12,7 +12,7 @@ export default function OnboardingError({ error, retry }: { error: unknown; retr
   }, [error])
   return (
     <div className="mx-auto max-w-xl py-16 text-center" role="alert">
-      <h1 className="display text-[40px]">{t('errorTitle')}</h1>
+      <h1 className="display text-[32px]">{t('errorTitle')}</h1>
       <p className="text-muted mt-3 text-[15px]">{t('errorBody')}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <button type="button" onClick={() => retry()} className="btn btn-primary">

@@ -45,7 +45,7 @@ export function TrainHome({
 
   return (
     <div>
-      <h1 className="display text-[44px] md:text-[56px]">{t('title')}</h1>
+      <h1 className="display text-[34px] md:text-[44px]">{t('title')}</h1>
       {finished && (
         <p
           className="border-bio/30 bg-bio/[0.06] mt-4 flex gap-2 rounded-xl border p-3 text-[14.5px]"

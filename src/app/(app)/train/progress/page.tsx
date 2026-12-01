@@ -39,7 +39,7 @@ export default async function ProgressPage() {
   if (!access.allowed)
     return (
       <div className="space-y-8">
-        <h1 className="display text-[44px] md:text-[56px]">{t('title')}</h1>
+        <h1 className="display text-[34px] md:text-[44px]">{t('title')}</h1>
         <Paywall feature="progress" />
       </div>
     )
@@ -100,7 +100,7 @@ export default async function ProgressPage() {
         >
           <ArrowLeft size={15} aria-hidden /> {t('back')}
         </Link>
-        <h1 className="display mt-2 text-[44px] md:text-[56px]">{t('title')}</h1>
+        <h1 className="display mt-2 text-[34px] md:text-[44px]">{t('title')}</h1>
         <LoadWarning failed={loadFailed} />
         <p className="text-muted mt-2 max-w-2xl text-[15px]">{t('intro')}</p>
       </div>

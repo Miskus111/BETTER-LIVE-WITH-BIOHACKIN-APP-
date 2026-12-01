@@ -51,7 +51,7 @@ export default async function MobilityPage() {
   return (
     <div className="space-y-12">
       <div>
-        <h1 className="display text-[44px] md:text-[56px]">{t('title')}</h1>
+        <h1 className="display text-[34px] md:text-[44px]">{t('title')}</h1>
         <LoadWarning failed={loadFailed} />
         <a
           href="#pain"

@@ -144,7 +144,7 @@ export function LoginForm({
 
   return (
     <div className="mx-auto max-w-md px-5 pt-10 pb-16">
-      <h1 className="display text-[46px]">
+      <h1 className="display text-[34px]">
         {mode === 'signin' ? t('title') : mode === 'signup' ? t('signupTitle') : t('resetTitle')}
       </h1>
       <p className="text-muted mt-2 text-[15px]">{mode === 'reset' ? t('resetSubtitle') : t('subtitle')}</p>

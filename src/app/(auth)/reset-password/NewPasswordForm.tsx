@@ -42,7 +42,7 @@ export function NewPasswordForm() {
 
   return (
     <div className="mx-auto max-w-md px-5 pt-10 pb-16">
-      <h1 className="display text-[46px]">{t('newPasswordTitle')}</h1>
+      <h1 className="display text-[34px]">{t('newPasswordTitle')}</h1>
       {status === 'saved' ? (
         <p className="mt-4 text-[16px]" role="status">
           {t('passwordSaved')}

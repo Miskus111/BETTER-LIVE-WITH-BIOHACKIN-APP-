@@ -36,7 +36,7 @@ export default async function CoachPage({ searchParams }: { searchParams: Promis
   const current = wanted && (conversations ?? []).some((x: Conversation) => x.id === wanted) ? wanted : null
   return (
     <div>
-      <h1 className="display mb-6 text-[44px] md:text-[56px]">{t('title')}</h1>
+      <h1 className="display mb-6 text-[34px] md:text-[44px]">{t('title')}</h1>
       <LoadWarning failed={loadFailed} />
       <CoachChat
         key={current ?? 'new'}

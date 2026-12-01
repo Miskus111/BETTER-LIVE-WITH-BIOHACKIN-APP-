@@ -113,7 +113,7 @@ export function OnboardingWizard({
         ))}
       </div>
 
-      <h1 className="display mt-6 text-[40px]">{t(`${step}.title`)}</h1>
+      <h1 className="display mt-6 text-[32px]">{t(`${step}.title`)}</h1>
 
       <div className="mt-6 grid gap-6" data-testid={`step-${step}`}>
         {step === 'about' && (

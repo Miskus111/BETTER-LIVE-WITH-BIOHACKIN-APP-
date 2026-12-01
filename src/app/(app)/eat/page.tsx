@@ -68,7 +68,7 @@ export default async function EatPage({ searchParams }: { searchParams: Promise<
           <p className="eyebrow">
             {t('diary')} · {t('today')}
           </p>
-          <h1 className="display mt-2 text-[44px] md:text-[56px]">{t('title')}</h1>
+          <h1 className="display mt-2 text-[34px] md:text-[44px]">{t('title')}</h1>
           <LoadWarning failed={loadFailed} />
         </div>
         <Link href="/potraviny" className="btn btn-ghost">

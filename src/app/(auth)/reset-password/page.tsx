@@ -22,7 +22,7 @@ export default async function ResetPasswordPage() {
   if (!user)
     return (
       <div className="mx-auto max-w-md px-5 pt-16 pb-16">
-        <h1 className="display text-[40px]">{t('resetTitle')}</h1>
+        <h1 className="display text-[32px]">{t('resetTitle')}</h1>
         <p className="mt-4 text-[16px]">{t('resetExpired')}</p>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link href="/login?mode=reset" className="btn btn-primary">

@@ -25,7 +25,7 @@ export default async function StorePage() {
       : NUTRIENTS[id].name
   return (
     <div>
-      <h1 className="display text-[44px] md:text-[56px]">{t('store')}</h1>
+      <h1 className="display text-[34px] md:text-[44px]">{t('store')}</h1>
       <p className="text-muted mt-2 max-w-2xl text-[15px]">
         {shop('intro')} {en && `${shop('czechShops')} `}
         <Link href="/jak-doporucujeme" className="link">

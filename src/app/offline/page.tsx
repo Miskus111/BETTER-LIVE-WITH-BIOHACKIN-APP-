@@ -9,7 +9,7 @@ export default async function OfflinePage() {
     <main className="mx-auto grid min-h-[70vh] max-w-md place-items-center px-6 text-center">
       <div>
         <WifiOff className="text-warn mx-auto" size={32} aria-hidden />
-        <h1 className="display mt-4 text-[36px]">{t('offlineTitle')}</h1>
+        <h1 className="display mt-4 text-[30px]">{t('offlineTitle')}</h1>
         <p className="text-muted mt-2 text-[15px]">{t('offlineBody')}</p>
         <a href="/train" className="btn btn-primary mt-6">
           {t('offlineTrain')}

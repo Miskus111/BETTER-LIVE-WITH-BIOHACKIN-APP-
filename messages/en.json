@@ -36,7 +36,17 @@
     "store": "Where to buy",
     "settings": "Settings",
     "more": "More",
-    "learn": "Body encyclopedia"
+    "learn": "Body encyclopedia",
+    "quickAdd": "Log",
+    "quickAddTitle": "What do you want to log?",
+    "quickWorkout": "Start workout",
+    "quickWorkoutHint": "Sets, weights, rest",
+    "quickFood": "Log food",
+    "quickFoodHint": "Calories and protein",
+    "quickWeight": "Weigh in",
+    "quickWeightHint": "Weight and girths",
+    "quickCheckin": "Daily check-in",
+    "quickCheckinHint": "Sleep, steps, water"
   },
   "setup": {
     "title": "Supabase isn't connected yet",
@@ -289,7 +299,23 @@
     "weekUnit_restingHr": "bpm",
     "weekDelta": "{d} vs last week",
     "weekNoCompare": "no entries last week",
-    "weekFewDays": "days logged: {n}"
+    "weekFewDays": "days logged: {n}",
+    "ringsTitle": "Today's goals",
+    "ring_train": "Workouts",
+    "ring_kcal": "Calories",
+    "ring_protein": "Protein",
+    "ring_steps": "Steps",
+    "ringUnit_train": "this week",
+    "ringUnit_kcal": "kcal",
+    "ringUnit_protein": "g",
+    "ringUnit_steps": "steps",
+    "ringNoTarget": "set a target in your profile",
+    "trainWeekTitle": "Training week",
+    "streak": "{n, plural, one {# day in a row} other {# days in a row}}",
+    "dayTrained": "workout",
+    "dayRest": "no workout",
+    "startWorkout": "Start workout",
+    "streakNone": "no streak yet"
   },
   "settings": {
     "title": "Settings",

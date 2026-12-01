@@ -29,7 +29,7 @@ export default async function SettingsPage({
   const { delete: del, consent, export: exp } = await searchParams
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="display text-[44px]">{t('title')}</h1>
+      <h1 className="display text-[34px]">{t('title')}</h1>
 
       <section className="card mt-6 p-5">
         <h2 className="eyebrow mb-3">{t('profile')}</h2>

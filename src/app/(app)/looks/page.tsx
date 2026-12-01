@@ -19,7 +19,7 @@ export default async function LooksPage() {
   }))
   return (
     <div>
-      <h1 className="display mb-4 text-[44px] md:text-[56px]">{t('title')}</h1>
+      <h1 className="display mb-4 text-[34px] md:text-[44px]">{t('title')}</h1>
       <LooksHabits habits={habits} />
     </div>
   )

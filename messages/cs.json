@@ -36,7 +36,17 @@
     "store": "Kde koupit",
     "settings": "Nastavení",
     "more": "Další",
-    "learn": "Encyklopedie těla"
+    "learn": "Encyklopedie těla",
+    "quickAdd": "Zapsat",
+    "quickAddTitle": "Co chcete zapsat?",
+    "quickWorkout": "Začít trénink",
+    "quickWorkoutHint": "Série, váhy, odpočinek",
+    "quickFood": "Zapsat jídlo",
+    "quickFoodHint": "Kalorie a bílkoviny",
+    "quickWeight": "Zvážit se",
+    "quickWeightHint": "Váha a obvody",
+    "quickCheckin": "Denní check-in",
+    "quickCheckinHint": "Spánek, kroky, voda"
   },
   "setup": {
     "title": "Supabase zatím není připojený",
@@ -289,7 +299,23 @@
     "weekUnit_restingHr": "tepů/min",
     "weekDelta": "{d} proti minulému týdnu",
     "weekNoCompare": "minulý týden bez záznamu",
-    "weekFewDays": "dní se záznamem: {n}"
+    "weekFewDays": "dní se záznamem: {n}",
+    "ringsTitle": "Dnešní cíle",
+    "ring_train": "Tréninky",
+    "ring_kcal": "Kalorie",
+    "ring_protein": "Bílkoviny",
+    "ring_steps": "Kroky",
+    "ringUnit_train": "tento týden",
+    "ringUnit_kcal": "kcal",
+    "ringUnit_protein": "g",
+    "ringUnit_steps": "kroků",
+    "ringNoTarget": "cíl doplníte v profilu",
+    "trainWeekTitle": "Tréninkový týden",
+    "streak": "{n, plural, one {# den v řadě} few {# dny v řadě} other {# dní v řadě}}",
+    "dayTrained": "trénink",
+    "dayRest": "bez tréninku",
+    "startWorkout": "Začít trénink",
+    "streakNone": "zatím bez série"
   },
   "settings": {
     "title": "Nastavení",

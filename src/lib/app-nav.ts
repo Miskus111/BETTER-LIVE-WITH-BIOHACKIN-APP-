@@ -30,17 +30,17 @@ export interface NavItem {
   icon: LucideIcon
 }
 
-/** Mobile bottom tab bar (5 items). */
+/** Mobile bottom tab bar: four tabs around the central quick-add button. */
 export const TABS: NavItem[] = [
   { href: '/today', key: 'today', icon: Sun },
   { href: '/train', key: 'train', icon: Dumbbell },
   { href: '/eat', key: 'eat', icon: Apple },
   { href: '/body', key: 'body', icon: PersonStanding },
-  { href: '/coach', key: 'coach', icon: Bot },
 ]
 
-/** Desktop sidebar: tabs + secondary modules. */
+/** Desktop sidebar: tabs + secondary modules (mobile: the More panel). */
 export const SECONDARY: NavItem[] = [
+  { href: '/coach', key: 'coach', icon: Bot },
   { href: '/labs', key: 'labs', icon: FlaskConical },
   { href: '/mobility', key: 'mobility', icon: Activity },
   { href: '/looks', key: 'looks', icon: Sparkles },

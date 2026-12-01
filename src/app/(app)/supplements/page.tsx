@@ -67,7 +67,7 @@ export default async function SupplementsPage() {
   })
   return (
     <div>
-      <h1 className="display mb-6 text-[44px] md:text-[56px]">{t('title')}</h1>
+      <h1 className="display mb-6 text-[34px] md:text-[44px]">{t('title')}</h1>
       <ProfileSuggestions suggestions={suggestions} />
       <StackTracker rows={rows} medications={prefs?.medications ?? null} loadFailed={loadFailed} />
     </div>

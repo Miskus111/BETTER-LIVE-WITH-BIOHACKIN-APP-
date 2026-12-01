@@ -10,7 +10,7 @@ export default async function SportPage() {
   const t = await getTranslations('train')
   return (
     <div>
-      <h1 className="display mb-6 text-[40px]">{t('sportTitle')}</h1>
+      <h1 className="display mb-6 text-[32px]">{t('sportTitle')}</h1>
       <SportForm />
     </div>
   )

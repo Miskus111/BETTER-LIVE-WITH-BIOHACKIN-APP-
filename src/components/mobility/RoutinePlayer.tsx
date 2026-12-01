@@ -44,7 +44,7 @@ export function RoutinePlayer({ routine }: { routine: Routine }) {
       <Link href="/mobility" className="link text-[14px]">
         ← {t('title')}
       </Link>
-      <h1 className="display mt-3 text-[38px]">{routine.name[locale]}</h1>
+      <h1 className="display mt-3 text-[30px]">{routine.name[locale]}</h1>
       <div className="mt-2 flex gap-1" aria-hidden>
         {routine.items.map((s, k) => (
           <span
