@@ -527,7 +527,10 @@
     "conflictDislike": "Nejíte: {what}",
     "conflictNote": "Podle vašeho profilu — rozhoduje etiketa výrobku.",
     "weekAverage": "Průměr za posledních 7 dní (bez dneška, {days, plural, one {# den} few {# dny} other {# dní}} se záznamem): {kcal} z {kcalTarget} kcal, bílkoviny {protein} z {proteinTarget} g.",
-    "sameAsYesterday": "Jako včera ({n})"
+    "sameAsYesterday": "Jako včera ({n})",
+    "kcalLeft": "kcal zbývá",
+    "kcalOver": "kcal navíc",
+    "kcalEaten": "Snědeno"
   },
   "supp": {
     "title": "Doplňky",

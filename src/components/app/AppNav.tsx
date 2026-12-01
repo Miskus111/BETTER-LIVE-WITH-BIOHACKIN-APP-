@@ -43,7 +43,7 @@ export function Sidebar() {
       <Link href="/today" className="px-2" aria-label="BLWB — Better Live with Biohacking">
         <Logo />
       </Link>
-      <Link href="/train/session" className="btn btn-primary mt-6 w-full">
+      <Link href="/train/session?new=1" className="btn btn-primary mt-6 w-full">
         <Dumbbell size={17} strokeWidth={2.4} aria-hidden /> {tn('quickWorkout')}
       </Link>
       <nav className="mt-6 flex flex-col gap-1" aria-label="App">

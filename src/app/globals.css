@@ -21,8 +21,8 @@
   --color-ember: #ff8a4c;
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  /* numbers and small labels: the same sans as the rest, with equal-width digits (set below) */
+  --font-mono: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
   --text-xs: 0.75rem; /* 12px minimum */
   --text-sm: 0.90625rem; /* 14.5px body minimum */
@@ -41,6 +41,9 @@
     font-size: 15px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+  }
+  .font-mono {
+    font-variant-numeric: tabular-nums;
   }
   ::selection {
     background: rgb(94 231 255 / 0.3);

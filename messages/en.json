@@ -527,7 +527,10 @@
     "conflictDislike": "You don't eat: {what}",
     "conflictNote": "From your profile — the product's label decides.",
     "weekAverage": "Average of the last 7 days (without today, {days, plural, one {# day} other {# days}} logged): {kcal} of {kcalTarget} kcal, protein {protein} of {proteinTarget} g.",
-    "sameAsYesterday": "Same as yesterday ({n})"
+    "sameAsYesterday": "Same as yesterday ({n})",
+    "kcalLeft": "kcal left",
+    "kcalOver": "kcal over",
+    "kcalEaten": "Eaten"
   },
   "supp": {
     "title": "Supplements",

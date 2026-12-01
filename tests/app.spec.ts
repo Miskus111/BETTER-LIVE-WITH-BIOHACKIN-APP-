@@ -637,3 +637,27 @@ test('supplements: each item shows the last 7 days as dots', async ({ page }) =>
   await expect(weeks.first()).toHaveAttribute('aria-label', /6 ze 7|6 of 7/)
   await expect(weeks.nth(1)).toHaveAttribute('aria-label', /2 ze 7|2 of 7/)
 })
+
+test('Start workout links (?new=1) open an empty workout; the session page alone still goes back', async ({
+  page,
+}) => {
+  await page.goto('/preview/session')
+  await expect(page).toHaveURL(/\/preview\/train$/)
+  await page.goto('/preview/session?new=1')
+  await expect(page.getByTestId('add-exercise')).toBeVisible()
+  // the flag is dropped, so a reload keeps this workout instead of starting another
+  await expect(page).toHaveURL(/\/preview\/session$/)
+})
+
+test('Today: goal rings, the training week and a start button; + opens the quick log', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/preview/today')
+  await expect(page.getByTestId('ring-kcal')).toContainText('640')
+  await expect(page.getByTestId('streak')).toContainText('1 den v řadě')
+  await expect(page.getByTestId('today-start-workout')).toHaveAttribute('href', '/train/session?new=1')
+  await page.getByTestId('quick-add').click()
+  await expect(page.getByTestId('quick-food')).toHaveAttribute('href', '/eat')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#quick-add')).toHaveCount(0)
+  await expect(page.getByTestId('quick-add')).toBeFocused()
+})

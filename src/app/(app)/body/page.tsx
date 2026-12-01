@@ -46,7 +46,7 @@ export default async function BodyPage() {
           <Link
             key={l.href}
             href={l.href}
-            className="card hover:border-cyan/40 flex items-center gap-3 p-4 transition"
+            className="card hover:border-volt/40 flex items-center gap-3 p-4 transition"
             data-testid={l.id}
           >
             <l.icon size={20} className="text-cyan shrink-0" aria-hidden />

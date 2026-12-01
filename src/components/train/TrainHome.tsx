@@ -90,24 +90,24 @@ export function TrainHome({
       <nav className="mt-6 grid grid-cols-3 gap-2 sm:gap-3" aria-label={t('library')}>
         <Link
           href="/train/exercises"
-          className="card hover:border-cyan/40 flex flex-col items-center gap-1.5 p-3 text-center text-[13.5px] sm:flex-row sm:gap-3 sm:p-4 sm:text-left sm:text-[15px]"
+          className="card hover:border-volt/40 flex flex-col items-center gap-1.5 p-3 text-center text-[13.5px] sm:flex-row sm:gap-3 sm:p-4 sm:text-left sm:text-[15px]"
         >
-          <BookOpen size={19} className="text-cyan" aria-hidden />
+          <BookOpen size={19} className="text-volt" aria-hidden />
           <span>
             {t('library')} <span className="text-subtle font-mono text-[12px]">({EXERCISES.length})</span>
           </span>
         </Link>
         <Link
           href="/train/history"
-          className="card hover:border-cyan/40 flex flex-col items-center gap-1.5 p-3 text-center text-[13.5px] sm:flex-row sm:gap-3 sm:p-4 sm:text-left sm:text-[15px]"
+          className="card hover:border-volt/40 flex flex-col items-center gap-1.5 p-3 text-center text-[13.5px] sm:flex-row sm:gap-3 sm:p-4 sm:text-left sm:text-[15px]"
         >
-          <History size={19} className="text-cyan" aria-hidden /> {t('history')}
+          <History size={19} className="text-volt" aria-hidden /> {t('history')}
         </Link>
         <Link
           href="/train/progress"
-          className="card hover:border-cyan/40 flex flex-col items-center gap-1.5 p-3 text-center text-[13.5px] sm:flex-row sm:gap-3 sm:p-4 sm:text-left sm:text-[15px]"
+          className="card hover:border-volt/40 flex flex-col items-center gap-1.5 p-3 text-center text-[13.5px] sm:flex-row sm:gap-3 sm:p-4 sm:text-left sm:text-[15px]"
         >
-          <LineChart size={19} className="text-cyan" aria-hidden />
+          <LineChart size={19} className="text-volt" aria-hidden />
           <span>
             {t('progress')} <ProBadge className="align-middle" />
           </span>
@@ -130,11 +130,11 @@ export function TrainHome({
                     start(tpl.name[locale], tpl.exercises)
                     router.push(`${base}/session`)
                   }}
-                  className="card hover:border-cyan/40 h-full w-full p-4 text-left transition disabled:opacity-50"
+                  className="card hover:border-volt/40 h-full w-full p-4 text-left transition disabled:opacity-50"
                 >
-                  <span className="block text-[15.5px] font-medium">{tpl.name[locale]}</span>
+                  <span className="block text-[16px] font-bold tracking-tight">{tpl.name[locale]}</span>
                   <span className="text-subtle mt-1 block text-[13px]">{tpl.description[locale]}</span>
-                  <span className="text-cyan mt-2 block font-mono text-[12px]">
+                  <span className="bg-volt/10 text-volt mt-3 inline-block rounded-full px-2.5 py-0.5 text-[12px] font-semibold">
                     {tpl.exercises.length} {t('exercises')}
                   </span>
                   {f.forSport && (

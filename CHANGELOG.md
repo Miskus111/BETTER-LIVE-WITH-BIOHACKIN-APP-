@@ -7,6 +7,9 @@
   kroky), **tréninkový týden** po–ne s odškrtnutými dny a sérií dní v řadě a velké tlačítko **Začít trénink**.
 - **Tlačítko + uprostřed spodní lišty:** jedním klepnutím začít trénink, zapsat jídlo, zvážit se nebo vyplnit
   denní check-in. Kouč se přesunul do nabídky Další; na počítači je „Začít trénink“ nahoře v postranním panelu.
+- **Jídlo:** nahoře kruh se zbývajícími kaloriemi na dnešek a barevné pruhy bílkovin, sacharidů, tuků a vlákniny.
+- **Zápis tréninku:** čas, objem a hotové série jako velké ukazatele; dokončená série svítí limetkově.
+- **Čísla v celé aplikaci** jedním sportovním písmem se stejně širokými číslicemi; aplikace stahuje o dvě písma méně.
 - **Laboratoř — vložený text:** zprávy s předponou vzorku („S_TSH“, „B_Hemoglobin“, „S-Fe“) se už čtou celé
   (dřív se většina řádků ztratila) a **feritin se už nesplete se železem**; rozmezí „(ref. 3,9–5,6)“ funguje.
 - **Hledání cviků** rozumí českým koncovkám a pořadí slov: „shyby“, „tlaky“, „dřepy“ i „dřep činka“ najdou

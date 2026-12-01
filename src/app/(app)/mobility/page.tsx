@@ -55,7 +55,7 @@ export default async function MobilityPage() {
         <LoadWarning failed={loadFailed} />
         <a
           href="#pain"
-          className="card hover:border-cyan/40 mt-5 flex items-center gap-3 p-4 text-[15px] transition"
+          className="card hover:border-volt/40 mt-5 flex items-center gap-3 p-4 text-[15px] transition"
         >
           <HeartPulse size={20} className="text-warn shrink-0" aria-hidden />
           <span className="flex-1">{t('painJump')}</span>

@@ -164,9 +164,9 @@ export async function TrainingWeek({
         })}
       </ol>
       <Link
-        href="/train/session"
+        href="/train/session?new=1"
         className="btn btn-primary mt-5 w-full py-3 text-[15.5px]"
-        data-testid="start-workout"
+        data-testid="today-start-workout"
       >
         <Dumbbell size={18} strokeWidth={2.4} aria-hidden /> {t('startWorkout')}
       </Link>

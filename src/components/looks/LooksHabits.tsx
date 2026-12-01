@@ -82,7 +82,7 @@ export function LooksHabits({ habits }: { habits: Habit[] }) {
                 onClick={() => toggle(h.id)}
                 className={cx(
                   'card flex w-full gap-4 p-4 text-left transition',
-                  on ? 'border-bio/50 bg-bio/[0.05]' : 'hover:border-cyan/40',
+                  on ? 'border-bio/50 bg-bio/[0.05]' : 'hover:border-volt/40',
                 )}
                 data-testid={`habit-${h.id}`}
               >

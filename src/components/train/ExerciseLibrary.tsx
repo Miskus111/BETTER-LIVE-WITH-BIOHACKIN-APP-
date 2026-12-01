@@ -72,7 +72,7 @@ export function ExerciseLibrary() {
           <li key={e.slug}>
             <Link
               href={`/train/exercises/${e.slug}`}
-              className="card hover:border-cyan/40 flex h-full flex-col p-3.5 transition"
+              className="card hover:border-volt/40 flex h-full flex-col p-3.5 transition"
             >
               <span className="text-[15px] font-medium">{e.name[locale]}</span>
               <span className="text-subtle mt-0.5 text-[12.5px]">

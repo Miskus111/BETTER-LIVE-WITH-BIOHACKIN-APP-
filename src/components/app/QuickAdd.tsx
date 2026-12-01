@@ -12,7 +12,7 @@ export const QUICK_ADD: {
   icon: LucideIcon
   tone: string
 }[] = [
-  { href: '/train/session', key: 'Workout', icon: Dumbbell, tone: 'bg-volt text-[#0c1400]' },
+  { href: '/train/session?new=1', key: 'Workout', icon: Dumbbell, tone: 'bg-volt text-[#0c1400]' },
   { href: '/eat', key: 'Food', icon: Apple, tone: 'bg-ember text-[#1d0a00]' },
   { href: '/body/weight', key: 'Weight', icon: Scale, tone: 'bg-cyan text-[#031016]' },
   { href: '/today#checkin', key: 'Checkin', icon: HeartPulse, tone: 'bg-bio text-[#081200]' },

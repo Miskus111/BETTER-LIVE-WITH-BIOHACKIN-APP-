@@ -87,7 +87,7 @@ export async function TodayView({
           <li key={c.label}>
             <Link
               href={c.href}
-              className="card hover:border-cyan/40 flex h-full flex-col gap-3 p-4 transition"
+              className="card hover:border-volt/40 flex h-full flex-col gap-3 p-4 transition"
             >
               <c.icon
                 size={20}
@@ -157,7 +157,7 @@ export async function TodayView({
             <li key={g.slug}>
               <Link
                 href={`/jak-funguje-telo/${g.slug}`}
-                className="card hover:border-cyan/40 flex h-full flex-col gap-1.5 p-4 transition"
+                className="card hover:border-volt/40 flex h-full flex-col gap-1.5 p-4 transition"
               >
                 <span className="text-[15.5px] font-medium">{g.title}</span>
                 <span className="text-muted line-clamp-2 text-[13.5px]">{g.hook}</span>

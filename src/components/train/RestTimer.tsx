@@ -42,9 +42,9 @@ export function RestTimer() {
     <div
       role="timer"
       aria-live="polite"
-      className="border-cyan/40 bg-ink-3/95 fixed inset-x-4 bottom-24 z-40 mx-auto flex max-w-md items-center gap-3 rounded-2xl border p-3 shadow-2xl backdrop-blur lg:bottom-6"
+      className="border-volt/40 bg-ink-3/95 fixed inset-x-4 bottom-24 z-40 mx-auto flex max-w-md items-center gap-3 rounded-2xl border p-3 shadow-2xl backdrop-blur lg:bottom-6"
     >
-      <Timer size={20} className="text-cyan shrink-0" aria-hidden />
+      <Timer size={20} className="text-volt shrink-0" aria-hidden />
       <span className="font-mono text-[22px] tabular-nums">{left > 0 ? fmt(left) : t('restDone')}</span>
       <div className="ml-auto flex items-center gap-1">
         <button

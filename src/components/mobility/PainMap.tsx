@@ -56,13 +56,7 @@ export function PainMap({
               />
               <circle cx={p.x} cy={p.y} r={8} fill={hot ? '#ff7d8b' : '#5ee7ff'} />
               {score !== undefined && (
-                <text
-                  x={p.x + 30}
-                  y={p.y + 6}
-                  fontSize={22}
-                  fill="#eef3f7"
-                  fontFamily="var(--font-geist-mono)"
-                >
+                <text x={p.x + 30} y={p.y + 6} fontSize={22} fill="#eef3f7" fontFamily="var(--font-geist)">
                   {score}
                 </text>
               )}
@@ -77,7 +71,7 @@ export function PainMap({
             <li key={p.region}>
               <Link
                 href={`/mobility/pain/${p.region}`}
-                className="card hover:border-cyan/40 flex items-center justify-between p-3 text-[14.5px]"
+                className="card hover:border-volt/40 flex items-center justify-between p-3 text-[14.5px]"
               >
                 {t(`regions.${p.region}`)}
                 <span className="flex items-center gap-2">

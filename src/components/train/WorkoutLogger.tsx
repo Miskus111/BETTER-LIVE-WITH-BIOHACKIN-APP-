@@ -92,8 +92,16 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
   }, [s.active])
 
   useEffect(() => {
-    if (hydrated && !s.active && !savedOffline) router.replace(home)
-  }, [hydrated, s.active, router, home, savedOffline])
+    if (!hydrated || s.active || savedOffline) return
+    // "Start workout" links from Today, the + menu and the sidebar open ?new=1: start an empty workout here
+    // (once: the flag is dropped from the address, so reload or Back doesn't start another one)
+    if (new URLSearchParams(window.location.search).get('new') === '1') {
+      s.start()
+      window.history.replaceState(null, '', window.location.pathname)
+      return
+    }
+    router.replace(home)
+  }, [hydrated, s, router, home, savedOffline])
 
   if (savedOffline) {
     const pending = s.queue.filter((w) => !w.synced).length
@@ -149,30 +157,43 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
           value={a.name}
           placeholder={t('defaultName')}
           onChange={(e) => s.rename(e.target.value)}
-          className="display focus:border-cyan min-w-0 flex-1 border-b border-transparent bg-transparent text-[34px] outline-none placeholder:text-white/40"
+          className="display focus:border-volt min-w-0 flex-1 border-b border-transparent bg-transparent text-[34px] outline-none placeholder:text-white/40"
         />
         <button type="button" onClick={finish} className="btn btn-primary" data-testid="finish-workout">
           <Check size={16} aria-hidden /> {t('finish')}
         </button>
       </div>
-      <div className="text-muted mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[13px]">
-        <span>
-          {t('elapsed')} {elapsed}
-        </span>
-        <span>
-          {t('volume')} {dec(lb ? toLb(stats.volume) : stats.volume)} {s.units}
-        </span>
-        <span>
-          {t('setsDone')} {stats.done}
-        </span>
-        <div className="border-line ml-auto inline-flex rounded-full border p-0.5">
+      <dl className="mt-4 grid grid-cols-3 gap-2" data-testid="session-stats">
+        {(
+          [
+            [t('elapsed'), elapsed, ''],
+            [t('volume'), dec(lb ? toLb(stats.volume) : stats.volume), s.units],
+            [t('setsDone'), String(stats.done), ''],
+          ] as const
+        ).map(([label, value, unit]) => (
+          <div key={label} className="card px-3 py-2.5">
+            <dt className="text-subtle truncate text-[12px]">{label}</dt>
+            <dd className="stat-num mt-1 truncate text-[20px]">
+              {value}
+              {unit && (
+                <span className="text-subtle ml-1 text-[12px] font-normal tracking-normal">{unit}</span>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-2 flex justify-end">
+        <div className="border-line inline-flex rounded-full border p-0.5 text-[13px]">
           {(['kg', 'lb'] as const).map((u) => (
             <button
               key={u}
               type="button"
               aria-pressed={s.units === u}
               onClick={() => s.setUnits(u)}
-              className={cx('rounded-full px-2.5 py-0.5', s.units === u ? 'bg-cyan text-ink' : '')}
+              className={cx(
+                'rounded-full px-2.5 py-0.5',
+                s.units === u ? 'bg-volt font-semibold text-[#0c1400]' : '',
+              )}
             >
               {u}
             </button>
@@ -254,7 +275,7 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
                     const isRecord = recordFlags[e.id]?.has(x.id)
                     const working = e.sets.slice(0, i + 1).filter((y) => y.type !== 'warmup').length
                     return (
-                      <tr key={x.id} className={cx(x.done && 'bg-bio/[0.06]')}>
+                      <tr key={x.id} className={cx(x.done && 'bg-volt/[0.07]')}>
                         <td className="py-1">
                           {/* the closed select shows only the set mark (1, W, D, F); the full name is in the list */}
                           <span className="relative grid h-9 w-10 place-items-center rounded-lg font-mono text-[14px] hover:bg-white/[0.04]">
@@ -316,7 +337,7 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
                             onClick={() => complete(e, x)}
                             className={cx(
                               'grid h-9 w-9 place-items-center rounded-lg border',
-                              x.done ? 'border-bio bg-bio text-ink' : 'border-line text-subtle',
+                              x.done ? 'border-volt bg-volt text-[#0c1400]' : 'border-line text-subtle',
                             )}
                             data-testid="set-done"
                           >

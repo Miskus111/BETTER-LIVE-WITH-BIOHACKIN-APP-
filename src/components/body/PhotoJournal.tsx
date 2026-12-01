@@ -129,7 +129,7 @@ export function PhotoJournal({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="border-line hover:border-cyan/40 grid aspect-[3/4] w-full place-items-center overflow-hidden rounded-2xl border border-dashed transition sm:w-[180px]"
+            className="border-line hover:border-volt/40 grid aspect-[3/4] w-full place-items-center overflow-hidden rounded-2xl border border-dashed transition sm:w-[180px]"
             aria-label={t('pick')}
           >
             {preview ? (

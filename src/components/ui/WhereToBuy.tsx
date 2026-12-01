@@ -42,7 +42,7 @@ export function WhereToBuy({
               target="_blank"
               rel="sponsored noopener noreferrer"
               data-retailer={l.retailer}
-              className="group border-line hover:border-cyan/40 flex h-full items-center gap-3 rounded-xl border bg-white/[0.02] px-3 py-2.5 transition hover:bg-white/[0.04]"
+              className="group border-line hover:border-volt/40 flex h-full items-center gap-3 rounded-xl border bg-white/[0.02] px-3 py-2.5 transition hover:bg-white/[0.04]"
             >
               <span
                 className={cx(

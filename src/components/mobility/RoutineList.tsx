@@ -15,7 +15,7 @@ export async function RoutineList({ routines, forYou }: { routines: Routine[]; f
           <li key={r.id} data-testid={`routine-${r.id}`}>
             <Link
               href={`/mobility/routine/${r.id}`}
-              className="card hover:border-cyan/40 flex h-full items-center justify-between gap-3 p-4"
+              className="card hover:border-volt/40 flex h-full items-center justify-between gap-3 p-4"
             >
               <span>
                 <span className="block text-[15.5px] font-medium">{r.name[locale]}</span>
