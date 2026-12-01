@@ -2,6 +2,14 @@
 
 ## Nevydáno
 
+- **Tělo jako přehled:** karta s aktuální váhou (7denní trend) velkým číslem, křivkou za posledních 30 dní,
+  změnou za 30 dní, tempem za týden a datem posledního vážení; vedle počet fotek pokroku a datum poslední.
+  Bez dat karty nabídnou první vážení a první fotku.
+- **Váha:** ukazatele (aktuálně, za 30 dní, tempo, od začátku) jsou nahoře nad formulářem, trend v grafu
+  a přepínač období jsou limetkové, čísla výraznější.
+- **Shrnutí po tréninku:** po Dokončit ukáže stránka Trénink čas, objem, hotové série a počet cviků. Opraveno: po Dokončit se
+  čekalo na nahrání tréninku (na pomalém připojení prázdná stránka) a hláška „Trénink uložen“ se často vůbec
+  neukázala; teď se přejde hned a nahrání proběhne na stránce Trénink.
 - **Nový sportovní vzhled:** tučné nadpisy, energická limetková barva pro akce a aktivní záložky, výraznější
   karty a čísla. Na obrazovce **Dnes** jsou nahoře **kruhy denních cílů** (tréninky v týdnu, kalorie, bílkoviny,
   kroky), **tréninkový týden** po–ne s odškrtnutými dny a sérií dní v řadě a velké tlačítko **Začít trénink**.

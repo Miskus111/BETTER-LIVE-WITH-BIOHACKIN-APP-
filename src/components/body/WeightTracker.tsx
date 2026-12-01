@@ -21,7 +21,7 @@ const TrendChart = dynamic(() => import('./WeightCharts').then((m) => m.TrendCha
 const WaistChart = dynamic(() => import('./WeightCharts').then((m) => m.WaistChart), { ssr: false })
 import { cx } from '@/lib/format'
 
-const TREND = '#5ee7ff'
+const TREND = '#c6f432'
 const DAILY = '#7f8e9c'
 
 export interface MeasurementRow {
@@ -126,6 +126,14 @@ export function WeightTracker({
 
   return (
     <div className="space-y-10">
+      {all.length > 0 && (
+        <dl data-testid="weight-stats" className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+          <Stat label={t('current')} value={`${nf.format(last.trend)} kg`} />
+          <Stat label={t('change30')} value={signed(ch30, 'kg')} tone={tone(ch30)} dir={dir(ch30)} />
+          <Stat label={t('perWeek')} value={signed(rate, 'kg')} tone={tone(rate)} dir={dir(rate)} />
+          <Stat label={t('sinceStart')} value={signed(total, 'kg')} tone={tone(total)} dir={dir(total)} />
+        </dl>
+      )}
       <form
         className="card p-5"
         data-testid="weight-form"
@@ -164,7 +172,7 @@ export function WeightTracker({
           })
         }}
       >
-        <h2 className="text-[17px] font-medium">{t('logTitle')}</h2>
+        <h2 className="text-[17px] font-semibold">{t('logTitle')}</h2>
         <p className="text-muted mt-1 text-[14px]">{t('logHint')}</p>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           <label className="text-[13.5px]">
@@ -228,15 +236,6 @@ export function WeightTracker({
         </div>
       </form>
 
-      {all.length > 0 && (
-        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
-          <Stat label={t('current')} value={`${nf.format(last.trend)} kg`} />
-          <Stat label={t('change30')} value={signed(ch30, 'kg')} tone={tone(ch30)} dir={dir(ch30)} />
-          <Stat label={t('perWeek')} value={signed(rate, 'kg')} tone={tone(rate)} dir={dir(rate)} />
-          <Stat label={t('sinceStart')} value={signed(total, 'kg')} tone={tone(total)} dir={dir(total)} />
-        </dl>
-      )}
-
       <section aria-labelledby="w-chart">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -256,7 +255,10 @@ export function WeightTracker({
                 type="button"
                 aria-pressed={range === r}
                 onClick={() => setRange(r)}
-                className={cx('rounded-full px-3 py-1', range === r ? 'bg-cyan text-ink' : 'text-muted')}
+                className={cx(
+                  'rounded-full px-3 py-1',
+                  range === r ? 'bg-volt font-semibold text-[#0c1400]' : 'text-muted',
+                )}
               >
                 {t(`range_${r}`)}
               </button>

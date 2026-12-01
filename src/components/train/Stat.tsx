@@ -18,7 +18,7 @@ export function Stat({
   return (
     <div className="card p-3 sm:p-4">
       <dt className="text-subtle text-[12.5px]">{label}</dt>
-      <dd className="mt-0.5 font-mono text-[17px]">
+      <dd className="stat-num mt-0.5 text-[19px]">
         {dir && (
           <span
             aria-hidden

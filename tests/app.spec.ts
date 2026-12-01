@@ -219,6 +219,17 @@ test('body tab: own data stays in the app, the body map opens on the website', a
   await expect(page.getByTestId('photos-link')).toHaveAttribute('href', '/body/photos')
   await expect(page.getByTestId('body-map-link')).toHaveAttribute('href', /^https:\/\/[^/]+\/$/)
   await expect(page.getByTestId('body-map-link')).toContainText('Mapa těla')
+  // the weight card leads with the trend weight and a sparkline, the photo card with the count
+  await expect(page.getByTestId('body-weight')).toContainText(/^\d{2},\d\s*kg$/)
+  await expect(page.getByTestId('body-spark')).toBeVisible()
+  await expect(page.getByTestId('body-photos')).toHaveText('2')
+})
+
+test('body tab without data invites the first weigh-in and photo', async ({ page }) => {
+  await page.goto('/preview/body-empty')
+  await expect(page.getByTestId('weight-link')).toContainText('Zapsat váhu')
+  await expect(page.getByTestId('photos-link')).toContainText('Přidat fotku')
+  await expect(page.getByTestId('body-spark')).toHaveCount(0)
 })
 
 test.describe('abroad (browser in New York time)', () => {
@@ -687,4 +698,9 @@ test('Start workout during a running one resumes it, and finishing it does not s
   await expect(page).toHaveURL(/\/preview\/train/)
   // the flag left in the address used to start an empty workout right after Finish
   await expect(page.getByTestId('resume-workout')).toHaveCount(0)
+  // the finished card sums the workout up: 80 kg × 8 = 640 kg in one set of one exercise
+  const summary = page.getByTestId('workout-summary')
+  await expect(summary).toContainText('640')
+  await expect(summary).toContainText(/Hotových sérií\s*1/)
+  await expect(summary).toContainText(/Cviky\s*1/)
 })

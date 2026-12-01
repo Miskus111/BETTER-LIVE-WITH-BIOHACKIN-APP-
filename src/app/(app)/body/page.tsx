@@ -1,65 +1,47 @@
-import Link from '@/components/ui/Link'
 import { getTranslations } from 'next-intl/server'
-import { ArrowRight, Camera, ExternalLink, Scale } from 'lucide-react'
-import { ProBadge } from '@/components/app/ProBadge'
-import { webUrl } from '@/lib/web'
+import { LoadWarning } from '@/components/app/LoadWarning'
+import { BodyHub } from '@/components/body/BodyHub'
+import { requireAppUser } from '@/lib/auth'
+import { bodySummary } from '@/lib/body/summary'
+
+type Db = { from: (t: string) => any } // eslint-disable-line @typescript-eslint/no-explicit-any
 
 export async function generateMetadata() {
   const t = await getTranslations('nav')
   return { title: t('body') }
 }
 
-/** Body tab: the user's own body data. The interactive anatomy (organs, nutrients) is educational and lives on the website. */
+/** Body tab: the user's own body data at a glance. The interactive anatomy is educational and lives on the website. */
 export default async function BodyPage() {
-  const t = await getTranslations('nav')
-  const w = await getTranslations('weight')
-  const ph = await getTranslations('photos')
-  const links = [
-    {
-      href: '/body/weight',
-      icon: Scale,
-      title: w('bodyLink'),
-      hint: w('bodyLinkHint'),
-      id: 'weight-link',
-      pro: false,
-    },
-    {
-      href: '/body/photos',
-      icon: Camera,
-      title: ph('bodyLink'),
-      hint: ph('bodyLinkHint'),
-      id: 'photos-link',
-    },
-    {
-      href: webUrl('/'),
-      icon: ExternalLink,
-      title: t('bodyMap'),
-      hint: t('bodyMapHint'),
-      id: 'body-map-link',
-    },
-  ]
+  const s = await requireAppUser()
+  const db = s.supabase as unknown as Db
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' })
+  const since = new Date(Date.parse(`${today}T00:00:00Z`) - 75 * 864e5).toISOString().slice(0, 10)
+  const loaded = await Promise.all([
+    // 75 days cover the 30-day change (with its half-window fallback) and the 4-week rate
+    db
+      .from('body_measurements')
+      .select('measured_at, weight_kg')
+      .gte('measured_at', since)
+      .not('weight_kg', 'is', null)
+      .order('measured_at', { ascending: false }) // newest first: a limit must never drop the latest weigh-ins
+      .limit(500),
+    db.from('progress_photos').select('taken_at').order('taken_at', { ascending: false }).limit(1000),
+  ])
+  const [{ data: rows }, { data: photos }] = loaded
+  const loadFailed = loaded.some((r: { error: unknown }) => r.error)
+  const summary = bodySummary(
+    (rows ?? []).map((r: { measured_at: string; weight_kg: number }) => ({
+      date: r.measured_at,
+      weightKg: Number(r.weight_kg),
+    })),
+    (photos ?? []).map((p: { taken_at: string }) => p.taken_at),
+    today,
+  )
   return (
-    <div className="-mx-4 md:-mx-8">
-      <h1 className="sr-only">{t('body')}</h1>
-      <div className="grid gap-3 px-4 pt-1 pb-3 sm:grid-cols-2 md:px-8 lg:grid-cols-3">
-        {links.map((l) => (
-          <Link
-            key={l.href}
-            href={l.href}
-            className="card hover:border-volt/40 flex items-center gap-3 p-4 transition"
-            data-testid={l.id}
-          >
-            <l.icon size={20} className="text-cyan shrink-0" aria-hidden />
-            <span className="flex-1">
-              <span className="block text-[15px] font-medium">
-                {l.title} {l.pro && <ProBadge className="ml-1 align-middle" />}
-              </span>
-              <span className="text-subtle block text-[13px]">{l.hint}</span>
-            </span>
-            <ArrowRight size={17} className="text-cyan" aria-hidden />
-          </Link>
-        ))}
-      </div>
-    </div>
+    <>
+      <LoadWarning failed={loadFailed} />
+      <BodyHub summary={summary} />
+    </>
   )
 }

@@ -21,7 +21,8 @@ import { PILLARS } from '@/data/looksmaxing'
 import { CoachChat } from '@/components/coach/CoachChat'
 import { LabsClient } from '@/components/labs/LabsClient'
 import { notFound } from 'next/navigation'
-import BodyPage from '@/app/(app)/body/page'
+import { BodyHub } from '@/components/body/BodyHub'
+import { bodySummary } from '@/lib/body/summary'
 import StorePage from '@/app/(app)/store/page'
 import { foodById } from '@/data/foods'
 import { TrainHome } from '@/components/train/TrainHome'
@@ -47,17 +48,18 @@ export default async function Preview({
   searchParams,
 }: {
   params: Promise<{ screen: string }>
-  searchParams: Promise<{ add?: string }>
+  searchParams: Promise<{ add?: string; finished?: string }>
 }) {
   if (process.env.ENABLE_PREVIEW !== '1') notFound()
   const { screen } = await params
   // same ?add=<food id> deep link as /eat, so the prefilled diary can be tested without a login
-  const addFood = foodById((await searchParams).add ?? '')
+  const sp = await searchParams
+  const addFood = foodById(sp.add ?? '')
   switch (screen) {
     case 'train':
       return (
         <TrainHome
-          finished={false}
+          finished={sp.finished === '1'}
           base="/preview"
           // sample profile: a runner training at home without equipment
           fit={rankTemplates(TEMPLATES, { equipment: ['none'], sports: ['running'] })}
@@ -179,9 +181,15 @@ export default async function Preview({
     }
     case 'store':
       return <StorePage />
-    case 'body':
-      // the real page: it shows only links (own data in the app, the body map on the website)
-      return <BodyPage />
+    case 'body': {
+      const weighIns = Array.from({ length: 40 }, (_, i) => ({
+        date: dayDaysAgo(39 - i),
+        weightKg: Math.round((84 - i * 0.05 + ((i * 7) % 5) * 0.2) * 10) / 10,
+      }))
+      return <BodyHub summary={bodySummary(weighIns, ['2026-09-14', '2026-11-16'], dayDaysAgo(0))} />
+    }
+    case 'body-empty':
+      return <BodyHub summary={bodySummary([], [], dayDaysAgo(0))} />
     case 'paywall':
       return <Paywall feature="photos" />
     case 'looks':

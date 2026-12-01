@@ -14,7 +14,7 @@ import {
 import type { TrendPoint } from '@/lib/body/weight'
 
 /** The weight page's charts, in their own file so the chart library loads after the page (see WeightTracker). */
-const TREND = '#5ee7ff'
+const TREND = '#c6f432'
 const DAILY = '#7f8e9c'
 const AXIS = '#7f8e9c'
 const GRID = 'rgba(255,255,255,0.06)'

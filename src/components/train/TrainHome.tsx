@@ -12,6 +12,8 @@ import { EXERCISES } from '@/data/exercises'
 import { TEMPLATES } from '@/data/exercises/templates'
 import { ProBadge } from '@/components/app/ProBadge'
 import type { TemplateFit } from '@/lib/train/template-fit'
+import { lastFinished, workoutSummary } from '@/lib/train/summary'
+import { toLb } from '@/lib/train/strength'
 
 export function TrainHome({
   finished,
@@ -27,7 +29,7 @@ export function TrainHome({
   const locale = useLocale() === 'en' ? 'en' : 'cs'
   const router = useRouter()
   const hydrated = useHydrated()
-  const { active, queue, start } = useSession()
+  const { active, queue, start, units } = useSession()
   const [syncMsg, setSyncMsg] = useState<string | null>(null)
 
   // retry pending uploads on load and whenever the device comes back online
@@ -42,18 +44,12 @@ export function TrainHome({
   }, [t])
 
   const pending = hydrated ? queue.filter((w) => !w.synced) : []
+  const done = hydrated ? lastFinished(queue) : null
 
   return (
     <div>
       <h1 className="display text-[34px] md:text-[44px]">{t('title')}</h1>
-      {finished && (
-        <p
-          className="border-bio/30 bg-bio/[0.06] mt-4 flex gap-2 rounded-xl border p-3 text-[14.5px]"
-          role="status"
-        >
-          <CheckCircle2 size={17} className="text-bio mt-0.5 shrink-0" aria-hidden /> {t('saved')}
-        </p>
-      )}
+      {finished && <FinishedCard summary={done ? workoutSummary(done) : null} lb={units === 'lb'} />}
       {pending.length > 0 && (
         <p
           className="border-warn/30 bg-warn/[0.06] mt-4 flex gap-2 rounded-xl border p-3 text-[14.5px]"
@@ -152,5 +148,48 @@ export function TrainHome({
         </ul>
       </section>
     </div>
+  )
+}
+
+/** After Finish: the saved message, with the workout's time, volume, sets and exercises as big numbers. */
+function FinishedCard({ summary, lb }: { summary: ReturnType<typeof workoutSummary> | null; lb: boolean }) {
+  const t = useTranslations('train')
+  const locale = useLocale() === 'en' ? 'en' : 'cs-CZ'
+  const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 })
+  return (
+    <section
+      className="border-volt/40 bg-volt/[0.06] mt-4 rounded-3xl border p-4"
+      role="status"
+      data-testid="workout-finished"
+    >
+      <p className="flex items-center gap-2 text-[15px] font-semibold">
+        <CheckCircle2 size={18} className="text-volt shrink-0" aria-hidden /> {t('saved')}
+      </p>
+      {summary && (
+        <>
+          {summary.name && <p className="text-muted mt-1 text-[14px]">{summary.name}</p>}
+          <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="workout-summary">
+            {(
+              [
+                [t('summaryTime'), nf.format(summary.minutes), 'min'],
+                [t('volume'), nf.format(lb ? toLb(summary.volumeKg) : summary.volumeKg), lb ? 'lb' : 'kg'],
+                [t('setsDone'), String(summary.sets), ''],
+                [t('summaryExercises'), String(summary.exercises), ''],
+              ] as const
+            ).map(([label, value, unit]) => (
+              <div key={label} className="card px-3 py-2.5">
+                <dt className="text-subtle truncate text-[12px]">{label}</dt>
+                <dd className="stat-num mt-1 truncate text-[22px]">
+                  {value}
+                  {unit && (
+                    <span className="text-subtle ml-1 text-[12px] font-normal tracking-normal">{unit}</span>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
+    </section>
   )
 }

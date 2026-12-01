@@ -422,7 +422,9 @@
     "formInvalid": "Please check the form: duration 1–1440 min (whole minutes), distance 0–1000 km, average heart rate 30–230.",
     "forYourSport": "For your sport",
     "templateFit": "{n} of {total} exercises work with your equipment",
-    "sessionTitle": "Workout in progress"
+    "sessionTitle": "Workout in progress",
+    "summaryTime": "Time",
+    "summaryExercises": "Exercises"
   },
   "muscles": {
     "chest": "Chest",
@@ -960,5 +962,19 @@
     "topic_collagen": "Collagen",
     "topic_fish": "Fish",
     "czechShops": "The shops and product descriptions are Czech."
+  },
+  "bodyHub": {
+    "weightTitle": "Weight (trend)",
+    "noWeight": "No weigh-ins yet",
+    "logWeight": "Log weight",
+    "change30": "30 days",
+    "perWeek": "Per week",
+    "lastWeighIn": "Last weigh-in",
+    "photosTitle": "Progress photos",
+    "photoCount": "{count, plural, one {# photo} other {# photos}}",
+    "noPhotos": "No photos yet",
+    "lastPhoto": "Latest {date}",
+    "addPhoto": "Add a photo",
+    "more": "More"
   }
 }

@@ -3,11 +3,10 @@
 import Link from '@/components/ui/Link'
 import { useRouter } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Calculator, Check, CloudOff, Link2, Plus, Trash2, Trophy, WifiOff } from 'lucide-react'
 import { useSession, type SessionExercise, type SessionSet } from '@/lib/train/session-store'
 import { estimate1RM, toLb, volume, type SetType } from '@/lib/train/strength'
-import { syncQueue } from '@/lib/train/sync'
 import { recordSetIds, recordsBySlug, withQueued } from '@/lib/train/live-records'
 import type { PRs } from '@/lib/train/strength'
 import { supabaseClient } from '@/lib/supabase/lazy'
@@ -78,6 +77,7 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
       ),
     [s.active?.exercises, known],
   )
+  const finishing = useRef(false)
   const stats = useMemo(() => {
     const all = (s.active?.exercises ?? []).flatMap((e) =>
       e.sets.map((x) => ({
@@ -101,7 +101,8 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
       if (!s.active) s.start()
       return
     }
-    if (!s.active) router.replace(home)
+    // Finish clears the active workout and then navigates to ?finished=1 itself; bouncing here would race it
+    if (!s.active && !finishing.current) router.replace(home)
   }, [hydrated, s, router, home, savedOffline])
 
   if (savedOffline) {
@@ -139,14 +140,19 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
   }
 
   const finish = async () => {
+    finishing.current = true
     const q = s.finish()
-    if (!q) return
+    if (!q) {
+      finishing.current = false
+      return
+    }
     if (!navigator.onLine) {
       // a route change needs the server; stay here until the connection is back
       setSavedOffline(true)
       return
     }
-    await syncQueue()
+    // the Train page uploads the queue as it opens (and retries when back online); waiting for the upload here
+    // left the person on a blank page while a slow connection retried
     router.replace(`${home}?finished=1`)
   }
 

@@ -422,7 +422,9 @@
     "formInvalid": "Zkontrolujte prosím údaje: doba 1–1440 min (celé minuty), vzdálenost 0–1000 km, průměrný tep 30–230.",
     "forYourSport": "Pro váš sport",
     "templateFit": "S vaším vybavením půjde {n} z {total} cviků",
-    "sessionTitle": "Probíhající trénink"
+    "sessionTitle": "Probíhající trénink",
+    "summaryTime": "Čas",
+    "summaryExercises": "Cviky"
   },
   "muscles": {
     "chest": "Prsa",
@@ -960,5 +962,19 @@
     "topic_collagen": "Kolagen",
     "topic_fish": "Ryby",
     "czechShops": "Obchody i popisy produktů jsou české."
+  },
+  "bodyHub": {
+    "weightTitle": "Váha (trend)",
+    "noWeight": "Zatím žádné vážení",
+    "logWeight": "Zapsat váhu",
+    "change30": "Za 30 dní",
+    "perWeek": "Týdně",
+    "lastWeighIn": "Poslední vážení",
+    "photosTitle": "Fotky pokroku",
+    "photoCount": "{count, plural, one {# fotka} few {# fotky} other {# fotek}}",
+    "noPhotos": "Zatím žádná fotka",
+    "lastPhoto": "Poslední {date}",
+    "addPhoto": "Přidat fotku",
+    "more": "Další"
   }
 }
