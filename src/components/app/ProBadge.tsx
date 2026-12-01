@@ -6,7 +6,7 @@ export function ProBadge({ className, title }: { className?: string; title?: str
     <span
       title={title}
       className={cx(
-        'border-cyan/40 text-cyan inline-flex items-center rounded-full border px-1.5 py-px font-mono text-[10px] leading-4 tracking-wider',
+        'border-volt/40 text-volt inline-flex items-center rounded-full border px-1.5 py-px font-mono text-[10px] leading-4 tracking-wider',
         className,
       )}
     >

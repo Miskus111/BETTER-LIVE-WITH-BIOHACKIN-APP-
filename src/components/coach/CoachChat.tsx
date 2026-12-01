@@ -108,7 +108,7 @@ export function CoachChat({
         <ol className="flex-1 space-y-4" aria-live="polite" data-testid="coach-messages">
           {messages.length === 0 && (
             <li className="card p-5">
-              <Bot className="text-cyan" size={22} aria-hidden />
+              <Bot className="text-volt" size={22} aria-hidden />
               <p className="mt-2 text-[15px]">{t('hello')}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {prompts.map((p) => (
@@ -130,7 +130,7 @@ export function CoachChat({
               key={i}
               className={cx(
                 'max-w-[46rem] rounded-2xl px-4 py-3 text-[15px] leading-relaxed',
-                m.role === 'user' ? 'bg-cyan/10 ml-auto' : 'card',
+                m.role === 'user' ? 'bg-volt/10 ml-auto' : 'card',
                 m.safety && 'border-[#ff6b6b]/50',
               )}
               data-testid={`msg-${m.role}`}
@@ -151,7 +151,7 @@ export function CoachChat({
           </p>
         )}
         <form
-          className="border-line focus-within:border-cyan sticky bottom-20 mt-4 flex items-end gap-2 rounded-2xl border bg-[#0b0e12] p-2 transition-colors lg:bottom-4"
+          className="border-line focus-within:border-volt sticky bottom-20 mt-4 flex items-end gap-2 rounded-2xl border bg-[#0b0e12] p-2 transition-colors lg:bottom-4"
           onSubmit={(e) => {
             e.preventDefault()
             void send(draft)
@@ -177,7 +177,7 @@ export function CoachChat({
             type="submit"
             aria-label={t('send')}
             disabled={busy || !draft.trim()}
-            className="bg-cyan text-ink grid h-10 w-10 place-items-center rounded-xl disabled:opacity-40"
+            className="bg-volt text-ink grid h-10 w-10 place-items-center rounded-xl disabled:opacity-40"
           >
             <ArrowUp size={18} />
           </button>

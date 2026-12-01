@@ -10,6 +10,7 @@ import { readingMinutes } from '@/lib/today/reading'
 import type { WeekMetric } from '@/lib/today/week'
 import type { Ring, WeekDay } from '@/lib/today/rings'
 import { GoalRings, TrainingWeek } from '@/components/today/GoalRings'
+import { WaterCard } from '@/components/today/WaterCard'
 
 export interface TodayCard {
   href: string
@@ -34,6 +35,7 @@ export async function TodayView({
   rings = [],
   trainingDays = [],
   streak = 0,
+  water = null,
   locale = 'cs',
   loadFailed = false,
 }: {
@@ -51,6 +53,8 @@ export async function TodayView({
   trainingDays?: WeekDay[]
   /** consecutive days with a workout */
   streak?: number
+  /** today's water and the daily goal (ml); null hides the card (no health consent) */
+  water?: { ml: number | null; goal: number } | null
   locale?: 'cs' | 'en'
   /** some of today's data didn't load: warn, and keep the check-in from overwriting values it never saw */
   loadFailed?: boolean
@@ -69,18 +73,21 @@ export async function TodayView({
         </div>
       )}
 
-      <section className="card mt-3 flex gap-4 p-5" aria-label={t('coach')}>
-        <Bot size={22} className="text-cyan shrink-0" aria-hidden />
-        <div>
-          <p className="text-subtle font-mono text-[12px] uppercase">{t('coach')}</p>
-          <p className="mt-1 text-[15px]" data-testid="today-tip">
-            {tip}
-          </p>
-          <Link href="/coach" className="link mt-2 inline-block text-[14px]">
-            {t('askCoach')} →
-          </Link>
-        </div>
-      </section>
+      <div className={cx('mt-3 grid gap-3', water && 'md:grid-cols-2')}>
+        {water && <WaterCard initialMl={water.ml} goalMl={water.goal} />}
+        <section className="card flex gap-4 p-5" aria-label={t('coach')}>
+          <Bot size={22} className="text-volt shrink-0" aria-hidden />
+          <div>
+            <p className="text-subtle font-mono text-[12px] uppercase">{t('coach')}</p>
+            <p className="mt-1 text-[15px]" data-testid="today-tip">
+              {tip}
+            </p>
+            <Link href="/coach" className="link mt-2 inline-block text-[14px]">
+              {t('askCoach')} →
+            </Link>
+          </div>
+        </section>
+      </div>
 
       <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         {cards.map((c) => (
@@ -91,7 +98,7 @@ export async function TodayView({
             >
               <c.icon
                 size={20}
-                className={cx(c.warn ? 'text-warn' : c.good ? 'text-bio' : 'text-cyan')}
+                className={cx(c.warn ? 'text-warn' : c.good ? 'text-bio' : 'text-volt')}
                 aria-hidden
               />
               <span>
@@ -113,7 +120,7 @@ export async function TodayView({
 
       {week.length > 0 && (
         <section className="card mt-6 p-5" aria-labelledby="week" data-testid="today-week">
-          <h2 id="week" className="text-[17px] font-medium">
+          <h2 id="week" className="text-[17px] font-semibold">
             {t('weekTitle')}
           </h2>
           <p className="text-subtle mt-1 text-[13px]">{t('weekHint')}</p>

@@ -228,6 +228,11 @@ test('body tab: own data stays in the app, the body map opens on the website', a
 test('history: workout cards with time, volume, sets and the records they hold', async ({ page }) => {
   await page.goto('/preview/history')
   await expect(page.getByTestId('history-week')).toContainText(/2\s?370/)
+  // 12 workouts: the 10 badge is earned and 25 is next; no records yet; 400 weigh-ins earn them all
+  await expect(page.getByTestId('milestone-workouts')).toContainText('12')
+  await expect(page.getByTestId('milestone-workouts')).toContainText('odznak 10 · další 25')
+  await expect(page.getByTestId('milestone-records')).toContainText('první odznak je na dosah')
+  await expect(page.getByTestId('milestone-weighIns')).toContainText('všechny odznaky získány')
   const cards = page.getByTestId('history-workout')
   await expect(cards).toHaveCount(3)
   // Tah: 70×8 + 75×6 + 0×10 = 1010 kg in 60 min, 3 sets, and it still holds the row record
@@ -678,6 +683,20 @@ test('Start workout links (?new=1) open an empty workout; the session page alone
   await expect(page).toHaveURL(/\/preview\/session$/)
 })
 
+test('Today: water card shows the day against the goal; a failed save puts the total back', async ({
+  page,
+}) => {
+  await page.goto('/preview/today')
+  const card = page.getByTestId('water-card')
+  await expect(card).toContainText('cíl 2,8 l')
+  await expect(page.getByTestId('water-total')).toHaveText('1,25')
+  await expect(card.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1250')
+  // the preview has no signed-in user, so saving fails: the optimistic total goes back and the error shows
+  await page.getByTestId('water-add-250').click()
+  await expect(page.getByTestId('water-error')).toBeVisible()
+  await expect(page.getByTestId('water-total')).toHaveText('1,25')
+})
+
 test('Today: goal rings, the training week and a start button; + opens the quick log', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/preview/today')
@@ -686,6 +705,7 @@ test('Today: goal rings, the training week and a start button; + opens the quick
   await expect(page.getByTestId('today-start-workout')).toHaveAttribute('href', '/train/session?new=1')
   await page.getByTestId('quick-add').click()
   await expect(page.getByTestId('quick-food')).toHaveAttribute('href', '/eat')
+  await expect(page.getByTestId('quick-water')).toHaveAttribute('href', '/today#water')
   await page.keyboard.press('Escape')
   await expect(page.locator('#quick-add')).toHaveCount(0)
   await expect(page.getByTestId('quick-add')).toBeFocused()

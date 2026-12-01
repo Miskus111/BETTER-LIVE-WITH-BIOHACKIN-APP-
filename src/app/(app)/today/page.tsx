@@ -8,6 +8,7 @@ import { trendChange, withTrend } from '@/lib/body/weight'
 import { readingFor } from '@/lib/today/reading'
 import { todayTip } from '@/lib/today/tip'
 import { weekOverview } from '@/lib/today/week'
+import { waterGoal } from '@/lib/today/water'
 import { todayRings, trainingStreak, trainingWeek } from '@/lib/today/rings'
 
 export async function generateMetadata() {
@@ -263,6 +264,7 @@ export default async function TodayPage() {
         ((recent.data ?? []) as { started_at: string }[]).map((x) => x.started_at),
         today,
       )}
+      water={{ ml: rc?.water_ml ?? null, goal: waterGoal(wLast?.trend ?? profile?.weight_kg) }}
       locale={(await getLocale()) === 'en' ? 'en' : 'cs'}
       checkIn={{
         sleep_hours: sl?.duration_min ? Math.round((sl.duration_min / 60) * 10) / 10 : null,

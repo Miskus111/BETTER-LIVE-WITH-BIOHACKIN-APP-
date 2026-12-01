@@ -24,7 +24,7 @@ export async function RoutineList({ routines, forYou }: { routines: Routine[]; f
                   {r.minutes} {t('min')} · {t('exercisesCount', { n: r.items.length })}
                 </span>
               </span>
-              <Play size={18} className="text-cyan shrink-0" aria-hidden />
+              <Play size={18} className="text-volt shrink-0" aria-hidden />
             </Link>
           </li>
         ))}

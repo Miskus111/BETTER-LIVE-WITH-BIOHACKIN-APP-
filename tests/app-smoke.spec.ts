@@ -194,7 +194,7 @@ test('installable on phones: manifest icons and an iOS home-screen icon, all pub
 })
 
 test('keyboard focus is visible on text boxes that hide their own outline', async ({ page }) => {
-  // the frame around the input lights up (cyan), since the input itself draws no outline
+  // the frame around the input lights up (lime), since the input itself draws no outline
   const borderOf = (sel: string) =>
     page
       .locator(sel)

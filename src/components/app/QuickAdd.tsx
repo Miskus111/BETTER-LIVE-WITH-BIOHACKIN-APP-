@@ -2,19 +2,20 @@
 
 import Link from '@/components/ui/Link'
 import { useTranslations } from 'next-intl'
-import { Apple, Dumbbell, HeartPulse, Plus, Scale, type LucideIcon } from 'lucide-react'
+import { Apple, Droplet, Dumbbell, HeartPulse, Plus, Scale, type LucideIcon } from 'lucide-react'
 import { cx } from '@/lib/format'
 
 /** What the central "+" button can log, with the screen that does it. */
 export const QUICK_ADD: {
   href: string
-  key: 'Workout' | 'Food' | 'Weight' | 'Checkin'
+  key: 'Workout' | 'Food' | 'Weight' | 'Water' | 'Checkin'
   icon: LucideIcon
   tone: string
 }[] = [
   { href: '/train/session?new=1', key: 'Workout', icon: Dumbbell, tone: 'bg-volt text-[#0c1400]' },
   { href: '/eat', key: 'Food', icon: Apple, tone: 'bg-ember text-[#1d0a00]' },
-  { href: '/body/weight', key: 'Weight', icon: Scale, tone: 'bg-cyan text-[#031016]' },
+  { href: '/body/weight', key: 'Weight', icon: Scale, tone: 'bg-white text-[#0b0f14]' },
+  { href: '/today#water', key: 'Water', icon: Droplet, tone: 'bg-cyan text-[#031016]' },
   { href: '/today#checkin', key: 'Checkin', icon: HeartPulse, tone: 'bg-bio text-[#081200]' },
 ]
 
@@ -60,7 +61,8 @@ export function QuickAddSheet() {
       <p className="text-[15px] font-semibold">{t('quickAddTitle')}</p>
       <ul className="mt-3 grid grid-cols-2 gap-3">
         {QUICK_ADD.map((q) => (
-          <li key={q.key}>
+          // five tiles in two columns: the last one spans the row
+          <li key={q.key} className="last:col-span-2">
             <Link
               href={q.href}
               className="card flex h-full flex-col gap-3 p-4 transition hover:border-white/20"

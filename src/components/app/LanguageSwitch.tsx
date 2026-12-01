@@ -32,7 +32,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
           }
           className={cx(
             'rounded-full px-2.5 py-1 font-mono text-[12px] uppercase transition',
-            locale === l ? 'bg-cyan text-ink' : 'text-muted hover:text-fg',
+            locale === l ? 'bg-volt text-ink' : 'text-muted hover:text-fg',
           )}
         >
           {l}

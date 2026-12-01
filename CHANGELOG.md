@@ -2,6 +2,14 @@
 
 ## Nevydáno
 
+- **Voda na Dnes:** karta s vypitým množstvím, denním cílem podle hmotnosti (asi 35 ml/kg, 1,5–4 l) a tlačítky
+  +250 ml, +500 ml a ubrat; číslo se změní hned a při chybě se vrátí. Zapisuje jen vodu, ostatní hodnoty
+  check-inu zůstanou. Voda je i v nabídce +.
+- **Milníky v Historii:** odznaky za počet tréninků, osobních rekordů a vážení s ukazatelem k dalšímu.
+- **Jednotné barvy:** limetková je barva akcí a výběru i v Rozborech, Kouči, Mobilitě, Fotkách, přihlášení a
+  úvodním průvodci (přepínače, tlačítka, odkazy, ukazatele postupu); tyrkysová zůstává pro vodu, bílkoviny a
+  doporučení. Vzhled ukazuje denní postup velkým číslem s ukazatelem a sérií.
+
 - **Historie tréninků jako karty:** nahoře tento týden v číslech (tréninky, hotové série, objem), pod tím karta
   každého tréninku s datem, délkou, objemem, počtem sérií, cviky a odznakem, když v něm padl dosud platný
   osobní rekord. Osobní rekordy jsou karty s odkazem na cvik. Objem a série se počítají ze všech sérií

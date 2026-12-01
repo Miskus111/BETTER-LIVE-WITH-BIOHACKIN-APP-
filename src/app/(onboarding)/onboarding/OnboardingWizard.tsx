@@ -109,7 +109,7 @@ export function OnboardingWizard({
       </p>
       <div className="mt-2 flex gap-1" aria-hidden>
         {STEPS.map((s, k) => (
-          <span key={s} className={cx('h-1 flex-1 rounded-full', k <= i ? 'bg-cyan' : 'bg-white/10')} />
+          <span key={s} className={cx('h-1 flex-1 rounded-full', k <= i ? 'bg-volt' : 'bg-white/10')} />
         ))}
       </div>
 
@@ -321,7 +321,7 @@ export function OnboardingWizard({
         {step === 'consent' && (
           <>
             <div className="card p-5">
-              <ShieldCheck size={22} className="text-cyan" aria-hidden />
+              <ShieldCheck size={22} className="text-volt" aria-hidden />
               <p className="mt-3 text-[15px]">{t('consent.intro')}</p>
               <ul className="text-muted mt-3 space-y-1.5 text-[14.5px]">
                 {(t.raw('consent.points') as string[]).map((p) => (
@@ -471,7 +471,7 @@ function Check2({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="accent-cyan mt-1 h-4 w-4"
+        className="accent-volt mt-1 h-4 w-4"
         data-testid={testId}
       />
       <span>{children}</span>

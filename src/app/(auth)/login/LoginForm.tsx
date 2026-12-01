@@ -122,7 +122,7 @@ export function LoginForm({
   if (status === 'sent')
     return (
       <div className="mx-auto max-w-md px-5 pt-16 text-center">
-        <MailCheck size={36} className="text-cyan mx-auto" aria-hidden />
+        <MailCheck size={36} className="text-volt mx-auto" aria-hidden />
         <p className="mt-4 text-[17px]" role="status">
           {mode === 'reset' ? t('resetSent') : mode === 'signin' ? t('errNotConfirmed') : t('checkEmail')}
         </p>

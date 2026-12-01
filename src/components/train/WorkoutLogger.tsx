@@ -220,7 +220,7 @@ export function WorkoutLogger({ home = '/train' }: { home?: string }) {
           return (
             <li
               key={e.id}
-              className={cx('card p-4', linked && 'border-l-cyan/60 border-l-4')}
+              className={cx('card p-4', linked && 'border-l-volt/60 border-l-4')}
               data-testid={`exercise-${e.slug}`}
             >
               <div className="flex items-start justify-between gap-2">

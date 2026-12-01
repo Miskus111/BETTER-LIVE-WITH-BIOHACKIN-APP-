@@ -161,9 +161,9 @@
   }
   /* underlined by default: inside running text colour alone is not enough to spot a link (WCAG 1.4.1) */
   .link {
-    color: var(--color-cyan);
+    color: var(--color-volt);
     text-decoration-line: underline;
-    text-decoration-color: color-mix(in srgb, var(--color-cyan) 40%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--color-volt) 40%, transparent);
     text-underline-offset: 3px;
   }
   .link:hover {

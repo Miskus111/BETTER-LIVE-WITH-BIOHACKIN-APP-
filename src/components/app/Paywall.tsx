@@ -10,8 +10,8 @@ export async function Paywall({ feature }: { feature: Feature }) {
   const nl = (await getLocale()) === 'en' ? 'en' : 'cs-CZ'
   const perks = ['perk_coach', 'perk_labs', 'perk_progress', 'perk_photos'] as const
   return (
-    <section className="card border-cyan/25 mx-auto max-w-xl p-6 text-center md:p-8" data-testid="paywall">
-      <span className="bg-cyan/10 text-cyan mx-auto grid h-12 w-12 place-items-center rounded-full">
+    <section className="card border-volt/25 mx-auto max-w-xl p-6 text-center md:p-8" data-testid="paywall">
+      <span className="bg-volt/10 text-volt mx-auto grid h-12 w-12 place-items-center rounded-full">
         <Lock size={22} aria-hidden />
       </span>
       <p className="eyebrow mt-4">BLWB Pro</p>

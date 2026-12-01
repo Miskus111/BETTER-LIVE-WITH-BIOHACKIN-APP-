@@ -53,7 +53,7 @@ export default async function SettingsPage({
         <h2 className="eyebrow mb-3">{t('plan')}</h2>
         {free ? (
           <p className="flex gap-2 text-[15px]">
-            <Sparkles size={17} className="text-cyan mt-0.5 shrink-0" aria-hidden /> {t('freeMode')}
+            <Sparkles size={17} className="text-volt mt-0.5 shrink-0" aria-hidden /> {t('freeMode')}
           </p>
         ) : plan === 'pro' ? (
           <p className="text-[15px]">{t('planPro')}</p>

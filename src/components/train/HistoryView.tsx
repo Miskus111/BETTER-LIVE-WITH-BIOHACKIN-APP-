@@ -3,6 +3,8 @@ import { useLocale, useTranslations } from 'next-intl'
 import { ArrowLeft, Clock, Dumbbell, Layers, Trophy } from 'lucide-react'
 import { MuscleSetsChartLazy } from '@/components/train/MuscleSetsChartLazy'
 import type { WorkoutCard } from '@/lib/train/history'
+import type { Milestone } from '@/lib/train/milestones'
+import { cx } from '@/lib/format'
 
 export interface HistoryRecordRow {
   slug: string
@@ -25,6 +27,7 @@ export function HistoryView({
   perMuscle,
   records,
   sports,
+  milestones = [],
 }: {
   cards: WorkoutCard[]
   /** exercise id → name in the reader's language */
@@ -33,6 +36,8 @@ export function HistoryView({
   perMuscle: Record<string, number>
   records: HistoryRecordRow[]
   sports: HistorySportRow[]
+  /** badges from counts of workouts, records and weigh-ins */
+  milestones?: Milestone[]
 }) {
   const t = useTranslations('train')
   const locale = useLocale() === 'en' ? 'en' : 'cs-CZ'
@@ -56,6 +61,54 @@ export function HistoryView({
         </Link>
         <h1 className="display mt-2 text-[34px] md:text-[44px]">{t('history')}</h1>
       </div>
+
+      {milestones.length > 0 && (
+        <section aria-labelledby="h-milestones">
+          <h2 id="h-milestones" className="eyebrow mb-3">
+            {t('milestonesTitle')}
+          </h2>
+          <ul className="grid gap-2 sm:grid-cols-3 sm:gap-3" data-testid="milestones">
+            {milestones.map((m) => (
+              <li
+                key={m.kind}
+                className="card flex items-center gap-3 p-4"
+                data-testid={`milestone-${m.kind}`}
+              >
+                <span
+                  className={cx(
+                    'grid size-12 shrink-0 place-items-center rounded-2xl',
+                    m.earned ? 'bg-volt text-[#0c1400]' : 'text-subtle bg-white/[0.06]',
+                  )}
+                >
+                  <Trophy size={22} aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="text-subtle block text-[12.5px]">{t(`milestone_${m.kind}`)}</span>
+                  <span className="stat-num block text-[22px] leading-tight">{m.value}</span>
+                  <span className="text-subtle block truncate text-[12px]">
+                    {m.next === null
+                      ? t('milestoneAll')
+                      : m.earned
+                        ? t('milestoneNext', { earned: m.earned, next: m.next })
+                        : t('milestoneNone')}
+                  </span>
+                  {m.next !== null && (
+                    <span
+                      className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-white/[0.07]"
+                      aria-hidden
+                    >
+                      <span
+                        className="bg-volt block h-full rounded-full"
+                        style={{ width: `${Math.min(100, (m.value / m.next) * 100)}%` }}
+                      />
+                    </span>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section aria-labelledby="h-week">
         <h2 id="h-week" className="eyebrow mb-3">

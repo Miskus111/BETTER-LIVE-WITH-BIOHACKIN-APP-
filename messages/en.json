@@ -46,7 +46,9 @@
     "quickWeight": "Weigh in",
     "quickWeightHint": "Weight and girths",
     "quickCheckin": "Daily check-in",
-    "quickCheckinHint": "Sleep, steps, water"
+    "quickCheckinHint": "Sleep, steps, water",
+    "quickWater": "Water",
+    "quickWaterHint": "Log what you drank"
   },
   "setup": {
     "title": "Supabase isn't connected yet",
@@ -315,7 +317,12 @@
     "dayTrained": "workout",
     "dayRest": "no workout",
     "startWorkout": "Start workout",
-    "streakNone": "no streak yet"
+    "streakNone": "no streak yet",
+    "waterTitle": "Water",
+    "waterGoal": "goal {goal} l",
+    "waterDone": "Done",
+    "waterUndo": "Take back {ml} ml",
+    "waterError": "Could not save the water, please try again."
   },
   "settings": {
     "title": "Settings",
@@ -428,7 +435,14 @@
     "historyWorkouts": "Workouts",
     "historyRecords": "{count, plural, one {# record} other {# records}}",
     "historySets": "{count, plural, one {# set} other {# sets}}",
-    "historySport": "Sport"
+    "historySport": "Sport",
+    "milestonesTitle": "Milestones",
+    "milestone_workouts": "Workouts",
+    "milestone_records": "Personal records",
+    "milestone_weighIns": "Weigh-ins",
+    "milestoneNext": "badge {earned} · next {next}",
+    "milestoneAll": "all badges earned",
+    "milestoneNone": "the first badge is within reach"
   },
   "muscles": {
     "chest": "Chest",

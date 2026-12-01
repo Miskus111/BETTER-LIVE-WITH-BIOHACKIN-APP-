@@ -68,9 +68,26 @@ export function LooksHabits({ habits }: { habits: Habit[] }) {
   return (
     <div>
       <p className="text-muted max-w-2xl text-[15px]">{t('intro')}</p>
-      <p className="text-subtle mt-2 font-mono text-[13px]">
-        {t('progress', { done: todays.size, total: habits.length })} · {t('streak', { n: streak })}
-      </p>
+      <div className="card mt-4 flex items-center gap-4 p-4" data-testid="looks-progress">
+        <p className="stat-num shrink-0 text-[34px] leading-none">
+          {todays.size}
+          <span className="text-subtle text-[18px]">/{habits.length}</span>
+        </p>
+        <div className="min-w-0 flex-1">
+          <p className="text-[13.5px] font-semibold">
+            {t('progress', { done: todays.size, total: habits.length })}
+          </p>
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.07]" aria-hidden>
+            <div
+              className="bg-volt h-full rounded-full transition-[width]"
+              style={{ width: `${habits.length ? (todays.size / habits.length) * 100 : 0}%` }}
+            />
+          </div>
+        </div>
+        <p className="bg-volt/10 text-volt shrink-0 rounded-full px-2.5 py-1 text-[12.5px] font-bold">
+          {t('streak', { n: streak })}
+        </p>
+      </div>
       <ul className="mt-5 grid gap-3 md:grid-cols-2">
         {habits.map((h) => {
           const on = todays.has(h.id)

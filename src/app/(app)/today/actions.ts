@@ -3,6 +3,8 @@ import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { getSession } from '@/lib/auth'
 import { CHECKIN_LIMITS } from '@/lib/today/checkin'
+import { addWaterMl } from '@/lib/today/water'
+import { pragueDay } from '@/lib/dates'
 
 const lim = (k: keyof typeof CHECKIN_LIMITS) => {
   const l = CHECKIN_LIMITS[k]
@@ -62,4 +64,26 @@ export async function saveCheckIn(input: CheckInInput): Promise<{ ok: boolean; e
   if (error) return { ok: false, error: error.message }
   revalidatePath('/today')
   return { ok: true }
+}
+
+/**
+ * Adds (or, negative, takes back) a glass of water to today's check-in and returns the new total. Only water_ml is
+ * written, so the day's other check-in values stay as they are; the total is read here, not trusted from the client.
+ */
+export async function addWater(deltaMl: number): Promise<{ ok: boolean; waterMl?: number; error?: string }> {
+  const s = await getSession()
+  if (!s?.healthConsent) return { ok: false, error: 'unauthorized' }
+  const delta = z.number().int().min(-2000).max(2000).safeParse(deltaMl)
+  if (!delta.success || delta.data === 0) return { ok: false, error: 'invalid' }
+  const db = s.supabase as unknown as Db
+  const today = pragueDay(new Date())
+  const cur = await db.from('recovery_logs').select('water_ml').eq('logged_on', today).maybeSingle()
+  if (cur.error) return { ok: false, error: cur.error.message }
+  const waterMl = addWaterMl(cur.data?.water_ml ?? null, delta.data)
+  const { error } = await db
+    .from('recovery_logs')
+    .upsert({ user_id: s.user.id, logged_on: today, water_ml: waterMl }, { onConflict: 'user_id,logged_on' })
+  if (error) return { ok: false, error: error.message }
+  revalidatePath('/today')
+  return { ok: true, waterMl }
 }

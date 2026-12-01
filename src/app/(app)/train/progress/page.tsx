@@ -125,7 +125,7 @@ export default async function ProgressPage() {
         href="/train/history#prs"
         className="card hover:border-volt/40 flex items-center gap-3 p-4 text-[15px] transition"
       >
-        <Trophy size={19} className="text-cyan" aria-hidden /> {t('toRecords')}
+        <Trophy size={19} className="text-volt" aria-hidden /> {t('toRecords')}
       </Link>
     </div>
   )

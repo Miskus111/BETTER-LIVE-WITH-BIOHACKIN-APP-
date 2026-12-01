@@ -137,7 +137,7 @@ export function PhotoJournal({
               <img src={preview} alt="" className="h-full w-full object-cover" />
             ) : (
               <span className="text-subtle flex flex-col items-center gap-2 text-[13.5px]">
-                <Camera size={26} className="text-cyan" aria-hidden />
+                <Camera size={26} className="text-volt" aria-hidden />
                 {t('pick')}
               </span>
             )}
@@ -173,7 +173,7 @@ export function PhotoJournal({
                       defaultChecked={i === 0}
                       className="peer sr-only"
                     />
-                    <span className="border-line peer-checked:border-cyan peer-checked:bg-cyan/10 peer-focus-visible:ring-cyan/60 block rounded-full border px-3 py-1.5 text-[13.5px] peer-focus-visible:ring-2">
+                    <span className="border-line peer-checked:border-volt peer-checked:bg-volt/10 peer-focus-visible:ring-volt/60 block rounded-full border px-3 py-1.5 text-[13.5px] peer-focus-visible:ring-2">
                       {t(`pose_${p}`)}
                     </span>
                   </label>
@@ -246,7 +246,7 @@ export function PhotoJournal({
                 onClick={() => setFilter(p)}
                 className={cx(
                   'rounded-full border px-3 py-1 text-[13px]',
-                  filter === p ? 'border-cyan bg-cyan/10 text-fg' : 'border-line text-muted',
+                  filter === p ? 'border-volt bg-volt/10 text-fg' : 'border-line text-muted',
                 )}
               >
                 {p === 'all' ? t('all') : t(`pose_${p}`)}
@@ -254,7 +254,7 @@ export function PhotoJournal({
             ))}
           </div>
         )}
-        {picking && <p className="text-cyan mt-3 text-[14px]">{t('pickTwo', { n: picked.length })}</p>}
+        {picking && <p className="text-volt mt-3 text-[14px]">{t('pickTwo', { n: picked.length })}</p>}
 
         {shown.length === 0 ? (
           <p className="text-muted border-line mt-4 rounded-2xl border border-dashed p-6 text-[14.5px]">
@@ -276,7 +276,7 @@ export function PhotoJournal({
                     aria-pressed={picking ? sel : undefined}
                     className={cx(
                       'group border-line relative block w-full overflow-hidden rounded-2xl border text-left transition',
-                      sel && 'ring-cyan ring-2',
+                      sel && 'ring-volt ring-2',
                     )}
                   >
                     <div className="bg-ink-3 aspect-[3/4]">
@@ -298,7 +298,7 @@ export function PhotoJournal({
                       </span>
                     </span>
                     {sel && (
-                      <span className="bg-cyan text-ink absolute top-2 left-2 grid h-7 w-7 place-items-center rounded-full font-mono text-[13px]">
+                      <span className="bg-volt text-ink absolute top-2 left-2 grid h-7 w-7 place-items-center rounded-full font-mono text-[13px]">
                         {picked.indexOf(p.id) + 1}
                       </span>
                     )}
@@ -426,7 +426,7 @@ function Compare({
               onClick={() => setMode('side')}
               className={cx(
                 'flex items-center gap-1 rounded-full px-3 py-1',
-                mode === 'side' ? 'bg-cyan text-ink' : 'text-muted',
+                mode === 'side' ? 'bg-volt text-ink' : 'text-muted',
               )}
             >
               <Columns2 size={14} aria-hidden /> {t('modeSide')}
@@ -437,7 +437,7 @@ function Compare({
               onClick={() => setMode('slider')}
               className={cx(
                 'flex items-center gap-1 rounded-full px-3 py-1',
-                mode === 'slider' ? 'bg-cyan text-ink' : 'text-muted',
+                mode === 'slider' ? 'bg-volt text-ink' : 'text-muted',
               )}
             >
               <SplitSquareHorizontal size={14} aria-hidden /> {t('modeSlider')}
@@ -491,7 +491,7 @@ function Compare({
                 style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
               />
             )}
-            <div className="bg-cyan absolute inset-y-0 w-0.5" style={{ left: `${pos}%` }} aria-hidden />
+            <div className="bg-volt absolute inset-y-0 w-0.5" style={{ left: `${pos}%` }} aria-hidden />
             <span className="bg-ink/80 absolute top-2 left-2 rounded-full px-2 py-0.5 font-mono text-[11px]">
               {t('before')}
             </span>
@@ -506,7 +506,7 @@ function Compare({
             value={pos}
             onChange={(e) => setPos(Number(e.target.value))}
             aria-label={t('sliderLabel')}
-            className="accent-cyan mx-auto mt-3 block w-full max-w-md"
+            className="accent-volt mx-auto mt-3 block w-full max-w-md"
           />
         </div>
       )}

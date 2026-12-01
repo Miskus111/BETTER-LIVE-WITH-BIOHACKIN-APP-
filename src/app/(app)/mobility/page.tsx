@@ -59,7 +59,7 @@ export default async function MobilityPage() {
         >
           <HeartPulse size={20} className="text-warn shrink-0" aria-hidden />
           <span className="flex-1">{t('painJump')}</span>
-          <span className="text-cyan" aria-hidden>
+          <span className="text-volt" aria-hidden>
             →
           </span>
         </a>

@@ -49,7 +49,7 @@ export function RoutinePlayer({ routine }: { routine: Routine }) {
         {routine.items.map((s, k) => (
           <span
             key={s}
-            className={`h-1 flex-1 rounded-full ${k < i ? 'bg-bio' : k === i ? 'bg-cyan' : 'bg-white/10'}`}
+            className={`h-1 flex-1 rounded-full ${k < i ? 'bg-bio' : k === i ? 'bg-volt' : 'bg-white/10'}`}
           />
         ))}
       </div>
@@ -66,7 +66,7 @@ export function RoutinePlayer({ routine }: { routine: Routine }) {
                   type="button"
                   aria-pressed={pain === n}
                   onClick={() => setPain(n)}
-                  className={`h-9 w-9 rounded-lg border font-mono text-[14px] ${pain === n ? 'border-cyan bg-cyan/10' : 'border-line'}`}
+                  className={`h-9 w-9 rounded-lg border font-mono text-[14px] ${pain === n ? 'border-volt bg-volt/10' : 'border-line'}`}
                 >
                   {n}
                 </button>

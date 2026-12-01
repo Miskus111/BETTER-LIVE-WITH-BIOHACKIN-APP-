@@ -46,7 +46,9 @@
     "quickWeight": "Zvážit se",
     "quickWeightHint": "Váha a obvody",
     "quickCheckin": "Denní check-in",
-    "quickCheckinHint": "Spánek, kroky, voda"
+    "quickCheckinHint": "Spánek, kroky, voda",
+    "quickWater": "Voda",
+    "quickWaterHint": "Zapsat vypitou vodu"
   },
   "setup": {
     "title": "Supabase zatím není připojený",
@@ -315,7 +317,12 @@
     "dayTrained": "trénink",
     "dayRest": "bez tréninku",
     "startWorkout": "Začít trénink",
-    "streakNone": "zatím bez série"
+    "streakNone": "zatím bez série",
+    "waterTitle": "Voda",
+    "waterGoal": "cíl {goal} l",
+    "waterDone": "Splněno",
+    "waterUndo": "Ubrat {ml} ml",
+    "waterError": "Vodu se nepodařilo uložit, zkuste to znovu."
   },
   "settings": {
     "title": "Nastavení",
@@ -428,7 +435,14 @@
     "historyWorkouts": "Tréninky",
     "historyRecords": "{count, plural, one {# rekord} few {# rekordy} other {# rekordů}}",
     "historySets": "{count, plural, one {# série} few {# série} other {# sérií}}",
-    "historySport": "Sport"
+    "historySport": "Sport",
+    "milestonesTitle": "Milníky",
+    "milestone_workouts": "Tréninky",
+    "milestone_records": "Osobní rekordy",
+    "milestone_weighIns": "Vážení",
+    "milestoneNext": "odznak {earned} · další {next}",
+    "milestoneAll": "všechny odznaky získány",
+    "milestoneNone": "první odznak je na dosah"
   },
   "muscles": {
     "chest": "Prsa",

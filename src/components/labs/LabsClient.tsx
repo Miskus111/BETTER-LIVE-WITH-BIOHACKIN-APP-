@@ -87,7 +87,7 @@ function Spark({ points }: { points: number[] }) {
     .map((p, i) => `${(i / (points.length - 1)) * 60},${18 - ((p - min) / span) * 16}`)
     .join(' ')
   return (
-    <svg width="60" height="20" viewBox="0 0 60 20" aria-hidden className="text-cyan">
+    <svg width="60" height="20" viewBox="0 0 60 20" aria-hidden className="text-volt">
       <polyline points={d} fill="none" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   )
@@ -250,7 +250,7 @@ export function LabsClient({
               onClick={() => setMode(m)}
               className={cx(
                 'inline-flex items-center gap-1.5 rounded-full px-3 py-1',
-                mode === m ? 'bg-cyan text-ink' : '',
+                mode === m ? 'bg-volt text-ink' : '',
               )}
             >
               <Icon size={14} aria-hidden /> {t(`mode_${m}`)}
@@ -262,8 +262,8 @@ export function LabsClient({
         {mode === 'upload' && (
           <div className="mt-4">
             {!aiEnabled && <p className="text-warn mb-3 text-[14px]">{t('aiOff')}</p>}
-            <label className="border-line hover:border-cyan/60 block cursor-pointer rounded-xl border border-dashed p-6 text-center">
-              <FileUp className="text-cyan mx-auto" size={24} aria-hidden />
+            <label className="border-line hover:border-volt/60 block cursor-pointer rounded-xl border border-dashed p-6 text-center">
+              <FileUp className="text-volt mx-auto" size={24} aria-hidden />
               <span className="mt-2 block text-[15px]">{t('uploadCta')}</span>
               <span className="text-subtle mt-1 block text-[13px]">{t('uploadHint')}</span>
               <input
@@ -396,7 +396,7 @@ export function LabsClient({
 
       {/* ── review & confirm ───────────────────────────────────────── */}
       {draft && (
-        <section className="card border-cyan/40 p-5" aria-labelledby="labs-review" data-testid="labs-review">
+        <section className="card border-volt/40 p-5" aria-labelledby="labs-review" data-testid="labs-review">
           <h2 id="labs-review" className="text-[19px] font-medium">
             {t('reviewTitle')}
           </h2>
@@ -558,7 +558,7 @@ export function LabsClient({
               if (!keys.length) return null
               return (
                 <div key={cat} className="card p-4">
-                  <h3 className="text-cyan font-mono text-[12px] tracking-[0.12em] uppercase">
+                  <h3 className="text-volt font-mono text-[12px] tracking-[0.12em] uppercase">
                     {t(`cat_${cat}`)}
                   </h3>
                   <ul className="mt-2 divide-y divide-white/5">

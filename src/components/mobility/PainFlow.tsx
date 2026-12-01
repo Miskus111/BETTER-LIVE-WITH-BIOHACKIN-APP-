@@ -77,7 +77,7 @@ export function PainFlow({ region }: { region: Region }) {
             max={10}
             value={score}
             onChange={(e) => setScore(Number(e.target.value))}
-            className="accent-cyan mt-4 w-full"
+            className="accent-volt mt-4 w-full"
           />
           <p className="mt-2 font-mono text-[28px]">{score}/10</p>
           <button
@@ -238,19 +238,19 @@ export function PainFlow({ region }: { region: Region }) {
             <h2 className="eyebrow mb-2">{t('education')}</h2>
             <ul className="space-y-2">
               {EDUCATION[region].factors.map((f) => (
-                <li key={f.en} className="border-cyan/40 border-l-2 pl-3 text-[15px]">
+                <li key={f.en} className="border-volt/40 border-l-2 pl-3 text-[15px]">
                   {f[locale]}
                 </li>
               ))}
               {a.desk && (
-                <li className="border-cyan/40 border-l-2 pl-3 text-[15px]">
+                <li className="border-volt/40 border-l-2 pl-3 text-[15px]">
                   {locale === 'cs'
                     ? 'Při práci vsedě pomáhají krátké pohybové přestávky každých 30–60 minut.'
                     : 'With desk work, short movement breaks every 30–60 minutes help.'}
                 </li>
               )}
               {a.load && (
-                <li className="border-cyan/40 border-l-2 pl-3 text-[15px]">
+                <li className="border-volt/40 border-l-2 pl-3 text-[15px]">
                   {locale === 'cs'
                     ? 'Nedávná změna zátěže je častý spouštěč — zvyšujte ji postupně (max. o 10–20 % týdně).'
                     : 'A recent load change is a common trigger — increase load gradually (about 10–20 % per week).'}
@@ -267,7 +267,7 @@ export function PainFlow({ region }: { region: Region }) {
             <ol className="space-y-4">
               {REGION_PLAN[region].map((stage, i) => (
                 <li key={i}>
-                  <p className="text-cyan font-mono text-[13px]">
+                  <p className="text-volt font-mono text-[13px]">
                     {t('stage')} {i + 1}
                   </p>
                   <ul className="mt-1.5 space-y-1">

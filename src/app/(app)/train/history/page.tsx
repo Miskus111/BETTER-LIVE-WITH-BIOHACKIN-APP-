@@ -6,6 +6,7 @@ import { EXERCISE_BY_SLUG } from '@/data/exercises'
 import { setsPerMuscle, type LoggedSet } from '@/lib/train/strength'
 import { workoutCards, type HistorySet, type HistoryWorkout } from '@/lib/train/history'
 import { allRows } from '@/lib/supabase/all-rows'
+import { milestones } from '@/lib/train/milestones'
 import { isoDaysAgo } from '@/lib/dates'
 import { ageFrom } from '@/lib/eat/targets'
 import { zoneOf } from '@/lib/train/sport'
@@ -40,8 +41,12 @@ export default async function HistoryPage() {
       .order('started_at', { ascending: false })
       .limit(20),
     db.from('exercises').select('id, slug').is('owner_id', null),
+    // counts only, for the milestone badges
+    db.from('workouts').select('id', { count: 'exact', head: true }),
+    db.from('body_measurements').select('id', { count: 'exact', head: true }).not('weight_kg', 'is', null),
   ])
-  const [{ data: workouts }, { data: prs }, { data: sports }, { data: ex }] = loaded
+  const [{ data: workouts }, { data: prs }, { data: sports }, { data: ex }, workoutCount, weighInCount] =
+    loaded
   const list = (workouts ?? []) as HistoryWorkout[]
   // every set of the listed workouts (an active lifter logs more than the API's 1000 rows per request)
   const setsRead = list.length
@@ -139,6 +144,11 @@ export default async function HistoryPage() {
         perMuscle={perMuscle}
         records={records}
         sports={sportRows}
+        milestones={milestones({
+          workouts: workoutCount.count ?? 0,
+          records: prByExercise.size,
+          weighIns: weighInCount.count ?? 0,
+        })}
       />
     </>
   )
