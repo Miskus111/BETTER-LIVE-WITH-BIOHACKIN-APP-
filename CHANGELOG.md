@@ -2,6 +2,10 @@
 
 ## Nevydáno
 
+- **`npm run check:health`:** ověří propojení se Zdravím od začátku do konce na produkčním buildu bez telefonu
+  (náhradní Supabase v paměti): import jako ze Zkratky, přepsání váhy ve stejný den, odmítnutí podvrženého
+  klíče a zpětný export.
+
 - **Import ze Zdraví snese hodnoty s jednotkou** („81,2 kg“, „8 123 kroků“, „58 bpm“) a spánek jako „7:30“,
   jak je Zkratky často vkládají.
 
