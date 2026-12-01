@@ -2,6 +2,9 @@
 
 ## Nevydáno
 
+- **Karta „Připrav si aplikaci“ na Dnes:** instalace na plochu (na Androidu tlačítko Nainstalovat, na iPhonu
+  návod Sdílet → Přidat na plochu) a propojení se Zdravím; hotové kroky se odškrtnou, kartu jde zavřít.
+
 - **Regenerace (Tělo → Regenerace):** spánek, kroky, klidový tep, HRV a voda za 30 dní jako sloupcové grafy,
   průměr tohoto týdne a změna proti minulému (zelená, když jde správným směrem). Plní se z check-inu i z Apple
   Zdraví / Health Connect; bez propojení nabídne odkaz do Nastavení.

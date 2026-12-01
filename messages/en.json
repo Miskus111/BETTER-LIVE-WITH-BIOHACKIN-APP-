@@ -1069,5 +1069,17 @@
     "u_resting_hr": "bpm",
     "u_hrv": "ms",
     "u_water": "ml"
+  },
+  "appSetup": {
+    "title": "Set up the app",
+    "close": "Close",
+    "installTitle": "Put the app on your home screen",
+    "installDone": "Done, the app is on your home screen.",
+    "installButton": "Install",
+    "installIos": "In Safari tap Share, then “Add to Home Screen”.",
+    "installOther": "In the browser menu choose “Install app” or “Add to Home screen”.",
+    "healthTitle": "Connect Apple Health or Health Connect",
+    "healthDone": "Connected, the data fills in by itself.",
+    "healthLink": "Set up the connection"
   }
 }

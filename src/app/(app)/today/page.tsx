@@ -291,6 +291,7 @@ export default async function TodayPage() {
         today,
       )}
       water={{ ml: rc?.water_ml ?? null, goal: waterGoalMl }}
+      healthConnected={typeof user.app_metadata?.health_token_v === 'number'}
       badge={nextMilestone(
         milestones({
           workouts: workoutCount.count ?? 0,

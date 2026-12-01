@@ -1069,5 +1069,17 @@
     "u_resting_hr": "tepů/min",
     "u_hrv": "ms",
     "u_water": "ml"
+  },
+  "appSetup": {
+    "title": "Připrav si aplikaci",
+    "close": "Zavřít",
+    "installTitle": "Mít aplikaci na ploše",
+    "installDone": "Hotovo, aplikace je na ploše.",
+    "installButton": "Nainstalovat",
+    "installIos": "V Safari klepněte na Sdílet a pak „Přidat na plochu“.",
+    "installOther": "V nabídce prohlížeče zvolte „Nainstalovat aplikaci“ nebo „Přidat na plochu“.",
+    "healthTitle": "Propojit Apple Zdraví nebo Health Connect",
+    "healthDone": "Propojeno, data se plní sama.",
+    "healthLink": "Nastavit propojení"
   }
 }

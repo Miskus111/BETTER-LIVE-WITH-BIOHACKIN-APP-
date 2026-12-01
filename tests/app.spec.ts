@@ -288,6 +288,21 @@ test('recovery: 30 days of sleep, steps, heart rate, HRV and water with weekly a
   await expect(page.getByTestId('recovery-link')).toHaveAttribute('href', '/body/recovery')
 })
 
+test('Today: the setup card offers install and Health, and stays closed once closed', async ({ page }) => {
+  await page.goto('/preview/today')
+  await page.evaluate(() => localStorage.removeItem('blwb-setup-dismissed-v1'))
+  await page.reload()
+  const card = page.getByTestId('setup-card')
+  await expect(card).toBeVisible()
+  await expect(page.getByTestId('setup-install-hint')).toBeVisible()
+  await expect(page.getByTestId('setup-health-link')).toHaveAttribute('href', '/settings#health')
+  await page.getByTestId('setup-close').click()
+  await expect(card).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByTestId('today-rings')).toBeVisible()
+  await expect(page.getByTestId('setup-card')).toHaveCount(0)
+})
+
 test('health import endpoint refuses requests without a key', async ({ request }) => {
   const res = await request.post('/api/health/import', { data: { steps: 1000 } })
   // the e2e server has no signing key (503); with one, a missing token is 401 — never 200

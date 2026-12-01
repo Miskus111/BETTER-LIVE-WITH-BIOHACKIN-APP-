@@ -12,6 +12,7 @@ import type { WeekMetric } from '@/lib/today/week'
 import type { Ring, WeekDay } from '@/lib/today/rings'
 import { GoalRings, TrainingWeek } from '@/components/today/GoalRings'
 import { WaterCard } from '@/components/today/WaterCard'
+import { SetupCard } from '@/components/today/SetupCard'
 
 export interface TodayCard {
   href: string
@@ -38,6 +39,7 @@ export async function TodayView({
   streak = 0,
   water = null,
   badge = null,
+  healthConnected = false,
   locale = 'cs',
   loadFailed = false,
 }: {
@@ -59,6 +61,8 @@ export async function TodayView({
   water?: { ml: number | null; goal: number } | null
   /** the milestone badge closest to being earned */
   badge?: Milestone | null
+  /** Apple Health / Health Connect import switched on */
+  healthConnected?: boolean
   locale?: 'cs' | 'en'
   /** some of today's data didn't load: warn, and keep the check-in from overwriting values it never saw */
   loadFailed?: boolean
@@ -69,6 +73,7 @@ export async function TodayView({
       <p className="eyebrow">{t('subtitle')}</p>
       <h1 className="display mt-2 text-[34px] md:text-[44px]">{t('greeting', { name })}</h1>
       <LoadWarning failed={loadFailed} />
+      <SetupCard healthConnected={healthConnected} />
 
       {(rings.length > 0 || trainingDays.length > 0) && (
         <div className="mt-6 grid gap-3 md:grid-cols-2">
