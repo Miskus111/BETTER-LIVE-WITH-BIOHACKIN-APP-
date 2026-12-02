@@ -13,6 +13,7 @@ import type { Ring, WeekDay } from '@/lib/today/rings'
 import { GoalRings, TrainingWeek } from '@/components/today/GoalRings'
 import { WaterCard } from '@/components/today/WaterCard'
 import { SetupCard } from '@/components/today/SetupCard'
+import { ShareButton } from '@/components/ui/ShareButton'
 
 export interface TodayCard {
   href: string
@@ -157,9 +158,29 @@ export async function TodayView({
 
       {week.length > 0 && (
         <section className="card mt-6 p-5" aria-labelledby="week" data-testid="today-week">
-          <h2 id="week" className="text-[17px] font-semibold">
-            {t('weekTitle')}
-          </h2>
+          <div className="flex items-center justify-between gap-3">
+            <h2 id="week" className="text-[17px] font-semibold">
+              {t('weekTitle')}
+            </h2>
+            {week.some((m) => m.now !== null) && (
+              <ShareButton
+                className="!px-3 !py-1.5 text-[13px]"
+                title={t('weekShareTitle')}
+                text={[
+                  t('weekShareTitle'),
+                  ...week
+                    .filter((m) => m.now !== null)
+                    .map((m) => {
+                      const nf = new Intl.NumberFormat(locale === 'en' ? 'en' : 'cs-CZ', {
+                        maximumFractionDigits: m.key === 'sleep' || m.key === 'water' ? 1 : 0,
+                      })
+                      return `${t(`week_${m.key}`)}: ${nf.format(m.now!)} ${t(`weekUnit_${m.key}`)}`
+                    }),
+                  t('weekShareFooter'),
+                ].join('\n')}
+              />
+            )}
+          </div>
           <p className="text-subtle mt-1 text-[13px]">{t('weekHint')}</p>
           <dl className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
             {week.map((m) => {

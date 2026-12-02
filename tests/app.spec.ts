@@ -913,6 +913,13 @@ test('Today: goal rings, the training week and a start button; + opens the quick
   await page.goto('/preview/today')
   await expect(page.getByTestId('ring-kcal')).toContainText('640')
   await expect(page.getByTestId('rings-from-health')).toHaveText('ze Zdraví')
+  // the week can be shared as text (clipboard where there is no share sheet)
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }))
+  await page.getByTestId('today-week').getByTestId('share').click()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
+    /^Můj týden \(průměr 7 dní\)\nSpánek: /,
+  )
   await expect(page.getByTestId('today-badge')).toContainText('Osobní rekordy: 4 z 5')
   await expect(page.getByTestId('ring-water')).toContainText(/1\s?250\s*\/\s*2\s?800 ml/)
   await expect(page.getByTestId('streak')).toContainText('1 den v řadě')

@@ -333,7 +333,9 @@
     "badge_workouts": "Tréninky",
     "badge_records": "Osobní rekordy",
     "badge_weighIns": "Vážení",
-    "fromHealth": "ze Zdraví"
+    "fromHealth": "ze Zdraví",
+    "weekShareTitle": "Můj týden (průměr 7 dní)",
+    "weekShareFooter": "Zapsáno v BLWB."
   },
   "settings": {
     "title": "Nastavení",

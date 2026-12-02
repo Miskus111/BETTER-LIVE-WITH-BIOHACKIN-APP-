@@ -2,6 +2,8 @@
 
 ## Nevydáno
 
+- **Sdílení týdne z Dnes:** týdenní průměry (spánek, kroky, voda, tep) jedním tlačítkem jako text.
+
 - **Import souboru pozná denní CSV z Google Fit** (Google Takeout, „Daily activity metrics.csv“: kroky a průměrná
   váha) a české názvy sloupců (kroky, váha, hmotnost, voda).
 

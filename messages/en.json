@@ -333,7 +333,9 @@
     "badge_workouts": "Workouts",
     "badge_records": "Personal records",
     "badge_weighIns": "Weigh-ins",
-    "fromHealth": "from Health"
+    "fromHealth": "from Health",
+    "weekShareTitle": "My week (7-day average)",
+    "weekShareFooter": "Logged in BLWB."
   },
   "settings": {
     "title": "Settings",
