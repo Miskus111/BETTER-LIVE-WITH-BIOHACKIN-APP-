@@ -391,6 +391,67 @@ test('health export endpoint refuses requests without a key', async ({ request }
   expect(await res.json()).toMatchObject({ ok: false })
 })
 
+test('Apple Health export: the zip from the Health app is read in the browser and only days go on', async ({
+  page,
+}) => {
+  const { deflateRawSync } = await import('node:zlib')
+  const zip = (name: string, content: string) => {
+    const data = Buffer.from(content)
+    const comp = deflateRawSync(data)
+    const n = Buffer.from(name)
+    const local = Buffer.alloc(30)
+    local.writeUInt32LE(0x04034b50, 0)
+    local.writeUInt16LE(8, 8)
+    local.writeUInt32LE(comp.length, 18)
+    local.writeUInt32LE(data.length, 22)
+    local.writeUInt16LE(n.length, 26)
+    const cen = Buffer.alloc(46)
+    cen.writeUInt32LE(0x02014b50, 0)
+    cen.writeUInt16LE(8, 10)
+    cen.writeUInt32LE(comp.length, 20)
+    cen.writeUInt32LE(data.length, 24)
+    cen.writeUInt16LE(n.length, 28)
+    const end = Buffer.alloc(22)
+    end.writeUInt32LE(0x06054b50, 0)
+    end.writeUInt16LE(1, 8)
+    end.writeUInt16LE(1, 10)
+    end.writeUInt32LE(cen.length + n.length, 12)
+    end.writeUInt32LE(local.length + n.length + comp.length, 16)
+    return Buffer.concat([local, n, comp, cen, n, end])
+  }
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' })
+  const xml = `<HealthData><Record type="HKQuantityTypeIdentifierStepCount" sourceName="iPhone" unit="count" startDate="${today} 08:00:00 +0100" endDate="${today} 09:00:00 +0100" value="4321"/></HealthData>`
+  const calls: unknown[] = []
+  page.on('request', (r) => {
+    if (r.method() === 'POST' && r.url().includes('/preview/health')) calls.push(r.postData())
+  })
+  await page.goto('/preview/health')
+  const input = page.getByTestId('apple-export-input')
+  // not an export at all
+  await input.setInputFiles({ name: 'foto.zip', mimeType: 'application/zip', buffer: zip('foto.jpg', 'x') })
+  await expect(page.getByTestId('apple-export-msg')).toContainText('není export ze Zdraví')
+  // an export without recent data
+  await input.setInputFiles({
+    name: 'export.zip',
+    mimeType: 'application/zip',
+    buffer: zip('apple_health_export/export.xml', '<HealthData></HealthData>'),
+  })
+  await expect(page.getByTestId('apple-export-msg')).toContainText('žádné kroky')
+  // a real-looking export: read and summed in the browser, then only the day is sent (the preview has no
+  // signed-in user, so saving itself is refused there)
+  await input.setInputFiles({
+    name: 'export.zip',
+    mimeType: 'application/zip',
+    buffer: zip('apple_health_export/export.xml', xml),
+  })
+  await expect(page.getByTestId('apple-export-msg')).toBeVisible()
+  await expect.poll(() => calls.length).toBeGreaterThan(0)
+  const sent = String(calls.at(-1))
+  expect(sent).toContain('4321')
+  expect(sent).toContain(today)
+  expect(sent).not.toContain('HKQuantityTypeIdentifierStepCount')
+})
+
 test('health import endpoint refuses requests without a key', async ({ request }) => {
   const res = await request.post('/api/health/import', { data: { steps: 1000 } })
   // the e2e server has no signing key (503); with one, a missing token is 401 — never 200

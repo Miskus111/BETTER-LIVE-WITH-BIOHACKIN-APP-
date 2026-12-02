@@ -1014,7 +1014,7 @@
   },
   "health": {
     "title": "Apple Zdraví a Health Connect",
-    "intro": "Kroky, spánek, klidový tep, HRV, vodu a váhu může do aplikace posílat iPhone (Zkratky z Apple Zdraví) nebo Android (Health Connect). Stačí jednou nastavit.",
+    "intro": "Kroky, spánek, klidový tep, HRV, vodu a váhu dostanete do aplikace z iPhonu (Zdraví) nebo z Androidu (Health Connect).",
     "statusOn": "Propojení zapnuto",
     "statusOff": "Nepropojeno",
     "createToken": "Vytvořit přístupový klíč",
@@ -1056,7 +1056,19 @@
     "ping": "Ověřit spojení",
     "pingOk": "Spojení funguje: klíč, souhlas i databáze jsou v pořádku. Teď nastavte Zkratku nebo automatizaci.",
     "pingFail": "Spojení se nepodařilo ověřit. Vytvořte nový klíč a zkuste to znovu.",
-    "headerHint": "Do Zkratky / automatizace jako hlavičku (název Authorization, hodnota začíná „Bearer “):"
+    "headerHint": "Do Zkratky / automatizace jako hlavičku (název Authorization, hodnota začíná „Bearer “):",
+    "appleTitle": "Nejjednodušší: z iPhonu jedním souborem",
+    "apple1": "Na iPhonu otevřete Zdraví a nahoře klepněte na svůj profil (kolečko s iniciálami).",
+    "apple2": "Dole klepněte na „Exportovat všechna data ze Zdraví“ a pak „Uložit do Souborů“ (trvá to chvilku).",
+    "apple3": "Tady klepněte na tlačítko níže a vyberte soubor export.zip.",
+    "applePick": "Nahrát export ze Zdraví",
+    "appleBusy": "Zpracovávám… {mb} MB",
+    "appleSaved": "Hotovo, ze Zdraví nahráno {days, plural, one {# den} few {# dny} other {# dní}}. Najdete je na Dnes, v Regeneraci a u Váhy.",
+    "appleEmpty": "V exportu nejsou za posledních 62 dní žádné kroky, spánek, tep, HRV, voda ani váha.",
+    "appleInvalid": "Tohle není export ze Zdraví. Vyberte soubor export.zip (nebo export.xml).",
+    "applePrivacy": "Soubor se zpracuje přímo v telefonu; do aplikace odejdou jen denní souhrny za posledních 62 dní. Export můžete kdykoli zopakovat — stejné dny se přepíšou.",
+    "autoTitle": "Automaticky každý den (pokročilé)",
+    "autoHint": "Pro průběžné posílání bez nahrávání souborů: přístupový klíč a Zkratka (iPhone) nebo automatizace (Android)."
   },
   "recovery": {
     "title": "Regenerace",

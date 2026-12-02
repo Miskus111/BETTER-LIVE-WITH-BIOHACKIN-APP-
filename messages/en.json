@@ -1014,7 +1014,7 @@
   },
   "health": {
     "title": "Apple Health and Health Connect",
-    "intro": "Your iPhone (a Shortcut reading Apple Health) or Android phone (Health Connect) can send steps, sleep, resting heart rate, HRV, water and weight to the app. Set it up once.",
+    "intro": "Get your steps, sleep, resting heart rate, HRV, water and weight into the app from your iPhone (Health) or Android phone (Health Connect).",
     "statusOn": "Connected",
     "statusOff": "Not connected",
     "createToken": "Create an access key",
@@ -1056,7 +1056,19 @@
     "ping": "Test the connection",
     "pingOk": "The connection works: key, consent and database are fine. Now set up the Shortcut or automation.",
     "pingFail": "Could not verify the connection. Create a new key and try again.",
-    "headerHint": "In the Shortcut / automation as a header (name Authorization, value starting with “Bearer ”):"
+    "headerHint": "In the Shortcut / automation as a header (name Authorization, value starting with “Bearer ”):",
+    "appleTitle": "Easiest: from your iPhone in one file",
+    "apple1": "On your iPhone open Health and tap your profile at the top (the circle with your initials).",
+    "apple2": "At the bottom tap “Export All Health Data”, then “Save to Files” (it takes a moment).",
+    "apple3": "Here, tap the button below and pick the export.zip file.",
+    "applePick": "Upload the Health export",
+    "appleBusy": "Processing… {mb} MB",
+    "appleSaved": "Done, {days, plural, one {# day} other {# days}} uploaded from Health. Find them on Today, in Recovery and under Weight.",
+    "appleEmpty": "The export has no steps, sleep, heart rate, HRV, water or weight in the last 62 days.",
+    "appleInvalid": "This is not a Health export. Pick the export.zip file (or export.xml).",
+    "applePrivacy": "The file is read on your phone; only daily numbers for the last 62 days are sent. You can repeat the export any time — the same days are replaced.",
+    "autoTitle": "Automatically every day (advanced)",
+    "autoHint": "To send data continuously without uploading files: an access key and a Shortcut (iPhone) or an automation (Android)."
   },
   "recovery": {
     "title": "Recovery",

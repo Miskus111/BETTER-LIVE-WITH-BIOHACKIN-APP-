@@ -2,6 +2,11 @@
 
 ## Nevydáno
 
+- **Nejjednodušší cesta ze Zdraví na iPhonu:** v Nastavení stačí nahrát soubor z „Exportovat všechna data ze
+  Zdraví“ (export.zip). Zpracuje se přímo v telefonu po částech (i stovky MB) a do aplikace odejdou jen denní
+  souhrny za 62 dní: kroky (iPhone a hodinky se nesčítají dvakrát), voda, klidový tep, HRV, spánek (jen čas
+  spánku) a váha (i v librách). Klíč ani Zkratka nejsou potřeba; ty zůstávají pro automatické denní posílání.
+
 - **Štítek „ze Zdraví“ u denních cílů na Dnes,** když dnešní kroky a voda přišly z Apple Zdraví / Health
   Connect; ruční uložení check-inu den označí jako zapsaný ručně.
 

@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Apple, Check, Copy, FileUp, HeartPulse, KeyRound, Smartphone, Unplug } from 'lucide-react'
 import { createHealthToken, importHealthFile, revokeHealthToken } from '@/app/(app)/settings/health-actions'
 import { csvToObjects } from '@/lib/health/import'
+import { AppleExportUpload } from '@/components/app/AppleExportUpload'
 import { useSafeTransition } from '@/lib/useSafeTransition'
 import { cx } from '@/lib/format'
 import { useHydrated } from '@/lib/useHydrated'
@@ -84,6 +85,9 @@ export function HealthConnect({
         <HeartPulse size={14} aria-hidden /> {t('title')}
       </h2>
       <p className="text-muted text-[14px]">{t('intro')}</p>
+      <AppleExportUpload />
+      <h3 className="mt-6 text-[15px] font-semibold">{t('autoTitle')}</h3>
+      <p className="text-subtle text-[13px]">{t('autoHint')}</p>
 
       <p
         className={cx(
