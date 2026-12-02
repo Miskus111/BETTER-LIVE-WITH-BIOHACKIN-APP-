@@ -256,6 +256,9 @@ test('health connection: steps for iPhone and Android, the import address, and a
   await expect(page.getByTestId('health-status')).toHaveText('Nepropojeno')
   await expect(page.getByTestId('health-endpoint')).toHaveText(/^POST http:\/\/[^/]+\/api\/health\/import$/)
   await expect(page.getByTestId('health-ios')).toContainText('Zkratky')
+  // the tabs announce what they control
+  await expect(page.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'health-tab-ios-btn')
+  await expect(page.getByRole('tab', { selected: true })).toHaveAttribute('aria-controls', 'health-panel-ios')
   await expect(page.getByTestId('health-export-endpoint')).toHaveText(
     /^GET http:\/\/[^/]+\/api\/health\/export\?date=/,
   )

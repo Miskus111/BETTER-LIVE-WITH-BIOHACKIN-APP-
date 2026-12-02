@@ -208,7 +208,11 @@ export function HealthConnect({
         {copyButton('endpoint', endpoint)}
       </div>
 
-      <div className="border-line mt-5 flex rounded-full border p-0.5 text-[13px]" role="tablist">
+      <div
+        className="border-line mt-5 flex rounded-full border p-0.5 text-[13px]"
+        role="tablist"
+        aria-label={t('autoTitle')}
+      >
         {(
           [
             ['ios', Apple, t('tabIos')],
@@ -220,7 +224,9 @@ export function HealthConnect({
             key={k}
             type="button"
             role="tab"
+            id={`health-tab-${k}-btn`}
             aria-selected={tab === k}
+            aria-controls={`health-panel-${k}`}
             onClick={() => setTab(k)}
             className={cx(
               'flex flex-1 items-center justify-center gap-1.5 rounded-full px-2 py-1.5',
@@ -234,14 +240,26 @@ export function HealthConnect({
       </div>
 
       {tab === 'ios' && (
-        <ol className="mt-4 list-decimal space-y-2 pl-5 text-[14px]" data-testid="health-ios">
+        <ol
+          className="mt-4 list-decimal space-y-2 pl-5 text-[14px]"
+          data-testid="health-ios"
+          id="health-panel-ios"
+          role="tabpanel"
+          aria-labelledby="health-tab-ios-btn"
+        >
           {(['ios1', 'ios2', 'ios3', 'ios4', 'ios5', 'ios6'] as const).map((k) => (
             <li key={k}>{t(k)}</li>
           ))}
         </ol>
       )}
       {tab === 'android' && (
-        <ol className="mt-4 list-decimal space-y-2 pl-5 text-[14px]" data-testid="health-android">
+        <ol
+          className="mt-4 list-decimal space-y-2 pl-5 text-[14px]"
+          data-testid="health-android"
+          id="health-panel-android"
+          role="tabpanel"
+          aria-labelledby="health-tab-android-btn"
+        >
           {(['android1', 'android2', 'android3', 'android4'] as const).map((k) => (
             <li key={k}>{t(k)}</li>
           ))}
@@ -273,7 +291,13 @@ export function HealthConnect({
         </>
       )}
       {tab === 'file' && (
-        <div className="mt-4" data-testid="health-file">
+        <div
+          className="mt-4"
+          data-testid="health-file"
+          id="health-panel-file"
+          role="tabpanel"
+          aria-labelledby="health-tab-file-btn"
+        >
           <p className="text-[14px]">{t('fileIntro')}</p>
           <label className="border-line hover:border-volt/60 mt-3 block cursor-pointer rounded-xl border border-dashed p-5 text-center">
             <FileUp className="text-volt mx-auto" size={22} aria-hidden />
