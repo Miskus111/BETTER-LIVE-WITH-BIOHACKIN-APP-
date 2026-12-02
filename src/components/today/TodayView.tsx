@@ -40,6 +40,7 @@ export async function TodayView({
   water = null,
   badge = null,
   healthConnected = false,
+  fromHealth = false,
   locale = 'cs',
   loadFailed = false,
 }: {
@@ -63,6 +64,8 @@ export async function TodayView({
   badge?: Milestone | null
   /** Apple Health / Health Connect import switched on */
   healthConnected?: boolean
+  /** today's steps / water came from Apple Health / Health Connect */
+  fromHealth?: boolean
   locale?: 'cs' | 'en'
   /** some of today's data didn't load: warn, and keep the check-in from overwriting values it never saw */
   loadFailed?: boolean
@@ -77,7 +80,7 @@ export async function TodayView({
 
       {(rings.length > 0 || trainingDays.length > 0) && (
         <div className="mt-6 grid gap-3 md:grid-cols-2">
-          {rings.length > 0 && <GoalRings rings={rings} locale={locale} />}
+          {rings.length > 0 && <GoalRings rings={rings} locale={locale} fromHealth={fromHealth} />}
           {trainingDays.length > 0 && <TrainingWeek days={trainingDays} streak={streak} locale={locale} />}
         </div>
       )}

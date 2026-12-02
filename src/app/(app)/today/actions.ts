@@ -53,6 +53,8 @@ export async function saveCheckIn(input: CheckInInput): Promise<{ ok: boolean; e
     {
       user_id: s.user.id,
       logged_on: d.date,
+      // typed in the app: the day no longer shows as synced from Health
+      source: 'manual',
       steps: d.steps,
       water_ml: d.water_ml,
       hrv_ms: d.hrv_ms,

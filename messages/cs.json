@@ -332,7 +332,8 @@
     "badgeLine": "{kind}: {value} z {next}",
     "badge_workouts": "Tréninky",
     "badge_records": "Osobní rekordy",
-    "badge_weighIns": "Vážení"
+    "badge_weighIns": "Vážení",
+    "fromHealth": "ze Zdraví"
   },
   "settings": {
     "title": "Nastavení",

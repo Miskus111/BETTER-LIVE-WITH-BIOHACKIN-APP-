@@ -332,7 +332,8 @@
     "badgeLine": "{kind}: {value} of {next}",
     "badge_workouts": "Workouts",
     "badge_records": "Personal records",
-    "badge_weighIns": "Weigh-ins"
+    "badge_weighIns": "Weigh-ins",
+    "fromHealth": "from Health"
   },
   "settings": {
     "title": "Settings",

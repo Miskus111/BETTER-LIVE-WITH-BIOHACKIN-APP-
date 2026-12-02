@@ -52,7 +52,7 @@ export default async function TodayPage() {
     db.from('sleep_logs').select('duration_min, quality').eq('night_of', yesterday).maybeSingle(),
     db
       .from('recovery_logs')
-      .select('steps, water_ml, hrv_ms, resting_hr, stress')
+      .select('steps, water_ml, hrv_ms, resting_hr, stress, source')
       .eq('logged_on', today)
       .maybeSingle(),
     db
@@ -291,6 +291,7 @@ export default async function TodayPage() {
         today,
       )}
       water={{ ml: rc?.water_ml ?? null, goal: waterGoalMl }}
+      fromHealth={(rec.data as { source?: string } | null)?.source === 'health'}
       healthConnected={typeof user.app_metadata?.health_token_v === 'number'}
       badge={nextMilestone(
         milestones({

@@ -2,6 +2,9 @@
 
 ## Nevydáno
 
+- **Štítek „ze Zdraví“ u denních cílů na Dnes,** když dnešní kroky a voda přišly z Apple Zdraví / Health
+  Connect; ruční uložení check-inu den označí jako zapsaný ručně.
+
 - **Ověřit spojení se Zdravím jedním klepnutím:** po vytvoření klíče tlačítko pošle stejný požadavek jako Zkratka,
   jen bez hodnot — ověří klíč, souhlas a databázi a zapíše čas, ale žádná zdravotní data.
 

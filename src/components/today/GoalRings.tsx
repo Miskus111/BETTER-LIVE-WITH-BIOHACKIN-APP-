@@ -59,7 +59,16 @@ function RingsSvg({ rings }: { rings: Ring[] }) {
 }
 
 /** Today's goals as rings with a legend: workouts this week, calories, protein, steps. */
-export async function GoalRings({ rings, locale = 'cs' }: { rings: Ring[]; locale?: 'cs' | 'en' }) {
+export async function GoalRings({
+  rings,
+  locale = 'cs',
+  fromHealth = false,
+}: {
+  rings: Ring[]
+  locale?: 'cs' | 'en'
+  /** show that today's steps / water were synced from Apple Health / Health Connect */
+  fromHealth?: boolean
+}) {
   const t = await getTranslations('today')
   const nf = new Intl.NumberFormat(locale === 'en' ? 'en' : 'cs-CZ', { maximumFractionDigits: 0 })
   return (
@@ -73,6 +82,14 @@ export async function GoalRings({ rings, locale = 'cs' }: { rings: Ring[]; local
         <h2 id="rings" className="text-[15px] font-semibold">
           {t('ringsTitle')}
         </h2>
+        {fromHealth && (
+          <p
+            className="bg-aqua/15 text-aqua mt-1.5 inline-flex rounded-full px-2 py-0.5 text-[11.5px] font-bold"
+            data-testid="rings-from-health"
+          >
+            {t('fromHealth')}
+          </p>
+        )}
         <ul className="mt-3 flex flex-col gap-2.5">
           {rings.map((r) => (
             <li key={r.key} className="flex items-start gap-2.5" data-testid={`ring-${r.key}`}>

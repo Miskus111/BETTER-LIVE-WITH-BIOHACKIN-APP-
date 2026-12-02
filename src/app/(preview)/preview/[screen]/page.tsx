@@ -459,6 +459,7 @@ export default async function Preview({
           trainingDays={trainingWeek(['2026-11-21T08:00:00Z'], '2026-11-22')}
           streak={1}
           water={{ ml: 1250, goal: 2800 }}
+          fromHealth
           badge={nextMilestone(milestones({ workouts: 12, records: 4, weighIns: 400 }))}
           week={weekOverview(
             Array.from({ length: 12 }, (_, i) => ({
