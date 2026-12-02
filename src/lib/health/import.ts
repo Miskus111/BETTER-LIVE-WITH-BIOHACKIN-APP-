@@ -17,12 +17,13 @@ export const MAX_DAYS = 62
 
 /** Accepted names per field: ours, camelCase and the words automations tend to use. */
 const ALIASES: Record<Exclude<keyof HealthDay, 'date'>, string[]> = {
-  steps: ['steps', 'step_count', 'stepCount'],
-  water_ml: ['water_ml', 'waterMl', 'water'],
+  steps: ['steps', 'step_count', 'stepCount', 'kroky', 'počet_kroků'],
+  water_ml: ['water_ml', 'waterMl', 'water', 'voda'],
   resting_hr: ['resting_hr', 'restingHr', 'resting_heart_rate', 'restingHeartRate'],
   hrv_ms: ['hrv_ms', 'hrvMs', 'hrv', 'heart_rate_variability'],
   sleep_min: ['sleep_min', 'sleepMin', 'sleep_minutes'],
-  weight_kg: ['weight_kg', 'weightKg', 'weight', 'body_mass'],
+  // Google Fit's daily CSV (Takeout) names it "Average weight (kg)"
+  weight_kg: ['weight_kg', 'weightKg', 'weight', 'body_mass', 'average_weight_(kg)', 'váha', 'hmotnost'],
 }
 const SLEEP_HOURS = ['sleep_hours', 'sleepHours', 'sleep', 'sleep_h']
 

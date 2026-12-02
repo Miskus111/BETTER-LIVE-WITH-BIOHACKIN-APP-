@@ -1037,7 +1037,7 @@
     "android1": "V Health Connect povolte zápis aplikacím, které měří (hodinky, Samsung Health, Google Fit…).",
     "android2": "Použijte automatizační aplikaci, která umí číst Health Connect a odeslat HTTP požadavek (webhook).",
     "android3": "Nastavte denní odeslání POST na adresu níže s hlavičkou Authorization: Bearer a váš klíč, tělo JSON podle příkladu.",
-    "android4": "Bez automatizace: vyexportujte data do CSV a nahrajte je v záložce Soubor.",
+    "android4": "Bez automatizace: vyexportujte data do CSV a nahrajte je v záložce Soubor. Pokud používáte Google Fit, stáhněte si na takeout.google.com data Fit a nahrajte soubor „Daily activity metrics.csv“ (kroky a váha).",
     "exampleTitle": "Příklad těla požadavku (posílejte jen to, co máte; víc dní najednou jako seznam v poli „entries“)",
     "fieldsHint": "Pole: date (RRRR-MM-DD, bez něj dnešek), steps, sleep_hours nebo sleep_min, resting_hr, hrv_ms, water_ml, weight_kg. Desetinná čárka i tečka fungují.",
     "fileIntro": "Nahrajte CSV nebo JSON s denními hodnotami. První řádek CSV jsou názvy sloupců: date, steps, sleep_hours, resting_hr, hrv_ms, water_ml, weight_kg.",

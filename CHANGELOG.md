@@ -2,6 +2,9 @@
 
 ## Nevydáno
 
+- **Import souboru pozná denní CSV z Google Fit** (Google Takeout, „Daily activity metrics.csv“: kroky a průměrná
+  váha) a české názvy sloupců (kroky, váha, hmotnost, voda).
+
 - **Nejjednodušší cesta ze Zdraví na iPhonu:** v Nastavení stačí nahrát soubor z „Exportovat všechna data ze
   Zdraví“ (export.zip). Zpracuje se přímo v telefonu po částech (i stovky MB) a do aplikace odejdou jen denní
   souhrny za 62 dní: kroky (iPhone a hodinky se nesčítají dvakrát), voda, klidový tep, HRV, spánek (jen čas

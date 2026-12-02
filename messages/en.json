@@ -1037,7 +1037,7 @@
     "android1": "In Health Connect let the apps that measure write to it (watch, Samsung Health, Google Fit…).",
     "android2": "Use an automation app that can read Health Connect and send an HTTP request (webhook).",
     "android3": "Set up a daily POST to the address below with header Authorization: Bearer and your key, JSON body as in the example.",
-    "android4": "No automation: export your data to CSV and upload it in the File tab.",
+    "android4": "No automation: export your data to CSV and upload it in the File tab. If you use Google Fit, download your Fit data at takeout.google.com and upload “Daily activity metrics.csv” (steps and weight).",
     "exampleTitle": "Example request body (send only what you have; several days at once as a list in “entries”)",
     "fieldsHint": "Fields: date (YYYY-MM-DD, today if missing), steps, sleep_hours or sleep_min, resting_hr, hrv_ms, water_ml, weight_kg. Decimal comma or point both work.",
     "fileIntro": "Upload a CSV or JSON file with daily values. The first CSV row names the columns: date, steps, sleep_hours, resting_hr, hrv_ms, water_ml, weight_kg.",

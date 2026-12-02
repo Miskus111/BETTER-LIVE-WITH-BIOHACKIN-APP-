@@ -99,3 +99,19 @@ describe('csvToObjects', () => {
     expect(csvToObjects('date,steps')).toEqual([])
   })
 })
+
+describe('Google Fit daily CSV (Takeout)', () => {
+  it('reads the date, step count and average weight columns', () => {
+    const csv =
+      'Date,Move Minutes count,Calories (kcal),Distance (m),Heart Points,Average heart rate (bpm),Step count,Average weight (kg)\n' +
+      '2026-11-29,45,2100.5,5200.3,20,72.1,7350,81.25\n' +
+      '2026-11-30,30,1900,3100,10,70,4100,\n'
+    expect(parseHealthPayload(csvToObjects(csv), TODAY)).toMatchObject({
+      ok: true,
+      days: [
+        { date: '2026-11-29', steps: 7350, weight_kg: 81.3 },
+        { date: '2026-11-30', steps: 4100 },
+      ],
+    })
+  })
+})
