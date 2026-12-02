@@ -9,6 +9,7 @@ import { readingFor } from '@/lib/today/reading'
 import { todayTip } from '@/lib/today/tip'
 import { weekOverview } from '@/lib/today/week'
 import { waterGoal } from '@/lib/today/water'
+import { readiness } from '@/lib/today/readiness'
 import { milestones, nextMilestone } from '@/lib/train/milestones'
 import { todayRings, trainingStreak, trainingWeek } from '@/lib/today/rings'
 
@@ -77,7 +78,7 @@ export default async function TodayPage() {
     db.from('sleep_logs').select('night_of, duration_min').gte('night_of', dayBefore(today, 14)),
     db
       .from('recovery_logs')
-      .select('logged_on, steps, water_ml, resting_hr')
+      .select('logged_on, steps, water_ml, resting_hr, hrv_ms')
       .gte('logged_on', dayBefore(today, 13)),
     // recent workout days for the streak (it can reach back past this week)
     db
@@ -271,6 +272,7 @@ export default async function TodayPage() {
       reading={reading}
       today={today}
       week={weekOverview(sleep14.data ?? [], rec14.data ?? [], today)}
+      readiness={readiness(sleep14.data ?? [], rec14.data ?? [], today)}
       rings={todayRings({
         workouts: workouts.length,
         trainingDays,

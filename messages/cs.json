@@ -1153,5 +1153,16 @@
     "gramsInvalid": "Zadejte gramy (0–{max}).",
     "error": "Nepodařilo se, zkuste to znovu.",
     "source": "Údaje o produktech: Open Food Facts (otevřená databáze, ověřte hodnoty na obalu)."
+  },
+  "readiness": {
+    "title": "Připravenost",
+    "more": "Regenerace",
+    "level_high": "Den na pořádný trénink",
+    "level_medium": "Trénuj, ale s rezervou",
+    "level_low": "Spíš lehčí den nebo regenerace",
+    "f_sleep": "Spánek {today} h (obvykle {base} h)",
+    "f_restingHr": "Klidový tep {today} (obvykle {base})",
+    "f_hrv": "HRV {today} ms (obvykle {base} ms)",
+    "note": "Ze spánku, klidového tepu a HRV proti vašemu průměru za 14 dní. Orientační, ne lékařské hodnocení."
   }
 }

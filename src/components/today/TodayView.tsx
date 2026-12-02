@@ -13,6 +13,8 @@ import type { Ring, WeekDay } from '@/lib/today/rings'
 import { GoalRings, TrainingWeek } from '@/components/today/GoalRings'
 import { WaterCard } from '@/components/today/WaterCard'
 import { SetupCard } from '@/components/today/SetupCard'
+import { ReadinessCard } from '@/components/today/ReadinessCard'
+import type { Readiness } from '@/lib/today/readiness'
 import { ShareButton } from '@/components/ui/ShareButton'
 
 export interface TodayCard {
@@ -42,6 +44,7 @@ export async function TodayView({
   badge = null,
   healthConnected = false,
   fromHealth = false,
+  readiness = null,
   locale = 'cs',
   loadFailed = false,
 }: {
@@ -67,6 +70,8 @@ export async function TodayView({
   healthConnected?: boolean
   /** today's steps / water came from Apple Health / Health Connect */
   fromHealth?: boolean
+  /** today's readiness from sleep, resting HR and HRV (null without enough data) */
+  readiness?: Readiness | null
   locale?: 'cs' | 'en'
   /** some of today's data didn't load: warn, and keep the check-in from overwriting values it never saw */
   loadFailed?: boolean
@@ -85,6 +90,7 @@ export async function TodayView({
           {trainingDays.length > 0 && <TrainingWeek days={trainingDays} streak={streak} locale={locale} />}
         </div>
       )}
+      {readiness && <ReadinessCard r={readiness} locale={locale} />}
 
       <div className={cx('mt-3 grid gap-3', water && 'md:grid-cols-2')}>
         {water && <WaterCard initialMl={water.ml} goalMl={water.goal} />}

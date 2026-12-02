@@ -7,6 +7,7 @@ import { ProfileSuggestions } from '@/components/supplements/ProfileSuggestions'
 import { profileSuggestions } from '@/lib/supplements/suggestions'
 import { TodayView } from '@/components/today/TodayView'
 import { todayRings, trainingWeek } from '@/lib/today/rings'
+import { readiness } from '@/lib/today/readiness'
 import { readingFor } from '@/lib/today/reading'
 import { todayTip } from '@/lib/today/tip'
 import { getLocale, getTranslations } from 'next-intl/server'
@@ -460,6 +461,18 @@ export default async function Preview({
           streak={1}
           water={{ ml: 1250, goal: 2800 }}
           fromHealth
+          readiness={readiness(
+            [{ night_of: dayDaysAgo(1), duration_min: 405 }],
+            [
+              ...Array.from({ length: 10 }, (_, i) => ({
+                logged_on: dayDaysAgo(i + 1),
+                resting_hr: 57,
+                hrv_ms: 48,
+              })),
+              { logged_on: dayDaysAgo(0), resting_hr: 60, hrv_ms: 44 },
+            ],
+            dayDaysAgo(0),
+          )}
           badge={nextMilestone(milestones({ workouts: 12, records: 4, weighIns: 400 }))}
           week={weekOverview(
             Array.from({ length: 12 }, (_, i) => ({

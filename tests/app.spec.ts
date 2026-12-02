@@ -916,6 +916,10 @@ test('Today: goal rings, the training week and a start button; + opens the quick
   await page.goto('/preview/today')
   await expect(page.getByTestId('ring-kcal')).toContainText('640')
   await expect(page.getByTestId('rings-from-health')).toHaveText('ze Zdraví')
+  // readiness: 6.75 h (−6), resting HR +3 (−9), HRV 8 % under (−5) → 60, a medium day, reasons listed
+  await expect(page.getByTestId('readiness-score')).toHaveText('60')
+  await expect(page.getByTestId('readiness')).toContainText('Trénuj, ale s rezervou')
+  await expect(page.getByTestId('readiness-factors')).toContainText('Klidový tep 60 (obvykle 57)')
   // the week can be shared as text (clipboard where there is no share sheet)
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }))

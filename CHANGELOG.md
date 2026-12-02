@@ -2,6 +2,10 @@
 
 ## Nevydáno
 
+- **Připravenost na Dnes:** skóre 0–100 ze spánku, klidového tepu a HRV proti vašemu průměru za 14 dní
+  (z check-inu nebo ze Zdraví) s doporučením (pořádný trénink / s rezervou / lehčí den) a důvody v bodech.
+  Ukáže se, až jsou aspoň dva údaje a pár dní historie.
+
 - **Export ze Zdraví nahraje celý poslední rok** (po dávkách 62 dní), takže graf váhy i Regenerace jsou hned plné.
 
 - **Sdílení týdne z Dnes:** týdenní průměry (spánek, kroky, voda, tep) jedním tlačítkem jako text.

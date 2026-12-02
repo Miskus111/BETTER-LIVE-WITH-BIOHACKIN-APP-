@@ -1153,5 +1153,16 @@
     "gramsInvalid": "Enter grams (0–{max}).",
     "error": "That did not work, please try again.",
     "source": "Product data: Open Food Facts (an open database; check the values on the pack)."
+  },
+  "readiness": {
+    "title": "Readiness",
+    "more": "Recovery",
+    "level_high": "A day for a hard workout",
+    "level_medium": "Train, but keep something in reserve",
+    "level_low": "Rather an easy day or recovery",
+    "f_sleep": "Sleep {today} h (usually {base} h)",
+    "f_restingHr": "Resting heart rate {today} (usually {base})",
+    "f_hrv": "HRV {today} ms (usually {base} ms)",
+    "note": "From sleep, resting heart rate and HRV against your own 14-day average. A guide, not a medical assessment."
   }
 }
