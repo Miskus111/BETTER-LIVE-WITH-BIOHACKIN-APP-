@@ -1066,11 +1066,12 @@
     "applePick": "Upload the Health export",
     "appleBusy": "Processing… {mb} MB",
     "appleSaved": "Done, {days, plural, one {# day} other {# days}} uploaded from Health. Find them on Today, in Recovery and under Weight.",
-    "appleEmpty": "The export has no steps, sleep, heart rate, HRV, water or weight in the last 62 days.",
+    "appleEmpty": "The export has no steps, sleep, heart rate, HRV, water or weight in the last year.",
     "appleInvalid": "This is not a Health export. Pick the export.zip file (or export.xml).",
-    "applePrivacy": "The file is read on your phone; only daily numbers for the last 62 days are sent. You can repeat the export any time — the same days are replaced.",
+    "applePrivacy": "The file is read on your phone; only daily numbers for the last year are sent. You can repeat the export any time — the same days are replaced.",
     "autoTitle": "Automatically every day (advanced)",
-    "autoHint": "To send data continuously without uploading files: an access key and a Shortcut (iPhone) or an automation (Android)."
+    "autoHint": "To send data continuously without uploading files: an access key and a Shortcut (iPhone) or an automation (Android).",
+    "applePartial": "Only {days, plural, one {# day} other {# days}} saved before it stopped. Try again; the same days are replaced."
   },
   "recovery": {
     "title": "Recovery",

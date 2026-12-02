@@ -24,18 +24,27 @@ export function AppleExportUpload() {
     setBusy(0)
     try {
       const text = await appleExportText(file)
-      const { days } = await summarizeAppleExport(text, pragueDay(new Date()), 62, (chars) =>
+      // a year back: the weight and recovery charts are full after the first upload
+      const { days } = await summarizeAppleExport(text, pragueDay(new Date()), 365, (chars) =>
         setBusy(Math.round(chars / 1e6)),
       )
       if (!days.length) {
         setMsg({ ok: false, text: t('appleEmpty') })
         return
       }
-      const r = await importHealthFile(days)
-      if (r.ok && r.saved) {
-        setMsg({ ok: true, text: t('appleSaved', { days: r.saved.days }) })
-        router.refresh()
-      } else setMsg({ ok: false, text: t('error') })
+      // the import takes at most 62 days per call
+      let saved = 0
+      for (let i = 0; i < days.length; i += 62) {
+        const r = await importHealthFile(days.slice(i, i + 62))
+        if (!r.ok || !r.saved) {
+          setMsg({ ok: false, text: saved ? t('applePartial', { days: saved }) : t('error') })
+          if (saved) router.refresh()
+          return
+        }
+        saved += r.saved.days
+      }
+      setMsg({ ok: true, text: t('appleSaved', { days: saved }) })
+      router.refresh()
     } catch {
       setMsg({ ok: false, text: t('appleInvalid') })
     } finally {

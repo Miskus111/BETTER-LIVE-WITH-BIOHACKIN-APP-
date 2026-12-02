@@ -2,6 +2,8 @@
 
 ## Nevydáno
 
+- **Export ze Zdraví nahraje celý poslední rok** (po dávkách 62 dní), takže graf váhy i Regenerace jsou hned plné.
+
 - **Sdílení týdne z Dnes:** týdenní průměry (spánek, kroky, voda, tep) jedním tlačítkem jako text.
 
 - **Import souboru pozná denní CSV z Google Fit** (Google Takeout, „Daily activity metrics.csv“: kroky a průměrná

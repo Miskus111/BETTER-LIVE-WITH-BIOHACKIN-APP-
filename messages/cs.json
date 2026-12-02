@@ -1066,11 +1066,12 @@
     "applePick": "Nahrát export ze Zdraví",
     "appleBusy": "Zpracovávám… {mb} MB",
     "appleSaved": "Hotovo, ze Zdraví nahráno {days, plural, one {# den} few {# dny} other {# dní}}. Najdete je na Dnes, v Regeneraci a u Váhy.",
-    "appleEmpty": "V exportu nejsou za posledních 62 dní žádné kroky, spánek, tep, HRV, voda ani váha.",
+    "appleEmpty": "V exportu nejsou za poslední rok žádné kroky, spánek, tep, HRV, voda ani váha.",
     "appleInvalid": "Tohle není export ze Zdraví. Vyberte soubor export.zip (nebo export.xml).",
-    "applePrivacy": "Soubor se zpracuje přímo v telefonu; do aplikace odejdou jen denní souhrny za posledních 62 dní. Export můžete kdykoli zopakovat — stejné dny se přepíšou.",
+    "applePrivacy": "Soubor se zpracuje přímo v telefonu; do aplikace odejdou jen denní souhrny za poslední rok. Export můžete kdykoli zopakovat — stejné dny se přepíšou.",
     "autoTitle": "Automaticky každý den (pokročilé)",
-    "autoHint": "Pro průběžné posílání bez nahrávání souborů: přístupový klíč a Zkratka (iPhone) nebo automatizace (Android)."
+    "autoHint": "Pro průběžné posílání bez nahrávání souborů: přístupový klíč a Zkratka (iPhone) nebo automatizace (Android).",
+    "applePartial": "Nahráno jen {days, plural, one {# den} few {# dny} other {# dní}}, pak se uložení přerušilo. Zkuste to znovu, stejné dny se přepíšou."
   },
   "recovery": {
     "title": "Regenerace",
