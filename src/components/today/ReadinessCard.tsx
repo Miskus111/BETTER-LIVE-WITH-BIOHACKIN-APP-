@@ -8,7 +8,16 @@ const TONE = { high: 'text-volt', medium: 'text-warn', low: 'text-[#ff9b9b]' } a
 const BAR = { high: 'bg-volt', medium: 'bg-warn', low: 'bg-[#ff9b9b]' } as const
 
 /** Today's readiness from sleep, resting heart rate and HRV against the person's own 14-day average. */
-export async function ReadinessCard({ r, locale = 'cs' }: { r: Readiness; locale?: 'cs' | 'en' }) {
+export async function ReadinessCard({
+  r,
+  locale = 'cs',
+  link = true,
+}: {
+  r: Readiness
+  locale?: 'cs' | 'en'
+  /** the link to Recovery (off on the Recovery screen itself) */
+  link?: boolean
+}) {
   const t = await getTranslations('readiness')
   const nf = new Intl.NumberFormat(locale === 'en' ? 'en' : 'cs-CZ', { maximumFractionDigits: 1 })
   return (
@@ -17,9 +26,11 @@ export async function ReadinessCard({ r, locale = 'cs' }: { r: Readiness; locale
         <h2 id="readiness-title" className="eyebrow flex items-center gap-1.5">
           <Gauge size={14} aria-hidden /> {t('title')}
         </h2>
-        <Link href="/body/recovery" className="link text-[13px]">
-          {t('more')}
-        </Link>
+        {link && (
+          <Link href="/body/recovery" className="link text-[13px]">
+            {t('more')}
+          </Link>
+        )}
       </div>
       <div className="mt-3 flex items-center gap-4">
         <p className={cx('stat-num text-[44px] leading-none', TONE[r.level])} data-testid="readiness-score">

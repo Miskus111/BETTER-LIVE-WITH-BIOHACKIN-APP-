@@ -56,7 +56,16 @@ function Bars({ values, color }: { values: (number | null)[]; color: string }) {
 }
 
 /** Sleep, steps, resting heart rate, HRV and water over 30 days: this week's average against last week's. */
-export function RecoveryView({ metrics, connected }: { metrics: RecoveryMetric[]; connected: boolean }) {
+export function RecoveryView({
+  metrics,
+  connected,
+  readiness = null,
+}: {
+  metrics: RecoveryMetric[]
+  connected: boolean
+  /** today's readiness card, rendered by the page */
+  readiness?: React.ReactNode
+}) {
   const t = useTranslations('recovery')
   const locale = useLocale() === 'en' ? 'en' : 'cs-CZ'
   const fmt = (k: RecoveryKey, v: number) =>
@@ -86,6 +95,8 @@ export function RecoveryView({ metrics, connected }: { metrics: RecoveryMetric[]
           </span>
         </Link>
       )}
+
+      {readiness}
 
       {empty ? (
         <p

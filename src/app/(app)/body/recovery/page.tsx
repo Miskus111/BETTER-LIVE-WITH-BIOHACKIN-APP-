@@ -3,6 +3,9 @@ import { LoadWarning } from '@/components/app/LoadWarning'
 import { RecoveryView } from '@/components/body/RecoveryView'
 import { requireAppUser } from '@/lib/auth'
 import { recoveryHistory } from '@/lib/body/recovery'
+import { readiness } from '@/lib/today/readiness'
+import { ReadinessCard } from '@/components/today/ReadinessCard'
+import { getLocale } from 'next-intl/server'
 import { pragueDay } from '@/lib/dates'
 
 type Db = { from: (t: string) => any } // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -24,10 +27,19 @@ export default async function RecoveryPage() {
   ])
   const [{ data: sleep }, { data: rec }] = loaded
   const { metrics } = recoveryHistory(sleep ?? [], rec ?? [], today)
+  const ready = readiness(sleep ?? [], rec ?? [], today)
   return (
     <>
       <LoadWarning failed={loaded.some((r: { error: unknown }) => r.error)} />
-      <RecoveryView metrics={metrics} connected={typeof s.user.app_metadata?.health_token_v === 'number'} />
+      <RecoveryView
+        metrics={metrics}
+        connected={typeof s.user.app_metadata?.health_token_v === 'number'}
+        readiness={
+          ready && (
+            <ReadinessCard r={ready} link={false} locale={(await getLocale()) === 'en' ? 'en' : 'cs'} />
+          )
+        }
+      />
     </>
   )
 }
